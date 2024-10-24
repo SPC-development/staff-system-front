@@ -5,7 +5,7 @@
     title: "SPC",
     description: "Staff Management System",
     icons: {
-      icon: "/main-logo.png",
+      icon: "/Group.png",
     },
   };
 
