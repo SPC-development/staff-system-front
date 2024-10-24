@@ -1,3 +1,4 @@
 export default function Home() {
-  return <div></div>;
+  // Conditional Rendering in the future
+  return <div>Home Page</div>;
 }
