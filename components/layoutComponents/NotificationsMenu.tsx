@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useState } from "react";
-import bell from "../../public/employeesLayout/bell.svg";
+import bell from "@/public/employeesLayout/bell.svg";
 import Link from "next/link";
 
 const NotificationsMenu = () => {

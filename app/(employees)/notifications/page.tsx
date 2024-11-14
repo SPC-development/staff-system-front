@@ -91,7 +91,7 @@ const page = () => {
         </button>
       </div>
       <div className="mt-4">
-        <div>Today</div>
+        <div className="leading-6">Today</div>
         {filteredNotifications.length > 0 ? (
           filteredNotifications.map((notification) => (
             <div

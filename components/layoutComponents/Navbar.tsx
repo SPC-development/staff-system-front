@@ -1,11 +1,9 @@
 import React from "react";
-import search from "../../public/employeesLayout/search.svg";
-import admin from "../../public/employeesLayout/greenAdmin.svg";
-import Ellipse from "../../public/employeesLayout/profile.svg";
-import chevrondown from "../../public/chevron-down.png";
-import sun from "../../public/employeesLayout/sun.svg";
+import search from "@/public/employeesLayout/search.svg";
+import sun from "@/public/employeesLayout/sun.svg";
 import Image from "next/image";
 import NotificationsMenu from "./NotificationsMenu";
+import UserMenu from "./UserMenu";
 
 const Navbar = () => {
   return (
@@ -33,16 +31,7 @@ const Navbar = () => {
         <div className="cursor-pointer">
           <NotificationsMenu />
         </div>
-        <div className="flex gap-2">
-          <Image src={Ellipse} alt="" width={40} />
-          <div className="flex flex-col ">
-            <div className="flex gap-2">
-              <span className="text-xl cursor-pointer">Ali Mohamed</span>
-              <Image src={chevrondown} alt="" className="cursor-pointer" />
-            </div>
-            <Image src={admin} alt="" className="cursor-pointer" />
-          </div>
-        </div>
+        <UserMenu />
         <Image src={sun} alt="" className="cursor-pointer" />
       </div>
     </div>
