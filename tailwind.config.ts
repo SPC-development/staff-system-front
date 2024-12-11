@@ -11,7 +11,40 @@ const config: Config = {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
+        'custom-gray': '#6C757D',
+        'custom-gray2': '#495057',
+        'custom-brightblue': '#399BD5',
+        'custom-light-coral': '#E4797A',
+        'custom-azure-blue': '#376BB2',
+        'custom-light-blue-white': '#FBFDFF',
+        'custom-sky-blue2': '#3DAEE3',
+        
+        
+        
       },
+      spacing: {
+        '585': '36.5625rem',  // 585px = 36.5625rem
+        '637': '39.8125rem',  // 637px = 39.8125rem
+        '194': '12.125rem',   // 194px = 12.125rem
+      },
+      boxShadow: {
+        'custom-shadow': '0px 0px 20px 0px #376BB212',
+      },
+
+      fontFamily: {
+        inter: ['Inter', 'sans-serif'],
+      },
+      fontSize: {
+        
+        '20': '1.25rem',
+      },
+      fontWeight: {
+        medium: '500',
+      },
+      lineHeight: {
+        '24-2': '24.2px', 
+      },
+
     },
   },
   plugins: [],
