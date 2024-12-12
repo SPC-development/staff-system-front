@@ -1,7 +1,7 @@
 import React from "react";
 
-const ManagerSupport = () => {
+const Support = () => {
   return <div>ManagerSupport</div>;
 };
 
-export default ManagerSupport;
+export default Support;

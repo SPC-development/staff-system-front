@@ -1,7 +1,7 @@
 import React from "react";
 
-const Document = () => {
+const Documents = () => {
   return <div>Document</div>;
 };
 
-export default Document;
+export default Documents;

@@ -1,7 +1,7 @@
 import React from "react";
 
-const ManagerRatings = () => {
+const Ratings = () => {
   return <div>ManagerRatings</div>;
 };
 
-export default ManagerRatings;
+export default Ratings;

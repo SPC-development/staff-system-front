@@ -1,7 +1,7 @@
 import React from "react";
 
-const ManagerProjects = () => {
+const Projects = () => {
   return <div>ManagerProjects</div>;
 };
 
-export default ManagerProjects;
+export default Projects;

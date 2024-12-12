@@ -7,7 +7,7 @@ import { notifications } from "@/utils/constants";
 
 const NotificationsMenu = () => {
   const [isOpen, setIsOpen] = useState<Boolean>(false);
-
+  const invite = "invite";
   return (
     <div className="relative">
       <button onClick={() => setIsOpen(!isOpen)}>
@@ -59,7 +59,7 @@ const NotificationsMenu = () => {
                     {notification.time}
                   </span>
                 </div>
-                {notification.type === "invite" && (
+                {notification.type === invite && (
                   <div className=" mx-2 flex space-x-2 flex-row-reverse pb-2">
                     <button className="text-white bg-[#3588C8]  py-1 px-3 rounded-lg mx-8">
                       Accept

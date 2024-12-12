@@ -1,7 +1,7 @@
 import React from "react";
 
-const ManagerSettings = () => {
+const Settings = () => {
   return <div>ManagerSettings</div>;
 };
 
-export default ManagerSettings;
+export default Settings;
