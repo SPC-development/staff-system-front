@@ -1,9 +1,7 @@
-import React from 'react'
+import React from "react";
 
-const support = () => {
-  return (
-    <div>support</div>
-  )
-}
+const Support = () => {
+  return <div>support</div>;
+};
 
-export default support
+export default Support;
