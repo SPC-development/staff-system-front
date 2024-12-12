@@ -1,9 +1,7 @@
-import React from 'react'
+import React from "react";
 
-const projectsDetails = () => {
-  return (
-    <div>projectsDetails</div>
-  )
-}
+const ProjectsDetails = () => {
+  return <div>projectsDetails</div>;
+};
 
-export default projectsDetails
+export default ProjectsDetails;

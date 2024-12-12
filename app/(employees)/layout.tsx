@@ -1,25 +1,23 @@
+import React, { ReactNode } from "react";
 import Navbar from "@/components/layoutComponents/Navbar";
 import SideBar from "@/components/layoutComponents/Sidebar";
-import React, { ReactNode } from "react";
-
-//Main layout for all the employees dashboard pages
 
 const EmployeesLayout = ({ children }: { children: ReactNode }) => {
   return (
-    <div className="flex flex-col gap-5 bg-[#f8f9fa] justify-center">
-      <div className="flex">
-        <div className="w-1/6 bg-white">
-          <SideBar />
-        </div>
-        <div className="w-5/6 items-center flex flex-col">
-          <Navbar />
-          <div className="w-[95%]  bg-white  items-center  rounded-xl  ">
+    <div className="flex h-screen bg-gray-100">
+      <aside className="w-1/6 bg-white">
+        <SideBar />
+      </aside>
+      <main className="flex-1 flex flex-col">
+        <Navbar />
+        <section className="flex-1 p-5">
+          <div className="w-full max-w-[95%] mx-auto bg-white rounded-xl p-4">
             {children}
           </div>
-        </div>
-      </div>
+        </section>
+      </main>
     </div>
   );
 };
 
-export default EmployeesLayout;
+export default React.memo(EmployeesLayout);

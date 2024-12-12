@@ -1,9 +1,7 @@
-import React from 'react'
+import React from "react";
 
 const ManagerProjects = () => {
-  return (
-    <div>ManagerProjects</div>
-  )
-}
+  return <div>ManagerProjects</div>;
+};
 
-export default ManagerProjects
+export default ManagerProjects;

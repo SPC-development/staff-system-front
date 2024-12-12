@@ -1,9 +1,7 @@
-import React from 'react'
+import React from "react";
 
-const managerRatingsPage = () => {
-  return (
-    <div>managerRatingsPage</div>
-  )
-}
+const ManagerRatingsPage = () => {
+  return <div>managerRatingsPage</div>;
+};
 
-export default managerRatingsPage
+export default ManagerRatingsPage;

@@ -1,7 +1,7 @@
 import React from "react";
 
-const managerSupportPage = () => {
+const ManagerSupportPage = () => {
   return <div>managerSupportPage</div>;
 };
 
-export default managerSupportPage;
+export default ManagerSupportPage;

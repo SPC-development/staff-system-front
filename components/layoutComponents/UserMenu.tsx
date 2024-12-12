@@ -6,8 +6,9 @@ import Ellipse from "@/public/employeesLayout/profile.svg";
 import chevrondown from "@/public/chevron-down.png";
 import setting from "@/public/employeesLayout/Setting.svg";
 import logout from "@/public/employeesLayout/Logout.svg";
+
 const UserMenu = () => {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState<Boolean>(false);
 
   return (
     <div className="relative">

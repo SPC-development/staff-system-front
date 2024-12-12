@@ -1,9 +1,7 @@
-import React from 'react'
+import React from "react";
 
-const managerSettingsPage = () => {
-  return (
-    <div>managerSettingsPage</div>
-  )
-}
+const ManagerSettingsPage = () => {
+  return <div>managerSettingsPage</div>;
+};
 
-export default managerSettingsPage
+export default ManagerSettingsPage;

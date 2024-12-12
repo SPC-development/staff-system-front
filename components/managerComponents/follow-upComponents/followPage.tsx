@@ -1,9 +1,7 @@
-import React from 'react'
+import React from "react";
 
-const followPage = () => {
-  return (
-    <div>followPage</div>
-  )
-}
+const FollowPage = () => {
+  return <div>followPage</div>;
+};
 
-export default followPage
+export default FollowPage;

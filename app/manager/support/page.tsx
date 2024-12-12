@@ -1,9 +1,7 @@
-import React from 'react'
+import React from "react";
 
 const ManagerSupport = () => {
-  return (
-    <div>ManagerSupport</div>
-  )
-}
+  return <div>ManagerSupport</div>;
+};
 
-export default ManagerSupport
+export default ManagerSupport;

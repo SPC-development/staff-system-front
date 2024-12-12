@@ -1,7 +1,7 @@
 import React from "react";
 
-const meetings = () => {
+const Meetings = () => {
   return <div>meetings</div>;
 };
 
-export default meetings;
+export default Meetings;

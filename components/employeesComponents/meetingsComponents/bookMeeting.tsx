@@ -1,9 +1,7 @@
-import React from 'react'
+import React from "react";
 
 const BookMeeting = () => {
-  return (
-    <div>BookMeeting</div>
-  )
-}
+  return <div>BookMeeting</div>;
+};
 
-export default BookMeeting
+export default BookMeeting;

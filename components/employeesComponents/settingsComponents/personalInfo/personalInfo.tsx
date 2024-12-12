@@ -1,7 +1,7 @@
-import React from 'react'
+import React from "react";
 
-export const PersonalInfo = () => {
-  return (
-    <div>PersonalInfo</div>
-  )
-}
+const PersonalInfo = () => {
+  return <div>PersonalInfo</div>;
+};
+
+export default PersonalInfo;

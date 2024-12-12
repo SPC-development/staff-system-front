@@ -1,7 +1,7 @@
-import React from 'react'
+import React from "react";
 
-export const Security = () => {
-  return (
-    <div>Security</div>
-  )
-}
+const Security = () => {
+  return <div>Security</div>;
+};
+
+export default Security;

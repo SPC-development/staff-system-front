@@ -3,53 +3,11 @@ import Image from "next/image";
 import { useState } from "react";
 import bell from "@/public/employeesLayout/bell.svg";
 import Link from "next/link";
+import { notifications } from "@/utils/constants";
 
 const NotificationsMenu = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const notifications = [
-    {
-      id: 1,
-      userName: "John Doe",
-      message: "invited you to the project",
-      companyName: "SPC Management",
-      time: "1h ago",
-      image: "/employeesLayout/profile.svg",
-      isNew: true,
+  const [isOpen, setIsOpen] = useState<Boolean>(false);
 
-      type: "invite",
-    },
-    {
-      id: 2,
-      userName: "mohammed",
-      message: "accepted you invitation in the project",
-      companyName: "SPC Management",
-      time: "3h ago",
-      image: "/employeesLayout/profile.svg",
-      isNew: false,
-      type: "accept",
-    },
-
-    {
-      id: 3,
-      userName: "John Doe",
-      message: "invited you to the project",
-      companyName: "SPC Management",
-      time: "14h ago",
-      image: "/employeesLayout/profile.svg",
-      isNew: false,
-      type: "invite",
-    },
-    {
-      id: 4,
-      userName: "John Doe",
-      message: "invited you to the project",
-      companyName: "SPC Management",
-      time: "20h ago",
-      image: "/employeesLayout/profile.svg",
-      isNew: false,
-      type: "invite",
-    },
-  ];
   return (
     <div className="relative">
       <button onClick={() => setIsOpen(!isOpen)}>

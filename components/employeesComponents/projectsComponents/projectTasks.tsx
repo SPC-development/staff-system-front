@@ -1,7 +1,7 @@
 import React from "react";
 
-const projectTasks = () => {
+const ProjectTasks = () => {
   return <div>projectTasks</div>;
 };
 
-export default projectTasks;
+export default ProjectTasks;

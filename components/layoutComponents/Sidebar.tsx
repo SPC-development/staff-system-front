@@ -9,9 +9,10 @@ import support from "../../public/employeesLayout/Support.svg";
 import meetings from "../../public/employeesLayout/Meetings.svg";
 import Link from "next/link";
 import Image from "next/image";
+
 const SideBar = () => {
   return (
-    <div className=" ">
+    <div>
       <div className="flex flex-col items-center py-8 ">
         <Link href={"/"}>
           <Image src={logo} alt="" width={60} height={60} />
