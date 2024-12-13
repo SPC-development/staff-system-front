@@ -1,6 +1,6 @@
 import Image from "next/image";
-import LeftButtonImage from "../../public/assets/images/MaskGroupLeftbutton.png";
-import RightTopImage from "../../public/assets/images/GroupRightTop.png";
+import LeftButtonImage from "../../public/assets/images/auth/image-auth-left.png";
+import RightTopImage from "../../public/assets/images/auth/image-auth-right.png";
 
 
 type StaticImageAuthProps = {
