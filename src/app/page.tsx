@@ -1,5 +1,5 @@
 export default function Home() {
   return <div>
-    <h2 className="text-cyan-300">test tailwaind</h2>
+    <h2 className="text-blue-500">Staff System - Hazem</h2>
   </div>;
 }
