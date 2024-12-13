@@ -2,8 +2,6 @@ import Image from "next/image";
 import LeftButtonImage from "@auth/image-auth-left.png";
 import RightTopImage from "@auth/image-auth-right.png";
 
-
-
 type StaticImageAuthProps = {
   direction: "left" | "right";
 };

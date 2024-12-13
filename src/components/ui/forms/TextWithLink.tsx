@@ -13,8 +13,7 @@ const TextWithLink: React.FC<TextWithLinkProps> = ({
 }) => {
   return (
     <p className="font-inter text-xl font-normal leading-7 text-center">
-      {questionText}{" "}
-      <span className={linkClass}>{linkText}</span>
+      {questionText} <span className={linkClass}>{linkText}</span>
     </p>
   );
 };

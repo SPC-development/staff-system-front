@@ -14,9 +14,7 @@ export default function page() {
       flex-col gap-4    
     "
     >
-      <div className="w-585 h-637 bg-white  rounded-[40px] z-10 
-      border-[1px]	 border-sky-400 border-solid	 drop-shadow-md	
-      ">
+      <div className="w-585 h-637 bg-white rounded-[40px] z-10 border-[1px] border-sky-400 border-solid drop-shadow-md">
         <div className="text-end text mt-6 mr-6 ">
           <WordComponent title="welcome back" color="text-custom-gray" />
         </div>
