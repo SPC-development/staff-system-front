@@ -1,4 +1,3 @@
-import Image from "next/image";
 import LogoComponent from "@/src/components/LogoComponent";
 import StaticImageAuth from "@/src/components/StaticImageAuth";
 
