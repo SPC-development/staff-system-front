@@ -1,9 +1,9 @@
-import HeadingAuth from "@/src/components/HeadingAuth";
-import WordComponent from "@/src/components/WordComponent";
-import InputLogin from "@/src/components/InputLogin";
+import HeadingForm from "@/src/components/ui/forms/HeadingForm";
+import WordComponent from "@/src/components/ui/forms/WordComponent";
+import InputAndLabel from "@/src/components/ui/forms/InputAndLabel";
 import ValidationMessage from "@/src/components/ui/forms/ValidationMessage";
-import AuthButton from "@/src/components/AuthButton";
-import TextWithLink from "@/src/components/TextWithLink";
+import Button from "@/src/components/ui/buttons/Button";
+import TextWithLink from "@/src/components/ui/forms/TextWithLink";
 
 const message = `your password is incorrect or this account doesn’t exist , please try again or reset your password`;
 
@@ -20,17 +20,17 @@ export default function page() {
         <div className="text-end text mt-6 mr-6 ">
           <WordComponent title="welcome back" color="text-custom-gray" />
         </div>
-        <HeadingAuth title="Login" />
+        <HeadingForm title="Login" />
 
         <form className="px-14 pt-16">
-          <InputLogin
+          <InputAndLabel
             label="Email"
             id="email"
             type="email"
             placeholder="Enter your email"
           />
 
-          <InputLogin
+          <InputAndLabel
             label="Password"
             id="password"
             type="password"
@@ -46,7 +46,7 @@ export default function page() {
 
           <ValidationMessage errorMassage={message} />
 
-          <AuthButton nameButton="LOG IN" />
+          <Button nameButton="LOG IN" />
         </form>
       </div>
 
