@@ -4,7 +4,7 @@ type ErrorsProps ={
   errorMassage: string
 }
 
-const AuthErrorMessage: React.FC<ErrorsProps> = ({errorMassage}) => {
+const ValidationMessage: React.FC<ErrorsProps> = ({errorMassage}) => {
   return (
     <span className="block px-8 py-4 text-center text-custom-light-coral">
       {errorMassage}
@@ -12,4 +12,4 @@ const AuthErrorMessage: React.FC<ErrorsProps> = ({errorMassage}) => {
   );
 };
 
-export default AuthErrorMessage;
+export default ValidationMessage;
