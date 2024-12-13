@@ -1,5 +1,5 @@
 import HeadingAuth from "@/src/components/HeadingAuth";
-import ForgetLogo from "../../../../public/assets/images/forget-logo.png";
+import ForgetLogo from "../../../../public/assets/images/auth/forget-logo.png";
 import WordComponent from "@/src/components/WordComponent";
 import InputLogin from "@/src/components/InputLogin";
 import AuthErrorMessage from "@/src/components/AuthErrorMessage";

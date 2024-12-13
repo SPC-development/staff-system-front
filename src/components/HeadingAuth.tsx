@@ -1,6 +1,5 @@
-import Image, { StaticImageData } from "next/image";
 import React from "react";
-import ForgetLogo from "../../public/assets/images/forget-logo.png";
+import Image, { StaticImageData } from "next/image";
 
 type HeadingAuthProps = {
   title: string;
