@@ -1,8 +1,7 @@
 import HeadingAuth from "@/src/components/HeadingAuth";
-import ForgetLogo from "../../../../public/assets/images/auth/forget-logo.png";
 import WordComponent from "@/src/components/WordComponent";
 import InputLogin from "@/src/components/InputLogin";
-import AuthErrorMessage from "@/src/components/AuthErrorMessage";
+import ValidationMessage from "@/src/components/ui/forms/ValidationMessage";
 import AuthButton from "@/src/components/AuthButton";
 import TextWithLink from "@/src/components/TextWithLink";
 
@@ -12,9 +11,7 @@ export default function page() {
   return (
     <div
       className="h-screen flex justify-center items-center  bg-custom-light-blue-white shadow-custom-shadow
-      flex-col gap-4
-
-    
+      flex-col gap-4    
     "
     >
       <div className="w-585 h-637 bg-white  rounded-[40px] z-10 
@@ -47,7 +44,7 @@ export default function page() {
             />
           </div>
 
-          <AuthErrorMessage errorMassage={message} />
+          <ValidationMessage errorMassage={message} />
 
           <AuthButton nameButton="LOG IN" />
         </form>
