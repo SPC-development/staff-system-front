@@ -1,6 +1,6 @@
 import Image from "next/image";
 import React from "react";
-import LogoImage from "../../public/assets/images/auth/logo-spc.png";
+import LogoImage from "@auth/logo-spc.png";
 
 const LogoComponent: React.FC = () => {
   return (
