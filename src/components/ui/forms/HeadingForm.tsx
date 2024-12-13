@@ -10,7 +10,7 @@ type HeadingAuthProps = {
   message?: string;
 };
 
-const HeadingAuth: React.FC<HeadingAuthProps> = ({
+const HeadingForm: React.FC<HeadingAuthProps> = ({
   title,
   imageSrc,
   imageAlt = "Image",
@@ -52,4 +52,4 @@ const HeadingAuth: React.FC<HeadingAuthProps> = ({
   );
 };
 
-export default HeadingAuth;
+export default HeadingForm;
