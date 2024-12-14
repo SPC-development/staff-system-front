@@ -11,6 +11,10 @@ const config: Config = {
       colors: {
         // background: "var(--background)",
         // foreground: "var(--foreground)",
+        white: {
+          100: "#FFFFFF",  
+      
+        },
         blue: {
           DEFAULT: "#376BB2",  // الأزرق الأساسي
           50: "#E6F0F6",    
@@ -72,6 +76,25 @@ const config: Config = {
         beige: {
           DEFAULT: "#EEE7CA",
         },
+      },
+      fontFamily: {
+        inter: ['Inter', 'sans-serif'],
+        poppins: ['Poppins', 'sans-serif'],
+        lato: ['Lato', 'sans-serif'],
+        roboto: ['Roboto', 'sans-serif'],
+      },
+      borderRadius: {
+        'sm': '2px',
+        'md': '5px', 
+        'lg': '10px', 
+        'xl': '33px', 
+        'full': '999px', 
+        '44px': '44px', 
+        '6px': '6px',   
+        '8px': '8px', 
+        '4px': '4px', 
+        'top-right-bottom-right': '18px', 
+    
       },
     },
   },
