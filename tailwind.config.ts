@@ -85,6 +85,14 @@ const config: Config = {
         lato: ['Lato', 'sans-serif'],
         roboto: ['Roboto', 'sans-serif'],
       },
+      fontWeight: {
+        light: '300',
+        normal: '400',
+        medium: '500',
+        semibold: '600',
+        bold: '700',
+        extrabold: '800',
+      },
       borderRadius: {
         'sm': '2px',
         'md': '5px', 
@@ -98,6 +106,7 @@ const config: Config = {
         'top-right-bottom-right': '18px', 
     
       },
+    
     },
   },
   plugins: [],
