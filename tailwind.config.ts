@@ -24,11 +24,9 @@ const config: Config = {
           100: "#CAE6FF",   
           200: "#44C1EF",   
           300: "#3DAEE3",   
-          400: "#3588C8",   
           500: "#1167B3",   
           600: "#3A53A0",   
           700: "#006BA6",   
-          800: "#376BB2",   
         },
         secondary: {
           50: "#F8F9FA",
@@ -94,43 +92,47 @@ const config: Config = {
         extrabold: '800',
       },
       fontSize: {
-        'xs': '6px',
-        'sm': '8px',
-        'base': '10px',
-        'tiny': '10.91px',
-        'medium': '12px',   
-        'lg': '13px',
-        'xl': '16px',
-        '2xl': '20px',
-        '3xl': '24px',
-        '4xl': '30px',
-        '5xl': '40px',
-        '6xl': '44px',
-        '7xl': '48px',
+        'xs': '0.375rem',  // 6px
+        'sm': '0.5rem',    // 8px
+        'base': '0.625rem', // 10px
+        'tiny': '0.684rem', // 10.91px
+        'medium': '0.75rem', // 12px
+        'lg': '0.8125rem',  // 13px
+        'xl': '1rem',       // 16px
+        '2xl': '1.25rem',   // 20px
+        '3xl': '1.5rem',    // 24px
+        '4xl': '1.875rem',  // 30px
+        '5xl': '2.5rem',    // 40px
+        '6xl': '2.75rem',   // 44px
+        '7xl': '3rem',      // 48px
       },
       letterSpacing: {
-        'custom-1': '-0.26px',
-        'custom-2': '3%',
-        'custom-3': '0.5px',
-        'custom-4': '-1%',
-        'custom-5': '0.26px',
-        'custom-6': '2%',
+        'tight': '-0.016em',   // -0.26px إلى em
+        'normal': '0.188em',    // 3% إلى em
+        'wide': '0.031em',      // 0.5px إلى em
+        'wider': '-0.063em',    // -1% إلى em
+        'extra-tight': '0.016em', // 0.26px إلى em
+        'extra-wide': '0.125em',  // 2% إلى em
       },
       borderWidth: {
         '1': '1px', 
         '0.25': '0.25px',  
       },
       borderRadius: {
-        'sm': '2px',
-        'md': '5px', 
-        'lg': '10px', 
-        'xl': '33px', 
-        'full': '999px', 
-        '44px': '44px', 
-        '6px': '6px',   
-        '8px': '8px', 
-        '4px': '4px', 
-        'top-right-bottom-right': '18px', 
+        'none': '0px',          // 0px
+        'sm': '0.125rem',       // 2px
+        'default': '0.25rem',   // 4px
+        'md': '0.375rem',       // 6px
+        'lg': '0.5rem',         // 8px
+        'xl': '0.75rem',        // 12px
+        '2xl': '1rem',          // 16px
+        '3xl': '1.5rem',        // 24px
+        '5xl': '2rem',          // 32px 
+        '6xl': '3rem',          // 48px 
+        '21px': '1.3125rem',    // 21px
+        '44px': '2.75rem',     // 44px
+        '33px': '2.0625rem',   // 33px
+        'full': '62.25rem',     // 999px
       },
       spacing: {
         'gap-1': '8px',
