@@ -15,7 +15,10 @@ const config: Config = {
           100: "#FFFFFF",  
       
         },
-        blue: {
+        black: {
+          DEFAULT: '#000000',  
+        },
+        primary: {
           DEFAULT: "#376BB2",  // الأزرق الأساسي
           50: "#E6F0F6",    
           100: "#CAE6FF",   
@@ -27,7 +30,7 @@ const config: Config = {
           700: "#006BA6",   
           800: "#376BB2",   
         },
-        gray: {
+        secondary: {
           50: "#F8F9FA",
           100: "#D9D9D9",
           200: "#939393",
@@ -35,9 +38,8 @@ const config: Config = {
           400: "#5E5E5E",
           500: "#495057",
           600: "#303030",
-          700: "#000000",
         },
-        red: {
+        danger: {
           DEFAULT: "#EA4335",
           50: "#FAD4D5",
           100: "#E4797A",
@@ -46,7 +48,7 @@ const config: Config = {
           400: "#DE3134",
           500: "#9F0B30",
         },
-        green: {
+        success: {
           DEFAULT: "#29CA6D",
           50: "#7EDAAD",
           100: "#46E156",
@@ -54,19 +56,19 @@ const config: Config = {
           300: "#29CA6D",
           400: "#129253",
         },
+        warning: {
+          DEFAULT: "#FFCB43",
+          50: "#EEE7CA",
+          100: "#FFC048",
+          200: "#FFCB43",
+          300: "#FFB800",
+        },
         purple: {
           DEFAULT: "#6F58E9",
           50: "#A78FFF",
           100: "#8A6FFF",
           200: "#6F58E9",
           300: "#9747FF",
-        },
-        yellow: {
-          DEFAULT: "#FFCB43",
-          50: "#EEE7CA",
-          100: "#FFC048",
-          200: "#FFCB43",
-          300: "#FFB800",
         },
         orange: {
           DEFAULT: "#F1B32B",
