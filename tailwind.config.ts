@@ -116,6 +116,10 @@ const config: Config = {
         'custom-5': '0.26px',
         'custom-6': '2%',
       },
+      borderWidth: {
+        '1': '1px', 
+        '0.25': '0.25px',  
+      },
       borderRadius: {
         'sm': '2px',
         'md': '5px', 
@@ -127,7 +131,15 @@ const config: Config = {
         '8px': '8px', 
         '4px': '4px', 
         'top-right-bottom-right': '18px', 
-    
+      },
+      spacing: {
+        'gap-1': '8px',
+        'gap-2': '20px',
+        'gap-3': '12px',
+        'gap-4': '16px',
+        'gap-5': '13px',
+        'gap-6': '6px',
+        'gap-7': '40px',
       },
     
     },
