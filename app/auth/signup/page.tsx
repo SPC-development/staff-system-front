@@ -1,8 +1,7 @@
-import SignupPage from "@/components/authComponents/Signup/signup";
 import React from "react";
 
 const Signup = () => {
-  return <SignupPage />;
+  return <div>Signup</div>;
 };
 
 export default Signup;
