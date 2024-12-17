@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "SPC",
   description: "Staff Management System",
   icons: {
-    icon: "/main-logo.png",
+    icon: "/images/logo.png",
   },
 };
 
