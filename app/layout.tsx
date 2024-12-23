@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-  export const metadata: Metadata = {
-    title: "SPC",
-    description: "Staff Management System",
-    icons: {
-      icon: "/images/logo.png",
-    },
-  };
+export const metadata: Metadata = {
+  title: "SPC",
+  description: "Staff Management System",
+  icons: {
+    icon: "/images/logo.png",
+  },
+};
 
 export default function RootLayout({
   children,
