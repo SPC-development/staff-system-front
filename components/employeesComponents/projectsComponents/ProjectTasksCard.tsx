@@ -1,4 +1,8 @@
 import React from "react";
+import ProjectTasksCardItem from "./projectTasksCardItem";
+import Image from "next/image";
+import MuniProfile from "@/public/images/muni-profile.png";
+import ProgresImage from "@/public/images/progres.png";
 
 const projectTasksCard = () => {
   return (
@@ -16,40 +20,19 @@ const projectTasksCard = () => {
       <h3 className="font-inter text-2xl font-bold leading-7 text-left">
         website
       </h3>
-      
 
-      <div className="flex justify-between">
-        <p className="font-sans text-text-[14px] font-normal leading-[21px] tracking-[-0.01em] text-left text-neutral-400">
-          start date
-        </p>
-        <p className="font-sans text-[14px] font-medium leading-[21px] tracking-[-0.01em]">
-          10 May 2024
-        </p>
-      </div>
-      <div className="flex justify-between">
-        <p className="font-sans text-text-[14px] font-normal leading-[21px] tracking-[-0.01em] text-left text-neutral-400">
-          project manager
-        </p>
-        <p className="font-sans text-[14px] font-medium leading-[21px] tracking-[-0.01em]">
-          Seba atallah
-        </p>
-      </div>
-      <div className="flex justify-between">
-        <p className="font-sans text-text-[14px] font-normal leading-[21px] tracking-[-0.01em] text-left text-neutral-400">
-          members
-        </p>
-        <p className="font-sans text-[14px] font-medium leading-[21px] tracking-[-0.01em]">
-          4 members
-        </p>
-      </div>
-      <div className="flex justify-between">
-        <p className="font-sans text-[14px] font-normal leading-[21px] tracking-[-0.01em] text-left text-neutral-400">
-          project progress
-        </p>
-        <p className="font-sans text-[14px] font-medium leading-[21px] tracking-[-0.01em]">
-          100%
-        </p>
-      </div>
+      <ProjectTasksCardItem title="start date" value="10 May 2024" />
+
+      <ProjectTasksCardItem title="project manager" value="Seba atallah" imageSrc={MuniProfile} />
+
+
+      <ProjectTasksCardItem title="members" value="4 members" />
+
+      <>
+        <ProjectTasksCardItem title="tasks" value="5 tasks" />
+        <Image src={ProgresImage} alt="Progres Image" />
+
+      </>
     </div>
   );
 };
