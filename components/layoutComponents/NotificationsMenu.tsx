@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useState } from "react";
-import bell from "@/public/employeesLayout/bell.svg";
+// import bell from "@/public/employeesLayout/bell.svg";
 import Link from "next/link";
 import { notifications } from "@/utils/constants";
 
@@ -11,7 +11,7 @@ const NotificationsMenu = () => {
   return (
     <div className="relative">
       <button onClick={() => setIsOpen(!isOpen)}>
-        <Image src={bell} alt="" width={40} height={40} />
+        {/* <Image src={bell} alt="" width={40} height={40} /> */}
       </button>
       {isOpen && (
         <div className="fixed right-1/3 w-1/3 mt-2 origin-top-right bg-[#F8F9FA] border border-gray-200 rounded-md shadow-lg ">
