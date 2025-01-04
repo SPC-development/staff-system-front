@@ -1,7 +1,7 @@
 import React from "react";
-import search from "@/public/employeesLayout/search.svg";
-import sun from "@/public/employeesLayout/sun.svg";
-import Image from "next/image";
+// import search from "@/public/employeesLayout/search.svg";
+// import sun from "@/public/employeesLayout/sun.svg";
+// import Image from "next/image";
 import NotificationsMenu from "./NotificationsMenu";
 import UserMenu from "./UserMenu";
 
@@ -11,7 +11,7 @@ const Navbar = () => {
       {/* left  */}
       <p className=" font-bold text-xl w-1/4">Dashboard</p>
       {/* search  */}
-      <div className=" relative h-10 w-1/4">
+      {/* <div className=" relative h-10 w-1/4">
         <Image
           src={search}
           alt=""
@@ -24,7 +24,7 @@ const Navbar = () => {
           placeholder={"Search"}
           className="pl-4 text-sm px-20 py-2 rounded-xl flex items-center w-full"
         />
-      </div>
+      </div> */}
 
       {/* icons  */}
       <div className=" flex gap-4 items-center justify-evenly w-2/4">
@@ -32,7 +32,7 @@ const Navbar = () => {
           <NotificationsMenu />
         </div>
         <UserMenu />
-        <Image src={sun} alt="" className="cursor-pointer" />
+        {/* <Image src={sun} alt="" className="cursor-pointer" /> */}
       </div>
     </div>
   );
