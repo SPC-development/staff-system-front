@@ -1,18 +1,18 @@
 "use client";
-import Image from "next/image";
+// import Image from "next/image";
 import React, { useState } from "react";
-import admin from "@/public/employeesLayout/greenAdmin.svg";
-import Ellipse from "@/public/employeesLayout/profile.svg";
-import chevrondown from "@/public/chevron-down.png";
-import setting from "@/public/employeesLayout/Setting.svg";
-import logout from "@/public/employeesLayout/Logout.svg";
+// import admin from "@/public/employeesLayout/greenAdmin.svg";
+// import Ellipse from "@/public/employeesLayout/profile.svg";
+// import chevrondown from "@/public/chevron-down.png";
+// import setting from "@/public/employeesLayout/Setting.svg";
+// import logout from "@/public/employeesLayout/Logout.svg";
 
 const UserMenu = () => {
   const [isOpen, setIsOpen] = useState<Boolean>(false);
 
   return (
     <div className="relative">
-      <div className="flex gap-2 ">
+      {/* <div className="flex gap-2 ">
         <Image src={Ellipse} alt="" width={40} />
         <div className="flex flex-col ">
           <div className="flex gap-2">
@@ -46,7 +46,7 @@ const UserMenu = () => {
             </div>
           </div>
         </div>
-      )}
+      )} */}
     </div>
   );
 };

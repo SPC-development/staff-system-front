@@ -1,19 +1,19 @@
 import React from "react";
-import logo from "../../public/main-logo.png";
-import home from "../../public/employeesLayout/home.svg";
-import projects from "../../public/employeesLayout/Projects.svg";
-import setting from "../../public/employeesLayout/Setting.svg";
-import logout from "../../public/employeesLayout/Logout.svg";
-import ratting from "../../public/employeesLayout/Ratings.svg";
-import support from "../../public/employeesLayout/Support.svg";
-import meetings from "../../public/employeesLayout/Meetings.svg";
+// import logo from "../../public/main-logo.png";
+// import home from "../../public/employeesLayout/home.svg";
+// import projects from "../../public/employeesLayout/Projects.svg";
+// import setting from "../../public/employeesLayout/Setting.svg";
+// import logout from "../../public/employeesLayout/Logout.svg";
+// import ratting from "../../public/employeesLayout/Ratings.svg";
+// import support from "../../public/employeesLayout/Support.svg";
+// import meetings from "../../public/employeesLayout/Meetings.svg";
 import Link from "next/link";
 import Image from "next/image";
 
 const SideBar = () => {
   return (
     <div>
-      <div className="flex flex-col items-center py-8 ">
+      {/* <div className="flex flex-col items-center py-8 ">
         <Link href={"/"}>
           <Image src={logo} alt="" width={60} height={60} />
         </Link>
@@ -52,7 +52,7 @@ const SideBar = () => {
           <Image src={logout} alt="" />
           <p className="text-red-700">Log Out</p>
         </Link>
-      </div>
+      </div> */}
     </div>
   );
 };
