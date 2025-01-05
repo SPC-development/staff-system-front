@@ -36,6 +36,7 @@ const config: Config = {
           400: "#5E5E5E",
           500: "#495057",
           600: "#303030",
+          700: "#212529",
         },
         danger: {
           DEFAULT: "#EA4335",
@@ -45,6 +46,7 @@ const config: Config = {
           300: "#EA4335",
           400: "#DE3134",
           500: "#9F0B30",
+          
         },
         success: {
           DEFAULT: "#29CA6D",
@@ -53,6 +55,7 @@ const config: Config = {
           200: "#19D176",
           300: "#29CA6D",
           400: "#129253",
+          600: "#2FB896",
         },
         warning: {
           DEFAULT: "#FFCB43",
@@ -107,12 +110,18 @@ const config: Config = {
         '7xl': '3rem',      // 48px
       },
       letterSpacing: {
+        'tight2': '-0.01em',
         'tight': '-0.016em',   // -0.26px إلى em
         'normal': '0.188em',    // 3% إلى em
         'wide': '0.031em',      // 0.5px إلى em
         'wider': '-0.063em',    // -1% إلى em
         'extra-tight': '0.016em', // 0.26px إلى em
         'extra-wide': '0.125em',  // 2% إلى em
+      },
+      lineHeight: {
+        'tight': '1.2',      // تباعد سطر ضيق
+        'normal': '1.5',     // تباعد سطر عادي
+        'relaxed': '1.75',   // تباعد سطر مرخي
       },
       borderWidth: {
         '1': '1px', 
