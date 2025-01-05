@@ -1,7 +1,7 @@
 import { ReactNode } from 'react';
-import Navbar from '../layoutComponents/Navbar';
-import SideBar from '../layoutComponents/Sidebar';
+import SideBar from './navigation/Sidebar';
 import Container from './layout/Container';
+import Navbar from './navigation/Navbar';
 
 export default function Layout({ children }: { children: ReactNode }) {
 	return (
