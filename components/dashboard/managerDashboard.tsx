@@ -26,7 +26,7 @@ const ManagerDashboard = () => {
             title: "completed",
             width: "54px",
             textColor: "primary-700",
-            bgColor: "primary-50",
+            bgColor: "bg-primary-50",
             size: "[8px]",
           }}
           butnIno={{
@@ -51,7 +51,7 @@ const ManagerDashboard = () => {
             title: "completed",
             width: "54px",
             textColor: "primary-700",
-            bgColor: "primary-50",
+            bgColor: "bg-primary-50",
             size: "[8px]",
           }}
           butnIno={{
@@ -76,7 +76,7 @@ const ManagerDashboard = () => {
             title: "completed",
             width: "54px",
             textColor: "primary-700",
-            bgColor: "primary-50",
+            bgColor: "bg-primary-50",
             size: "[8px]",
           }}
           butnIno={{

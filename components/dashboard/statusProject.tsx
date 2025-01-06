@@ -16,7 +16,7 @@ const StatusProject: React.FC<StatusProjectProps> = ({
 }) => {
   return (
     <div
-      className={`w-${statusWidth} text-${statusTextColor} rounded-[4px] bg-${statusBackground} p-1 font-inter text-${statusSize} font-medium leading-[14.52px] text-center`}
+      className={`w-${statusWidth} text-${statusTextColor} rounded-[4px] ${statusBackground} p-1 font-inter text-${statusSize} font-medium leading-[14.52px] text-center`}
     >
       {statusTitle}
     </div>
