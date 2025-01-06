@@ -33,7 +33,7 @@ const ManagerDashboard = () => {
             btnTitle: "4 days left",
             btnWidth: "fit",
             btnBg: "bg-danger-400",
-            btnTextColor: "white-100",
+            btnTextColor: "text-white-100",
           }}
         />
         <CameCloserProjectsCard
@@ -58,7 +58,7 @@ const ManagerDashboard = () => {
             btnTitle: "4 days left",
             btnWidth: "fit",
             btnBg: "bg-orange-100",
-            btnTextColor: "white-100",
+            btnTextColor: "text-white-100",
           }}
         />
         <CameCloserProjectsCard
@@ -83,7 +83,7 @@ const ManagerDashboard = () => {
             btnTitle: "4 days left",
             btnWidth: "fit",
             btnBg: "bg-primary-600",
-            btnTextColor: "white-100",
+            btnTextColor: "text-white-100",
           }}
         />
       </div>

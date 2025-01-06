@@ -15,7 +15,7 @@ const Button: React.FC<ButtonProps> = ({
 }) => {
   return (
     <button
-      className={`mx-auto w-${btnWidth} px-11 py-1 ${btnBg} outline-none text-${btnTextColor} rounded-default`}
+      className={`mx-auto w-${btnWidth} px-11 py-1 ${btnBg} outline-none ${btnTextColor} rounded-default`}
     >
       {btnTitle}
     </button>
