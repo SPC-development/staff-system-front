@@ -14,6 +14,7 @@ const config: Config = {
         white: {
           100: "#FFFFFF",
 
+<<<<<<< HEAD
         },
         primary: {
           '100': '#2FB896', // أخضر رئيسي
@@ -22,6 +23,21 @@ const config: Config = {
           '40': '#2FB89666', // أخضر رئيسي 40%
           '20': '#2FB89633', // أخضر رئيسي 20%
           'completed-light': '#BBE2CE80', // أخضر فاتح مع شفافية 80%
+=======
+        },
+        black: {
+          DEFAULT: '#000000',
+        },
+        primary: {
+          DEFAULT: "#376BB2",  // الأزرق الأساسي
+          50: "#E6F0F6",
+          100: "#CAE6FF",
+          200: "#44C1EF",
+          300: "#3DAEE3",
+          500: "#1167B3",
+          600: "#3A53A0",
+          700: "#006BA6",
+>>>>>>> afc3f8e (style: format tailwind.config.ts for consistency and readability and add borderRadius => '2xxl': '1.125rem',       // 18px)
         },
         secondary: {
           '100': '#6C757D', // رمادي داكن
@@ -167,6 +183,7 @@ const config: Config = {
         'lg': '0.5rem',         // 8px
         'xl': '0.75rem',        // 12px
         '2xl': '1rem',          // 16px
+        '2xxl': '1.125rem',       // 18px
         '3xl': '1.5rem',        // 24px
         '5xl': '2rem',          // 32px 
         '6xl': '3rem',          // 48px 
