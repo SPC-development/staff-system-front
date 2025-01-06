@@ -163,13 +163,12 @@ const config: Config = {
         'full': '62.25rem',     // 999px
       },
       spacing: {
-        'gap-1': '8px',
-        'gap-2': '20px',
-        'gap-3': '12px',
-        'gap-4': '16px',
-        'gap-5': '13px',
-        'gap-6': '6px',
-        'gap-7': '40px',
+        'gap-1': '6px',
+        'gap-2': '8px',
+        'gap-3': '10px',
+        'gap-4': '12px',
+        'gap-5': '14px',
+        'gap-6': '16px',
       },
     
     },
