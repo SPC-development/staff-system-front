@@ -38,6 +38,7 @@ const config: Config = {
           500: "#495057",
           600: "#303030",
           800: "#2B2C2E",
+          900: "#212529"
         },
         danger: {
           DEFAULT: "#EA4335",
@@ -55,6 +56,7 @@ const config: Config = {
           200: "#19D176",
           300: "#29CA6D",
           400: "#129253",
+          500: "#468585",
         },
         warning: {
           DEFAULT: "#FFCB43",
@@ -101,6 +103,7 @@ const config: Config = {
         'medium': '0.75rem', // 12px
         'lg': '0.8125rem',  // 13px
         'xl': '1rem',       // 16px
+        '18': '1.125rem',       // 18px 
         '2xl': '1.25rem',   // 20px
         '3xl': '1.5rem',    // 24px
         '4xl': '1.875rem',  // 30px
