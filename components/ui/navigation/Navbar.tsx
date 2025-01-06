@@ -1,9 +1,9 @@
-import NotificationsMenu from '@/components/layoutComponents/NotificationsMenu';
-import UserMenu from '@/components/layoutComponents/UserMenu';
 import React from 'react';
 // import search from "@/public/employeesLayout/search.svg";
 // import sun from "@/public/employeesLayout/sun.svg";
 // import Image from "next/image";
+import UserMenu from './UserMenu';
+import NotificationsMenu from './NotificationsMenu';
 
 const Navbar = () => {
 	return (
