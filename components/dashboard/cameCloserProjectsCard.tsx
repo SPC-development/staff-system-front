@@ -5,6 +5,7 @@ import Image from "next/image";
 import ImageProg from "@/public/images/prog.png";
 import StatusProject from "./statusProject";
 import ButtonProjectsCard from "./buttonProjectsCard";
+import Button from "../ui/buttons/button";
 
 type CameCloserProjectsCardProps = {
   title: string;
@@ -75,7 +76,7 @@ const CameCloserProjectsCard: React.FC<CameCloserProjectsCardProps> = ({
         <Image src={ImageProg} alt="ImageProg" />
       </>
 
-      <ButtonProjectsCard
+      <Button
         btnTitle={butnIno.btnTitle}
         btnWidth={butnIno.btnWidth}
         btnBg={butnIno.btnBg}
