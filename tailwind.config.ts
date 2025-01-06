@@ -27,6 +27,7 @@ const config: Config = {
           500: "#1167B3",
           600: "#3A53A0",
           700: "#006BA6",
+          800: "#3588C8",
         },
         secondary: {
           50: "#F8F9FA",
@@ -36,6 +37,7 @@ const config: Config = {
           400: "#5E5E5E",
           500: "#495057",
           600: "#303030",
+          800: "#2B2C2E",
         },
         danger: {
           DEFAULT: "#EA4335",
