@@ -7,7 +7,7 @@ type ButtonProps = {
   btnTextColor: string;
 };
 
-const button: React.FC<ButtonProps> = ({
+const Button: React.FC<ButtonProps> = ({
   btnTitle,
   btnWidth,
   btnBg,
@@ -22,4 +22,4 @@ const button: React.FC<ButtonProps> = ({
   );
 };
 
-export default button;
+export default Button;
