@@ -4,9 +4,15 @@ import React, { ReactNode } from 'react';
 
 const AuthLayout = ({ children }: { children: ReactNode }) => {
 	return (
-		<div>
-			<div>{children}</div>
+		<html lang="en">
+			<body className={`antialiased`}>
+			<div className="flex h-screen bg-gray-100">
+			<main className="flex-1 flex flex-col">
+					{children}
+			</main>
 		</div>
+			</body>
+		</html>
 	);
 };
 
