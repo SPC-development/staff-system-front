@@ -1,4 +1,4 @@
-import ManagerDashboard from "@/components/managerComponents/managerDashboard/managerDashboard";
+import ManagerDashboard from "@/components/dashboard/managerDashboard";
 
 const Home = () => {
   return <div>
