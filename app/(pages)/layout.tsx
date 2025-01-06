@@ -5,5 +5,5 @@ export default function PagesLayout({
 }: Readonly<{
 	children: React.ReactNode;
 }>) {
-	return <Layout children={children} />;
+	return <Layout>{children}</Layout>;
 }
