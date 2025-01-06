@@ -12,21 +12,21 @@ const config: Config = {
         // background: "var(--background)",
         // foreground: "var(--foreground)",
         white: {
-          100: "#FFFFFF",  
-      
+          100: "#FFFFFF",
+
         },
         black: {
-          DEFAULT: '#000000',  
+          DEFAULT: '#000000',
         },
         primary: {
           DEFAULT: "#376BB2",  // الأزرق الأساسي
-          50: "#E6F0F6",    
-          100: "#CAE6FF",   
-          200: "#44C1EF",   
-          300: "#3DAEE3",   
-          500: "#1167B3",   
-          600: "#3A53A0",   
-          700: "#006BA6",   
+          50: "#E6F0F6",
+          100: "#CAE6FF",
+          200: "#44C1EF",
+          300: "#3DAEE3",
+          500: "#1167B3",
+          600: "#3A53A0",
+          700: "#006BA6",
         },
         secondary: {
           50: "#F8F9FA",
@@ -115,8 +115,8 @@ const config: Config = {
         'extra-wide': '0.125em',  // 2% إلى em
       },
       borderWidth: {
-        '1': '1px', 
-        '0.25': '0.25px',  
+        '1': '1px',
+        '0.25': '0.25px',
       },
       borderRadius: {
         'none': '0px',          // 0px
@@ -126,6 +126,7 @@ const config: Config = {
         'lg': '0.5rem',         // 8px
         'xl': '0.75rem',        // 12px
         '2xl': '1rem',          // 16px
+        '2xxl': '1.125rem',       // 18px
         '3xl': '1.5rem',        // 24px
         '5xl': '2rem',          // 32px 
         '6xl': '3rem',          // 48px 
@@ -143,7 +144,7 @@ const config: Config = {
         'gap-6': '6px',
         'gap-7': '40px',
       },
-    
+
     },
   },
   plugins: [],
