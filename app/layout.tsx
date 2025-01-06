@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import Layout from '@/components/ui/Layout';
 
 export const metadata: Metadata = {
 	title: 'SPC',
