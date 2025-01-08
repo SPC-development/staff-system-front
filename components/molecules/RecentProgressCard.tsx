@@ -21,14 +21,14 @@ const RecentProgressCard: React.FC<RecentProgressCardProps> = ({
   membersNums,
 }) => {
   return (
-    <div className="bg-white-100 py-[31px] px-5 rounded-xl shadow-[0px_2px_20px_0px_#00000012]">
+    <div className="bg-white-100 py-gap-31 px-5 rounded-xl shadow-[0px_2px_20px_0px_#00000012]">
       <header className="flex items-center justify-between gap-1">
         <p className="flex gap-1 text-14 font-normal text-secondary-100 uppercase">
           Deadline
           <span className="text-sub-sub-secondary-100">{deadline}</span>
         </p>
         <span
-          className={`bg-blue-extra-light-20 ${statusColor} text-medium font-semibold rounded-[4px] py-1 px-2`}
+          className={`bg-blue-extra-light-20 ${statusColor} text-medium font-semibold rounded-default py-1 px-2`}
         >
           {projectStatusText}
         </span>
