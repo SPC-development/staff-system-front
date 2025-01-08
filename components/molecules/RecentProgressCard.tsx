@@ -25,7 +25,7 @@ const RecentProgressCard: React.FC<RecentProgressCardProps> = ({
       <header className="flex items-center justify-between gap-1">
         <p className="flex gap-1 text-[14px] font-normal text-[#6C757D] uppercase">
           Deadline
-          <span className="text-[#495057]">{deadline}</span>
+          <span className="text-sub-sub-secondary-100">{deadline}</span>
         </p>
         <span
           className={`bg-[#E6F0F6] ${statusColor} text-[12px] font-semibold rounded-[4px] py-1 px-2`}
@@ -37,13 +37,13 @@ const RecentProgressCard: React.FC<RecentProgressCardProps> = ({
       <ul className="flex flex-col gap-3">
         <li className="flex items-center justify-between">
           <p className="text-[#939393] font-normal text-lg">Start Date</p>
-          <span className="text-[#495057] font-medium text-lg">
+          <span className="text-sub-sub-secondary-100 font-medium text-lg">
             {startDate}
           </span>
         </li>
         <li className="flex items-center justify-between">
           <p className="text-[#939393] font-normal text-lg">Members</p>
-          <span className="text-[#495057] font-medium text-lg">
+          <span className="text-sub-sub-secondary-100 font-medium text-lg">
             {membersNums} Members
           </span>
         </li>

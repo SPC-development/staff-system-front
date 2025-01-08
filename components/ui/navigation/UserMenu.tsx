@@ -38,7 +38,7 @@ const UserMenu = () => {
           <div className="p-2">
             <div className="flex items-center gap-3 my-1">
               <Image src={setting} alt="" width={15} height={15} />
-              <h1 className=" text-[#495057] font-medium">Settings</h1>
+              <h1 className=" text-sub-sub-secondary-100 font-medium">Settings</h1>
             </div>
             <div className="flex items-center gap-3 my-1">
               <Image src={logout} alt="" width={15} height={15} />
