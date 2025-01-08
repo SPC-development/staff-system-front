@@ -23,8 +23,8 @@ const ProgressBar: React.FC<ProgressBarProps> = ({
   return (
     <div className="w-full mx-auto mt-3">
       <div className="flex items-center justify-between mb-2">
-        <span className={`${titleColor} font-normal text-[14px]`}>{title}</span>
-        <span className={`${percentageLabelColor} font-medium text-[14px]`}>
+        <span className={`${titleColor} font-normal text-14`}>{title}</span>
+        <span className={`${percentageLabelColor} font-medium text-14`}>
           {percentageLabel}
         </span>
       </div>
