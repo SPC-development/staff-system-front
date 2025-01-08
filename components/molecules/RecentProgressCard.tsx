@@ -23,7 +23,7 @@ const RecentProgressCard: React.FC<RecentProgressCardProps> = ({
   return (
     <div className="bg-white-100 py-[31px] px-5 rounded-xl shadow-[0px_2px_20px_0px_#00000012]">
       <header className="flex items-center justify-between gap-1">
-        <p className="flex gap-1 text-[14px] font-normal text-[#6C757D] uppercase">
+        <p className="flex gap-1 text-[14px] font-normal text-secondary-100 uppercase">
           Deadline
           <span className="text-sub-sub-secondary-100">{deadline}</span>
         </p>

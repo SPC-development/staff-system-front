@@ -63,7 +63,7 @@ const Notifications = () => {
 									width={32}
 									height={32}
 								/>
-								<div className="text-xs text-[#6C757D] leading-3">
+								<div className="text-xs text-secondary-100 leading-3">
 									<p>
 										<span className="text-black text-sm font-semibold">
 											{notification.userName}
@@ -89,7 +89,7 @@ const Notifications = () => {
 						</div>
 					))
 				) : (
-					<p className="text-[#6C757D]">No notifications to show.</p>
+					<p className="text-secondary-100">No notifications to show.</p>
 				)}
 			</div>
 		</div>

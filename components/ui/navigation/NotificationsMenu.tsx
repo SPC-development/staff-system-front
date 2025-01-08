@@ -28,7 +28,7 @@ const NotificationsMenu = () => {
 						</Link>
 					</div>
 					<div>
-						<span className="p-4 my-2 text-[#6C757D] ">Today</span>
+						<span className="p-4 my-2 text-secondary-100 ">Today</span>
 						{notifications.map(notification => (
 							<div
 								key={notification.id}
@@ -46,7 +46,7 @@ const NotificationsMenu = () => {
 										height={32}
 									/>
 
-									<p className="text-xs text-[#6C757D] leading-3">
+									<p className="text-xs text-secondary-100 leading-3">
 										<span className="text-black text-sm font-semibold">
 											{notification.userName}
 										</span>{' '}
