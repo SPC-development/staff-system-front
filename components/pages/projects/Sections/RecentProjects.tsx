@@ -5,7 +5,7 @@ import { RECENT_PROJECTS } from "@/mock/RecentProjects";
 import ProgressBar from "@/components/atoms/ProgressBar";
 
 const statusClasses = {
-  "In progress": "bg-[#E6F0F6] text-[#006BA6]",
+  "In progress": "bg-blue-extra-light-20 text-[#006BA6]",
   completed: "bg-[#BBE2CE80] text-[#129253]",
   pending: "bg-[#F1B32B66] text-[#88610C]",
 };
@@ -43,7 +43,7 @@ const RecentProjects = () => {
                 percentageLabelColor={"text-[#376BB2]"}
                 percentageLabel={`${percentageProgress}%`}
                 percentage={percentage}
-                progressBgColor={"bg-[#E6F0F6]"}
+                progressBgColor={"bg-blue-extra-light-20"}
                 progressColor={"bg-[#006BA6]"}
               />
             </RecentProgressCard>

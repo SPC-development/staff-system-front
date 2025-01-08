@@ -28,7 +28,7 @@ const RecentProgressCard: React.FC<RecentProgressCardProps> = ({
           <span className="text-sub-sub-secondary-100">{deadline}</span>
         </p>
         <span
-          className={`bg-[#E6F0F6] ${statusColor} text-medium font-semibold rounded-[4px] py-1 px-2`}
+          className={`bg-blue-extra-light-20 ${statusColor} text-medium font-semibold rounded-[4px] py-1 px-2`}
         >
           {projectStatusText}
         </span>
