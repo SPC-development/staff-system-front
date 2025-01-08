@@ -12,8 +12,8 @@ const config: Config = {
         // background: "var(--background)",
         // foreground: "var(--foreground)",
         white: {
-          100: "#FFFFFF",  
-      
+          100: "#FFFFFF",
+
         },
         primary: {
           '100': '#2FB896', // أخضر رئيسي
@@ -21,6 +21,7 @@ const config: Config = {
           '60': '#2FB89699', // أخضر رئيسي 60%
           '40': '#2FB89666', // أخضر رئيسي 40%
           '20': '#2FB89633', // أخضر رئيسي 20%
+          'completed-light': '#BBE2CE80', // أخضر فاتح مع شفافية 80%
         },
         secondary: {
           '100': '#6C757D', // رمادي داكن
@@ -38,12 +39,13 @@ const config: Config = {
           '200': '#212529',
         },
         sub: {
-          'sub-primary': {
+          'c': {
             '100': '#468585', // أخضر غامق
             '80': '#468585CC', // أخضر غامق 80%
             '60': '#46858599', // أخضر غامق 60%
             '40': '#46858566', // أخضر غامق 40%
             '20': '#46858533', // أخضر غامق 20%
+            'completed-light': '#BBE2CE80', // أخضر فاتح مع شفافية 80%
           },
           'sub-secondary': {
             '100': '#495057', // رمادي متوسط
@@ -67,7 +69,7 @@ const config: Config = {
             '20': '#93939333', // رمادي متوسط 20%
           },
         },
-        
+
         red: {
           'base': '#E4797A', // أحمر أساسي
           'lighter': '#EA4335', // أحمر فاتح
@@ -86,6 +88,8 @@ const config: Config = {
           'darker': '#3A53A0CC', // أزرق غامق مع شفافية 20%
           'extra-light': '#006BA6', // أزرق فاتح جدًا
           'extra-light-20': '#E6F0F6', // أزرق فاتح جدًا مع شفافية 20%
+          //  494A4C
+          'darkest': '#494A4C', // أزرق غامق جدًا
         },
         purple: {
           'base': '#9747FF', // بنفسيجي أساسي
@@ -102,6 +106,8 @@ const config: Config = {
           'warm-30': '#FA893633', // برتقالي دافئ مع شفافية 30%
           'darker': '#F1B32B', // برتقالي دافئ أكثر
           'darkest': '#ED9D5D', // برتقالي غامق
+          'pending-light': '#F1B32B66', // برتقالي فاتح مع شفافية 60% 
+          'dark': '#88610C', // برتقالي داكن
         },
 
         beige: {
@@ -149,8 +155,8 @@ const config: Config = {
         'extra-wide': '0.125em',  // 2% إلى em
       },
       borderWidth: {
-        '1': '1px', 
-        '0.25': '0.25px',  
+        '1': '1px',
+        '0.25': '0.25px',
       },
       borderRadius: {
         'none': '0px',          // 0px
@@ -182,7 +188,7 @@ const config: Config = {
         'gap-11': '26px',
         'gap-12': '28px',
         'gap-13': '30px',
-        
+
         'gap-14': '32px',
         'gap-15': '34px',
         'gap-16': '36px',
@@ -191,9 +197,9 @@ const config: Config = {
         'gap-19': '42px',
         'gap-20': '44px',
         'gap-30': '80px',
-        'gap-31':'31px'
+        'gap-31': '31px'
       },
-    
+
     },
   },
   plugins: [],
