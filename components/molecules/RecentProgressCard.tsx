@@ -33,7 +33,7 @@ const RecentProgressCard: React.FC<RecentProgressCardProps> = ({
           {projectStatusText}
         </span>
       </header>
-      <h3 className="text-2xl font-bold text-[#212529] my-3">{projectTitle}</h3>
+      <h3 className="text-2xl font-bold text-dark-200 my-3">{projectTitle}</h3>
       <ul className="flex flex-col gap-3">
         <li className="flex items-center justify-between">
           <p className="text-[#939393] font-normal text-lg">Start Date</p>
