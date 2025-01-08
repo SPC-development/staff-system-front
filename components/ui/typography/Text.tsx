@@ -1,13 +1,7 @@
+import { FontWeight, TextProps, TextSize } from '@/utils/Types/type';
 import React from 'react';
 
-type FontWeight = 'light' | 'normal' | 'medium' | 'semibold' | 'bold';
-type TextSize = 'xs' | 'sm' | 'base' | 'lg';
 
-interface TextProps {
-    children: React.ReactNode;
-    weight?: FontWeight;
-    size?: TextSize;
-}
 
 const weightClasses: Record<FontWeight, string> = {
     light: 'font-light',
@@ -21,19 +15,22 @@ const sizeClasses: Record<TextSize, string> = {
     xs: 'text-xs',
     sm: 'text-sm',
     base: 'text-base',
-    lg: 'text-lg'
+    lg: 'text-lg',
+    xl: 'text-xl',
+    '2xl': 'text-2xl'
 };
 
 const Text = ({
     children,
     weight = 'normal',
     size = 'base',
+    className = '',
 }: TextProps) => {
     const weightClass = weightClasses[weight];
     const sizeClass = sizeClasses[size];
 
     return (
-        <p className={`${weightClass} ${sizeClass}`.trim()}>
+        <p className={`${weightClass} ${sizeClass} ${className}`.trim()}>
             {children}
         </p>
     );
