@@ -37,8 +37,8 @@ const Notifications = () => {
 						onClick={() => setSelected(type)}
 						className={`border-b-2 ${
 							selected === type
-								? 'text-[#376BB2] border-b-[#376BB2]'
-								: 'text-sub-sub-gray-100 border-b-[#939393]'
+								? 'text-blue-dark-20 border-b-blue-dark-20'
+								: 'text-sub-sub-gray-100 border-b-sub-sub-gray-100'
 						}`}
 					>
 						{type === 'Unread' ? `Unread (${unreadCount})` : type}
@@ -53,7 +53,7 @@ const Notifications = () => {
 						<div
 							key={notification.id}
 							className={`rounded-lg my-2 w-3/4 p-4 ${
-								notification.isNew ? 'bg-[#EAF6FF]' : 'bg-[#F8F9FA]'
+								notification.isNew ? 'bg-darkest-20' : 'bg-lightest'
 							}`}
 						>
 							<div className="flex items-start gap-2">
@@ -80,10 +80,10 @@ const Notifications = () => {
 							</div>
 							{notification.type === 'invite' && (
 								<div className="flex justify-end gap-2 mt-2">
-									<button className="text-white bg-[#3588C8] py-1 px-3 rounded-lg">
+									<button className="text-white bg-blue-lighter py-1 px-3 rounded-lg">
 										Accept
 									</button>
-									<button className="text-[#E4797A]">Reject</button>
+									<button className="text-red-base">Reject</button>
 								</div>
 							)}
 						</div>

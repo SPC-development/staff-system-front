@@ -41,7 +41,7 @@ const RecentProjects = () => {
               <ProgressBar
                 title={"Project Progress"}
                 titleColor={"text-sub-sub-gray-100"}
-                percentageLabelColor={"text-[#376BB2]"}
+                percentageLabelColor={"text-blue-dark-20"}
                 percentageLabel={`${percentageProgress}%`}
                 percentage={percentage}
                 progressBgColor={"bg-blue-extra-light-20"}

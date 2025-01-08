@@ -12,8 +12,8 @@ const config: Config = {
         // background: "var(--background)",
         // foreground: "var(--foreground)",
         white: {
-          100: "#FFFFFF",  
-      
+          100: "#FFFFFF",
+
         },
         primary: {
           '100': '#2FB896', // أخضر رئيسي
@@ -69,7 +69,7 @@ const config: Config = {
             '20': '#93939333', // رمادي متوسط 20%
           },
         },
-        
+
         red: {
           'base': '#E4797A', // أحمر أساسي
           'lighter': '#EA4335', // أحمر فاتح
@@ -88,8 +88,9 @@ const config: Config = {
           'darker': '#3A53A0CC', // أزرق غامق مع شفافية 20%
           'extra-light': '#006BA6', // أزرق فاتح جدًا
           'extra-light-20': '#E6F0F6', // أزرق فاتح جدًا مع شفافية 20%
-          //  494A4C
+          'lightest': '#F8F9FA', // أزرق فاتح جدًا
           'darkest': '#494A4C', // أزرق غامق جدًا
+          'darkest-20': '#494A4C33', // أزرق غامق جدًا مع شفافية 20%
         },
         purple: {
           'base': '#9747FF', // بنفسيجي أساسي
@@ -107,7 +108,7 @@ const config: Config = {
           'darker': '#F1B32B', // برتقالي دافئ أكثر
           'darkest': '#ED9D5D', // برتقالي غامق
           'pending-light': '#F1B32B66', // برتقالي فاتح مع شفافية 60% 
-            'dark': '#88610C', // برتقالي داكن
+          'dark': '#88610C', // برتقالي داكن
         },
 
         beige: {
@@ -155,8 +156,8 @@ const config: Config = {
         'extra-wide': '0.125em',  // 2% إلى em
       },
       borderWidth: {
-        '1': '1px', 
-        '0.25': '0.25px',  
+        '1': '1px',
+        '0.25': '0.25px',
       },
       borderRadius: {
         'none': '0px',          // 0px
@@ -188,7 +189,7 @@ const config: Config = {
         'gap-11': '26px',
         'gap-12': '28px',
         'gap-13': '30px',
-        
+
         'gap-14': '32px',
         'gap-15': '34px',
         'gap-16': '36px',
@@ -197,12 +198,12 @@ const config: Config = {
         'gap-19': '42px',
         'gap-20': '44px',
         'gap-30': '80px',
-        'gap-23':'23px',
-        'gap-31':'31px',
-        'gap-56':'56px',
-        'gap-72':'72px',
+        'gap-23': '23px',
+        'gap-31': '31px',
+        'gap-56': '56px',
+        'gap-72': '72px',
       },
-    
+
     },
   },
   plugins: [],
