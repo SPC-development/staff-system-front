@@ -26,7 +26,7 @@ const CardMd: React.FC<CardMdProps> = ({
         {title}
       </p>
       <p
-        className={`font-inter text-xl font-medium leading-[30px] tracking-wider text-left`}
+        className={`font-inter text-xl font-medium leading-7 tracking-wider text-left`}
       >
         {description}
       </p>
