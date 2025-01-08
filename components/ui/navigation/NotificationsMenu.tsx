@@ -55,7 +55,7 @@ const NotificationsMenu = () => {
 											{notification.companyName}
 										</span>
 									</p>
-									<span className="text-[9px] text-[#939393]">
+									<span className="text-[9px] text-sub-sub-gray-100">
 										{notification.time}
 									</span>
 								</div>

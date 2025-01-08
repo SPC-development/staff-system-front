@@ -38,7 +38,7 @@ const Notifications = () => {
 						className={`border-b-2 ${
 							selected === type
 								? 'text-[#376BB2] border-b-[#376BB2]'
-								: 'text-[#939393] border-b-[#939393]'
+								: 'text-sub-sub-gray-100 border-b-[#939393]'
 						}`}
 					>
 						{type === 'Unread' ? `Unread (${unreadCount})` : type}
@@ -73,7 +73,7 @@ const Notifications = () => {
 											{notification.companyName}
 										</span>
 									</p>
-									<span className="text-[9px] text-[#939393] mt-0.5">
+									<span className="text-[9px] text-sub-sub-gray-100 mt-0.5">
 										{notification.time}
 									</span>
 								</div>
