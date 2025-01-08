@@ -182,6 +182,7 @@ const config: Config = {
         'gap-11': '26px',
         'gap-12': '28px',
         'gap-13': '30px',
+        
         'gap-14': '32px',
         'gap-15': '34px',
         'gap-16': '36px',
@@ -190,6 +191,7 @@ const config: Config = {
         'gap-19': '42px',
         'gap-20': '44px',
         'gap-30': '80px',
+        'gap-31':'31px'
       },
     
     },
