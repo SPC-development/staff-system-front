@@ -29,6 +29,6 @@
     ".next/types/**/*.ts",
     "app/layout.tsx",
     "app/page.tsx"
-  ],
+],
   "exclude": ["node_modules"]
 }
