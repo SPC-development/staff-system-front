@@ -17,7 +17,7 @@ const RecentProjects = () => {
       <h2 className="text-darkest text-3xl font-semibold mb-6">
         Recent Projects
       </h2>
-      <div className="grid grid-cols-[repeat(auto-fill,_minmax(477px,_1fr))] gap-x-[56px] gap-y-[32px]">
+      <div className="grid grid-cols-[repeat(auto-fill,_minmax(477px,_1fr))] gap-x-gap-56 gap-y-gap-14">
         {RECENT_PROJECTS.map(
           ({
             id,
