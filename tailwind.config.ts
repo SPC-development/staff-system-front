@@ -134,6 +134,7 @@ const config: Config = {
         '5xl': '2.5rem',    // 40px
         '6xl': '2.75rem',   // 44px
         '7xl': '3rem',      // 48px
+        '14': '0.875rem',     // 14px
       },
       letterSpacing: {
         'tight': '-0.016em',   // -0.26px إلى em
