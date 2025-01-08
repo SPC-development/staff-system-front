@@ -134,6 +134,10 @@ const config: Config = {
         '5xl': '2.5rem',    // 40px
         '6xl': '2.75rem',   // 44px
         '7xl': '3rem',      // 48px
+        '8xl': '3.5rem',    // 56px
+        '9xl': '4rem',      // 64px
+        '10xl': '4.5rem',   // 72px
+        '11xl': '5rem',     // 80px
         '14': '0.875rem',     // 14px
       },
       letterSpacing: {
@@ -171,6 +175,21 @@ const config: Config = {
         'gap-4': '12px',
         'gap-5': '14px',
         'gap-6': '16px',
+        'gap-7': '18px',
+        'gap-8': '20px',
+        'gap-9': '22px',
+        'gap-10': '24px',
+        'gap-11': '26px',
+        'gap-12': '28px',
+        'gap-13': '30px',
+        'gap-14': '32px',
+        'gap-15': '34px',
+        'gap-16': '36px',
+        'gap-17': '38px',
+        'gap-18': '40px',
+        'gap-19': '42px',
+        'gap-20': '44px',
+        'gap-30': '80px',
       },
     
     },
