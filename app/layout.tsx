@@ -4,11 +4,11 @@ import './globals.css';
 import Layout from '@/components/layout/Layout';
 
 export const metadata: Metadata = {
-	title: 'SPC',
-	description: 'Staff Management System',
-	icons: {
-		icon: '/images/logo.png',
-	},
+  title: "SPC",
+  description: "Staff Management System",
+  icons: {
+    icon: "/images/logo.png",
+  },
 };
 
 const RootLayout = async ({ children }: Readonly<{ children: ReactNode }>) => {
@@ -20,6 +20,6 @@ const RootLayout = async ({ children }: Readonly<{ children: ReactNode }>) => {
 			</body>
 		</html>
 	);
-};
+}
 
 export default RootLayout;

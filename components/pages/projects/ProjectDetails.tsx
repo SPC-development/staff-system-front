@@ -1,9 +1,9 @@
 "use client";
 import ProjectTasks from "@/components/pages/projects/tasks/projectTasks";
-import Tabs from "@/components/organism/Tabs";
+import Tabs from "@/components/ui/navigation/Tabs";
 import React from "react";
 import PageHeader from "@/components/ui/navigation/PageHeader";
-import ProjectStatusSpan from "@/components/ui/display/Badge";
+import Badge from "@/components/ui/display/Badge";
 import ProgressBar from "@/components/ui/display/ProgressBar";
 
 const ProjectDetails = () => {
@@ -12,9 +12,9 @@ const ProjectDetails = () => {
       <div>
         <header className="flex items-center gap-gap-4">
           <h1 className="text-gray-800 text-3xl font-semibold">Law Website</h1>
-          <ProjectStatusSpan newClasses="bg-sky-400 text-xl font-semibold text-white-100">
+          <Badge className="bg-sky-400 text-xl font-semibold text-white-100">
             In progress
-          </ProjectStatusSpan>
+          </Badge>
         </header>
         <div className="bg-sky-100 border-1 border-solid border-gray-300 py-3 px-4 rounded-lg mt-9 mb-11">
           <p className="text-gray-500 text-lg font-normal">

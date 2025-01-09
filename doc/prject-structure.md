@@ -38,6 +38,7 @@ This document outlines the structure and purpose of various directories and comp
 │   │   │   ├── Sidebar.tsx
 │   │   │   ├── Tabs.tsx
 │   │   │   └── Pagination.tsx
+│   │   │   └── ContentWrapper.tsx
 │   │   ├── display/
 │   │   │   ├── Card.tsx
 │   │   │   ├── Modal.tsx
@@ -45,6 +46,9 @@ This document outlines the structure and purpose of various directories and comp
 │   │   │   ├── Badge.tsx
 │   │   │   └── Tooltip.tsx
 │   │   │   └── ProgressBar.tsx
+│   │   │   └── ProjectSummaryCards.tsx
+│   │   │   └── RecentProgressCard.tsx
+│   │   │   └── TasksDetails.tsx
 │   │   ├── typography/
 │   │   │   ├── Heading.tsx
 │   │   │   ├── Text.tsx

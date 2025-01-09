@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
-import ContentWrapper from "../organism/ContentWrapper";
-import ProjectStatusSpan from "../ui/display/Badge";
+import ContentWrapper from "../navigation/ContentWrapper";
+import Badge from "./Badge";
 import TaskDetails from "./TasksDetails";
 
 interface RecentProgressCardProps {
@@ -40,9 +40,9 @@ const RecentProgressCard: React.FC<RecentProgressCardProps> = ({
           Deadline
           <span className="text-sub-sub-secondary-100">{deadline}</span>
         </p>
-        <ProjectStatusSpan statusColor={statusColor} newClasses="text-medium">
+        <Badge statusColor={statusColor} className="text-medium">
           {projectStatusText}
-        </ProjectStatusSpan>
+        </Badge>
       </header>
       <h3 className="text-2xl font-bold text-[#212529] my-3">{projectTitle}</h3>
       <TaskDetails items={taskItems} />
