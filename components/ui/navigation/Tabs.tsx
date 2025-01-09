@@ -1,6 +1,6 @@
 import Image from "next/image";
 import React, { useState } from "react";
-import Button from "../ui/buttons/Button";
+import Button from "../buttons/Button";
 
 type Tab = {
   label: string;

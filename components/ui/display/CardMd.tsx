@@ -5,28 +5,27 @@ import Card from "./Card";
 interface CardMdProps {
   title: string;
   description: string;
-  color?: 'primary';
-  theme?: 'dark' | 'light';
-  borderColor?: 'primary';
+  color?: "primary";
+  theme?: "dark" | "light";
+  borderColor?: "primary";
 }
 
 const CardMd: React.FC<CardMdProps> = ({
   title,
   description,
-  color = 'primary',
-  theme = 'light',
+  color = "primary",
+  theme = "light",
   borderColor,
 }) => {
-
   return (
     <Card borderColor={borderColor} color={color} theme={theme}>
       <p
-        className={`font-sans text-2xl font-semibold leading-9 tracking-wide text-left decoration-skip-ink`}
+        className={`font-sans text-3xl font-semibold leading-9 tracking-wide text-left decoration-skip-ink pb-2`}
       >
         {title}
       </p>
       <p
-        className={`font-inter text-xl font-medium leading-7 tracking-wider text-left`}
+        className={`font-inter text-2xl font-medium leading-7 tracking-wider text-left`}
       >
         {description}
       </p>

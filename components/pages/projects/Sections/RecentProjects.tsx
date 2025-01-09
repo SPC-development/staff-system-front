@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import RecentProgressCard from "@/components/molecules/RecentProgressCard";
+import RecentProgressCard from "@/components/ui/display/RecentProgressCard";
 import { RECENT_PROJECTS } from "@/mock/RecentProjects";
 import ProgressBar from "@/components/ui/display/ProgressBar";
 import { useRouter } from "next/navigation";

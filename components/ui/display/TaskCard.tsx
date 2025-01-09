@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import TaskDetails from "../../molecules/TasksDetails";
+import TaskDetails from "./TasksDetails";
 import Card from "./Card";
 import { Colors } from "@/utils/types";
 
