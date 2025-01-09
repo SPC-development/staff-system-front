@@ -19,7 +19,7 @@ const Button: React.FC<ButtonProps> = ({
 
   return (
     <button
-      className={`flex items-center justify-center gap-3 text-2xl font-semibold py-2 px-[23px] rounded-lg ${colorVariants[color]}`}
+      className={`flex items-center justify-center gap-3 text-2xl font-semibold py-2 px-gap-23 rounded-lg ${colorVariants[color]}`}
       onClick={onClick}
     >
       {children}

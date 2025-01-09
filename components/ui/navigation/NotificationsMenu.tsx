@@ -14,12 +14,12 @@ const NotificationsMenu = () => {
 				{/* <Image src={bell} alt="" width={40} height={40} /> */}
 			</button>
 			{isOpen && (
-				<div className="fixed right-1/3 w-1/3 mt-2 origin-top-right bg-[#F8F9FA] border border-gray-200 rounded-md shadow-lg ">
+				<div className="fixed right-1/3 w-1/3 mt-2 origin-top-right bg-lightest border border-gray-200 rounded-md shadow-lg ">
 					<div className="flex justify-between items-center p-4">
 						<h1 className="text-xl font-medium leading-7 ">Notifications</h1>
 						<Link
 							href="/notifications"
-							className="text-[#376BB2] text-xs leading-4"
+							className="text-blue-dark-20 text-xs leading-4"
 							onClick={() => {
 								setIsOpen(!isOpen);
 							}}
@@ -28,7 +28,7 @@ const NotificationsMenu = () => {
 						</Link>
 					</div>
 					<div>
-						<span className="p-4 my-2 text-[#6C757D] ">Today</span>
+						<span className="p-4 my-2 text-secondary-100 ">Today</span>
 						{notifications.map(notification => (
 							<div
 								key={notification.id}
@@ -46,7 +46,7 @@ const NotificationsMenu = () => {
 										height={32}
 									/>
 
-									<p className="text-xs text-[#6C757D] leading-3">
+									<p className="text-xs text-secondary-100 leading-3">
 										<span className="text-black text-sm font-semibold">
 											{notification.userName}
 										</span>{' '}
@@ -55,16 +55,16 @@ const NotificationsMenu = () => {
 											{notification.companyName}
 										</span>
 									</p>
-									<span className="text-[9px] text-[#939393]">
+									<span className="text-[9px] text-sub-sub-gray-100">
 										{notification.time}
 									</span>
 								</div>
 								{notification.type === invite && (
 									<div className=" mx-2 flex space-x-2 flex-row-reverse pb-2">
-										<button className="text-white bg-[#3588C8]  py-1 px-3 rounded-lg mx-8">
+										<button className="text-white bg-blue-lighter  py-1 px-3 rounded-lg mx-8">
 											Accept
 										</button>
-										<button className="text-[#E4797A] mx-8">Reject</button>
+										<button className="text-red-base mx-8">Reject</button>
 									</div>
 								)}
 							</div>
