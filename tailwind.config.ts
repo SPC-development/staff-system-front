@@ -132,64 +132,64 @@ const config: Config = {
         },
       },
       fontFamily: {
-        inter: ['Inter', 'sans-serif'],
-        roboto: ['Roboto', 'sans-serif'],
+        inter: ["Inter", "sans-serif"],
+        roboto: ["Roboto", "sans-serif"],
       },
       fontWeight: {
-        light: '300',
-        normal: '400',
-        medium: '500',
-        semibold: '600',
-        bold: '700',
-        extrabold: '800',
+        light: "300",
+        normal: "400",
+        medium: "500",
+        semibold: "600",
+        bold: "700",
+        extrabold: "800",
       },
       fontSize: {
-        'xs': '0.375rem',  // 6px
-        'sm': '0.5rem',    // 8px
-        'base': '0.625rem', // 10px
-        'tiny': '0.684rem', // 10.91px
-        'medium': '0.75rem', // 12px
-        'lg': '0.8125rem',  // 13px
-        'xl': '1rem',       // 16px
-        '2xl': '1.25rem',   // 20px
-        '3xl': '1.5rem',    // 24px
-        '4xl': '1.875rem',  // 30px
-        '5xl': '2.5rem',    // 40px
-        '6xl': '2.75rem',   // 44px
-        '7xl': '3rem',      // 48px
-        '8xl': '3.5rem',    // 56px
-        '9xl': '4rem',      // 64px
-        '10xl': '4.5rem',   // 72px
-        '11xl': '5rem',     // 80px
-        '14': '0.875rem',     // 14px
+        xs: "0.375rem", // 6px
+        sm: "0.5rem", // 8px
+        base: "0.625rem", // 10px
+        tiny: "0.684rem", // 10.91px
+        medium: "0.75rem", // 12px
+        lg: "0.8125rem", // 13px
+        xl: "1rem", // 16px
+        "2xl": "1.25rem", // 20px
+        "3xl": "1.5rem", // 24px
+        "4xl": "1.875rem", // 30px
+        "5xl": "2.5rem", // 40px
+        "6xl": "2.75rem", // 44px
+        "7xl": "3rem", // 48px
+        "8xl": "3.5rem", // 56px
+        "9xl": "4rem", // 64px
+        "10xl": "4.5rem", // 72px
+        "11xl": "5rem", // 80px
+        "14": "0.875rem", // 14px
       },
       letterSpacing: {
-        'tight': '-0.016em',   // -0.26px إلى em
-        'normal': '0.188em',    // 3% إلى em
-        'wide': '0.031em',      // 0.5px إلى em
-        'wider': '-0.063em',    // -1% إلى em
-        'extra-tight': '0.016em', // 0.26px إلى em
-        'extra-wide': '0.125em',  // 2% إلى em
+        tight: "-0.016em", // -0.26px إلى em
+        normal: "0.188em", // 3% إلى em
+        wide: "0.031em", // 0.5px إلى em
+        wider: "-0.063em", // -1% إلى em
+        "extra-tight": "0.016em", // 0.26px إلى em
+        "extra-wide": "0.125em", // 2% إلى em
       },
       borderWidth: {
-        '1': '1px',
-        '0.25': '0.25px',
+        "1": "1px",
+        "0.25": "0.25px",
       },
       borderRadius: {
-        'none': '0px',          // 0px
-        'sm': '0.125rem',       // 2px
-        'default': '0.25rem',   // 4px
-        'md': '0.375rem',       // 6px
-        'lg': '0.5rem',         // 8px
-        'xl': '0.75rem',        // 12px
-        '2xl': '1rem',          // 16px
-        '3xl': '1.5rem',        // 24px
-        '5xl': '2rem',          // 32px 
-        '6xl': '3rem',          // 48px 
-        '21px': '1.3125rem',    // 21px
-        '44px': '2.75rem',     // 44px
-        '33px': '2.0625rem',   // 33px
-        'full': '62.25rem',     // 999px
+        none: "0px", // 0px
+        sm: "0.125rem", // 2px
+        default: "0.25rem", // 4px
+        md: "0.375rem", // 6px
+        lg: "0.5rem", // 8px
+        xl: "0.75rem", // 12px
+        "2xl": "1rem", // 16px
+        "3xl": "1.5rem", // 24px
+        "5xl": "2rem", // 32px
+        "6xl": "3rem", // 48px
+        "21px": "1.3125rem", // 21px
+        "44px": "2.75rem", // 44px
+        "33px": "2.0625rem", // 33px
+        full: "62.25rem", // 999px
       },
       spacing: {
         'gap-1': '6px',
@@ -219,6 +219,9 @@ const config: Config = {
         'gap-72': '72px',
       },
 
+      boxShadow: {
+        default: "0px 2px 20px 0px #00000012",
+      },
     },
   },
   plugins: [],

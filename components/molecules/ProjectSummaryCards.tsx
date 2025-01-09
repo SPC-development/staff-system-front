@@ -15,8 +15,10 @@ const ProjectSummaryCards: React.FC<ProjectSummaryCardsProps> = ({
   projectsType,
 }) => {
   return (
-    <div className={`${cardBgColor} py-gap-3 px-gap-4 rounded-xl`}>
-      <span className={`${cardTextColor} text-3xl font-semibold`}>{projectsNumber}</span>
+    <div className={`${cardBgColor} py-[10px] px-[12px] rounded-xl`}>
+      <span className={`${cardTextColor} text-3xl font-semibold`}>
+        {projectsNumber}
+      </span>
       <p className="text-gray-600 text-2xl pt-2 font-medium">{projectsType}</p>
     </div>
   );

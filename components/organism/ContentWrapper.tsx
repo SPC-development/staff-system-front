@@ -2,17 +2,17 @@ import React from "react";
 
 interface ContentWrapperProps {
   children: React.ReactNode;
-  newClasses: string;
+  className: string;
   onClick?: () => void;
 }
 
 const ContentWrapper: React.FC<ContentWrapperProps> = ({
   children,
-  newClasses,
+  className,
   onClick,
 }) => {
   return (
-    <div className={`bg-white-100 rounded-xl ${newClasses}`} onClick={onClick}>
+    <div className={`bg-white-100 rounded-xl ${className}`} onClick={onClick}>
       {children}
     </div>
   );

@@ -5,7 +5,7 @@ import { ReactNode } from "react";
 
 interface ButtonProps {
   className?: string;
-  type: ButtonTypes;
+  type?: ButtonTypes;
   children: ReactNode;
   color?: Colors;
   onClick?: () => void;
