@@ -30,6 +30,13 @@ const Card: React.FC<CardProps> = ({
       {children}
     </div>
 
+// =======
+// import React from "react";
+
+// const Card = () => {
+//   return (
+//     <div className={`w-479 h-343 rounded-2xxl bg-white-100 shadow-xl`}></div>
+// >>>>>>> adef7190acc46453158bb8d4e22017a6e3638fd1
   );
 };
 

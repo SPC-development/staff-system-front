@@ -13,7 +13,6 @@ const config: Config = {
         // foreground: "var(--foreground)",
         white: {
           100: "#FFFFFF",
-        }
         },
         black: {
           DEFAULT: '#000000',
@@ -152,6 +151,7 @@ const config: Config = {
         'muted': '#EB7177', // أحمر معتدل
         'base-20': '#9F0B3033', // أحمر مع شفافية 20%
         'extra-light': '#DE3134', // أحمر إضافي
+
       },
       blue: {
         'base': '#44C1EF', // أزرق أساسي
@@ -279,6 +279,8 @@ const config: Config = {
       'gap-56': '56px',
       'gap-72': '72px',
     },
+  },
   plugins: [],
+  
 };
 export default config;
