@@ -21,18 +21,15 @@ const Tabs: React.FC<TabsProps> = ({ tabs }) => {
         {tabs.map((tab, index) => (
           <Button
             key={index}
-            handleClick={() => setActiveTab(index)}
-            isTabButton={true}
-            btnColor={activeTab === index ? "active" : ""}
+            onClick={() => setActiveTab(index)}
+            className={activeTab === index ? "active" : ""}
           >
             {tab.label}
           </Button>
         ))}
       </div>
       {/* Content of active tab */}
-      <div className="mt-10">
-        {tabs[activeTab]?.content}
-      </div>
+      <div className="mt-10">{tabs[activeTab]?.content}</div>
     </div>
   );
 };

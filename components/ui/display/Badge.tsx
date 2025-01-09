@@ -1,13 +1,13 @@
 "use client";
 import React from "react";
 
-interface ProjectStatusSpanProps {
+interface BadgeProps {
   children: React.ReactNode;
   statusColor?: string;
   newClasses: string;
 }
 
-const ProjectStatusSpan: React.FC<ProjectStatusSpanProps> = ({
+const Badge: React.FC<BadgeProps> = ({
   children,
   statusColor,
   newClasses,
@@ -21,4 +21,4 @@ const ProjectStatusSpan: React.FC<ProjectStatusSpanProps> = ({
   );
 };
 
-export default ProjectStatusSpan;
+export default Badge;

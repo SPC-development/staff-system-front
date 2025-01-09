@@ -44,6 +44,7 @@ This document outlines the structure and purpose of various directories and comp
 │   │   │   ├── Avatar.tsx
 │   │   │   ├── Badge.tsx
 │   │   │   └── Tooltip.tsx
+│   │   │   └── ProgressBar.tsx
 │   │   ├── typography/
 │   │   │   ├── Heading.tsx
 │   │   │   ├── Text.tsx

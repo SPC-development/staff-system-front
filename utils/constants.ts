@@ -1,3 +1,5 @@
+import { Colors } from "./types";
+
 export const notifications = [
   {
     id: 1,
@@ -45,3 +47,13 @@ export const notifications = [
     type: "invite",
   },
 ];
+
+export const STATUS_CLASS_MAPPER: {
+  COMPETED: Colors;
+  UI_DESIGN: Colors;
+  PROTOTYPE: Colors;
+} = {
+  COMPETED: "primary",
+  UI_DESIGN: "yellow",
+  PROTOTYPE: "red",
+};
