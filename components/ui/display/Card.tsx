@@ -1,32 +1,23 @@
 "use client";
+import { bgColorClasses, Colors, Variants } from "@/utils/colors";
 import { ReactNode } from "react";
 
 interface CardProps {
   children: ReactNode;
-  color?: 'primary';
-  theme?: 'dark' | 'light';
-  borderColor?: 'primary';
+  color?: Colors;
+  variant?: Variants;
+  borderColor?: Colors;
 }
 
 const Card: React.FC<CardProps> = ({
   children,
   color = 'primary',
-  theme = 'light',
+  variant = 'light',
   borderColor,
 }) => {
-  const colorVariants = {
-    primary: {
-      dark: 'bg-primary-100 text-white-100',
-      light: 'bg-primary-40 text-dark-100'
-    },
-  }
-
-  const borderColorVariants = {
-    primary: 'border-1 border-primary-100',
-  }
 
   return (
-    <div className={`py-gap-3 px-gap-4 rounded-xl ${colorVariants[color][theme]} ${borderColor ? borderColorVariants[borderColor] : ''}`}>
+    <div className={`py-gap-3 px-gap-4 rounded-xl bg-${color}-${variant}  ${borderColor ? `border-${color}-default` : ''}`}>
       {children}
     </div>
   );
