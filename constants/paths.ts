@@ -1,7 +1,12 @@
+import Attendance from "@/components/pages/attendanceReportPage";
+
 export const PATHS = {
   HOME: {
     ROOT: "/",
     NOTIFICATIONS: "/notifications",
+  },
+  ATTENDANCE: {
+    DETAILS:"/attendence/[id]"
   },
   MEETINGS: "/meetings",
   NOTIFICATIONS: "/notifications",
