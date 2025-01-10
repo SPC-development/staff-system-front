@@ -25,5 +25,3 @@ export interface TextProps {
     size?: TextSize;
     className?: string;
 }
-
-
