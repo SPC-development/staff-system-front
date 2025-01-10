@@ -34,8 +34,8 @@ const PageHeader: React.FC<PageHeaderProps> = ({
   return (
     <div className="flex items-center justify-between gap-2">
       <div className="flex items-center justify-between gap-4">
-        {addBackButton && <CircleButton onClick={handleBack} color="primary" children={<ArrowBackIosNewIcon color="primary" />} />}
-        <H2 children={title} />
+        {addBackButton && <CircleButton onClick={handleBack}><ArrowBackIosNewIcon color="primary" /></CircleButton>}
+        <H2>{title}</H2>
       </div>
       {children && handleClick && (
         <IconButton 

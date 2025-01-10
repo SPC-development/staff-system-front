@@ -1,9 +1,9 @@
-import { Colors, Variants } from "@/utils/colors";
+import { Colors, Variants } from "@/utils/types";
 import React, { ReactNode } from "react";
 
 interface CircleButtonProps {
-  color: Colors;
-  variant: Variants;
+  color?: Colors;
+  variant?: Variants;
   children: ReactNode;
   onClick: () => void
 }

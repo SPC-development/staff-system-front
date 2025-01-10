@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { notifications } from '@/utils/constants';
 
 const NotificationsMenu = () => {
-	const [isOpen, setIsOpen] = useState<Boolean>(false);
+	const [isOpen, setIsOpen] = useState<boolean>(false);
 	const invite = 'invite';
 	return (
 		<div className="relative">
