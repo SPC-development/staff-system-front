@@ -36,3 +36,9 @@ export interface FormButtonProps {
   }
 
 
+export  interface ButtonProps {
+    children: ReactNode;
+    color?: 'primary';
+    onClick: () => void;
+  }
+  

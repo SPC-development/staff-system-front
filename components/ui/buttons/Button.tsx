@@ -1,13 +1,8 @@
 "use client";
 
-import { FormButtonProps } from "@/utils/Types/type";
+import { ButtonProps, FormButtonProps } from "@/utils/Types/type";
 import { ReactNode } from "react";
 
-interface ButtonProps {
-  children: ReactNode;
-  color?: 'primary';
-  onClick: () => void;
-}
 
 
 
