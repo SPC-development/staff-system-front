@@ -1,4 +1,5 @@
 import React from 'react'
+import CameCloser from './CameCloser'
 const dashboardPage = () => {
   return (
     <div>
@@ -6,7 +7,25 @@ const dashboardPage = () => {
 
       </div>
       <div className='w-max'>
-        
+
+          <CameCloser title={''} deadline={''} startDate={''} members={''} progress={{
+          title: '',
+          value: '',
+          colorVal: '',
+          textWeig: ''
+        }} status={{
+          title: '',
+          width: '',
+          textColor: '',
+          bgColor: '',
+          size: ''
+        }} butnIno={{
+          btnTitle: '',
+          btnWidth: '',
+          btnBg: '',
+          btnTextColor: ''
+        }}  />
+                
       </div>
     </div>
   )
