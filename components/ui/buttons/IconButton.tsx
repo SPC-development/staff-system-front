@@ -1,11 +1,12 @@
 "use client";
 import { ReactNode } from "react";
 import Button from "./Button";
+import { Colors } from "@/utils/colors";
 
 interface IconButtonProps {
   children: ReactNode;
   icon: ReactNode;
-  color?: 'primary';
+  color?: Colors;
   onClick: () => void;
 }
 
