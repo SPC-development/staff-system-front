@@ -1,87 +1,48 @@
-import React from 'react'
-import HeaddingCard from './HeaddingCard';
-import Badge from '@/components/ui/display/Badge';
-import CameCloserItem from './CameCloserItem';
-import Image from 'next/image';
+import React from "react";
+import RecentProgressCard from "@/components/molecules/RecentProgressCard";
+import ProgressBar from "@/components/atoms/ProgressBar";
+import { RECENT_PROJECTS } from "@/mock/RecentProjects";
+import { statusClasses, Status } from '@/utils/constants';
 
-
-type CameCloserProjectsCardProps = {
-  title: string;
-  deadline: string;
-  startDate: string;
-  members: string;
-
-  progress: {
-    title: string;
-    value: string;
-    colorVal: string;
-    textWeig: string
-  };
-
-  status: {
-    title: string;
-    width: string;
-    textColor: string;
-    bgColor: string;
-    size: string;
-  };
-
-  butnIno: {
-    btnTitle: string;
-    btnWidth: string;
-    btnBg: string;
-    btnTextColor: string;
-  };
-};
-
-const CameCloser: React.FC<CameCloserProjectsCardProps> = ({
-  title,
-  deadline,
-  startDate,
-  members,
-  progress,
-  status,
-  butnIno,
-}) => {
+const CameCloser = () => {
   return (
-    <div className="w-[236px] h-[250px] rounded-xl bg-white-100 shadow-md py-3 px-2 flex flex-col justify-between">
-      <HeaddingCard title={title} />
+    <div className="grid grid-cols-[repeat(auto-fill,_minmax(236px,1fr))]  gap-y-gap-14 ">
+      {RECENT_PROJECTS.slice(0,3).map(
+        ({
+          id,
+          deadline,
+          projectTitle,
+          projectStatus,
+          startDate,
+          members,
+          percentageProgress,
+          percentage,
+        }) => (
+          <RecentProgressCard
+            key={id}
+            deadline={deadline}
+            projectTitle={projectTitle}
+            statusColor={statusClasses[projectStatus as Status]}
+            projectStatusText={projectStatus}
+            startDate={startDate}
+            membersNums={members}
+          >
+            <ProgressBar
+              title={"Project Progress"}
+              titleColor={"text-sub-sub-gray-100"}
+              percentageLabelColor={"text-blue-dark-20"}
+              percentageLabel={`${percentageProgress}%`}
+              percentage={percentage}
+              progressBgColor={"bg-blue-extra-light-20"}
+              progressColor={"bg-[#006BA6]"}
+            />
 
-      <div className="flex justify-between items-center">
-        <p className="capital font-inter text-secondary-500 text-base font-normal leading-[16.94px]">
-          <span className="text-secondary-200">DeaDline</span> {deadline}
-        </p>
-
-        <Badge
-          statusTitle={status.title}
-          statusWidth={status.width}
-          statusTextColor={status.textColor}
-          statusBackground={status.bgColor}
-          statusSize={status.size}
-        />
-      </div>
-
-      <CameCloserItem title="Start date" value={startDate} />
-      <CameCloserItem title="Members" value={members} />
-
-      <>
-        <CameCloserItem
-          title={progress.title}
-          value={progress.value}
-          colorValue={progress.colorVal}
-          textWeight={progress.textWeig}
-        />
-        {/* <Image src={ImageProg} alt="ImageProg" /> */}
-      </>
-
-      {/* <Button
-        btnTitle={butnIno.btnTitle}
-        btnWidth={butnIno.btnWidth}
-        btnBg={butnIno.btnBg}
-        btnTextColor={butnIno.btnTextColor}
-      /> */}
+            {/* رح اضيف الزر بعد الانتهاء منه */}
+          </RecentProgressCard>
+        )
+      )}
     </div>
   );
-}
+};
 
-export default CameCloser
+export default CameCloser;
