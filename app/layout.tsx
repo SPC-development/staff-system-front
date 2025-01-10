@@ -20,7 +20,7 @@ const RootLayout = ({ children }: Readonly<{ children: ReactNode }>) => {
 	return (
 		<html lang="en">
 			<body className={`antialiased`}>
-				<AppRouterCacheProvider>
+				{/* <AppRouterCacheProvider>
 					<ThemeProvider theme={theme}>
 						<div className="flex h-screen bg-gray-100">
 							<aside>
@@ -34,7 +34,8 @@ const RootLayout = ({ children }: Readonly<{ children: ReactNode }>) => {
 							</main>
 						</div>
 					</ThemeProvider>
-				</AppRouterCacheProvider>
+				</AppRouterCacheProvider> */}
+				{children}
 			</body>
 		</html>
 	);
