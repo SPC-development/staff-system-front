@@ -1,5 +1,10 @@
+
+import Splash from "./(auth)/splash/page";
+
 const Home = () => {
-  return <div>Home</div>;
+  return <>
+    <Splash />
+  </>;
 };
 
 export default Home;

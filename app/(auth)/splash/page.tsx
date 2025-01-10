@@ -4,8 +4,8 @@ import Image from "next/image";
 
 import { useEffect, useRef, useState } from "react";
 
-import SplashLogo from '@/public/images/splash/SplashLogo.svg';
-import Logo from '@/public/images/Logo.svg'
+import splashLogo from '@/public/images/splash/SplashLogo.svg';
+import logo from '@/public/images/logo.svg'
 import empLogo from '@/public/images/splash/empLogo.svg';
 import ownerLogo from '@/public/images/splash/ownerLogo.svg';
 import { H1, H2 } from "@/components/ui/typography/Heading";
@@ -75,7 +75,7 @@ const Splash: React.FC = () => {
 					>
 						<div className="w-full max-w-md px-4 flex flex-col items-center">
 							<div className="w-fit">
-								<Image src={SplashLogo} width={250} height={200} alt="SPC Logo" />
+								<Image src={splashLogo} width={250} height={200} alt="SPC Logo" />
 							</div>
 							<div className="w-[50%] bg-secondary-80 rounded-full h-2 mt-2">
 								<div
@@ -90,7 +90,7 @@ const Splash: React.FC = () => {
 
 			<section className="h-screen w-full relative" style={{ scrollSnapAlign: 'start' }}>
 				<div className="absolute top-0 left-0 ">
-					<Image src={Logo} alt="SPC Logo" width={200} height={200} />
+					<Image src={logo} alt="SPC Logo" width={200} height={200} />
 				</div>
 				<div
 					className={`h-full flex flex-col items-center justify-center transition-opacity duration-300 ${isScrolling ? 'opacity-100' : 'opacity-0'
