@@ -3,12 +3,9 @@ import React from "react";
 import RecentProgressCard from "@/components/molecules/RecentProgressCard";
 import { RECENT_PROJECTS } from "@/mock/RecentProjects";
 import ProgressBar from "@/components/atoms/ProgressBar";
+import { statusClasses, Status } from '@/utils/constants';
 
-const statusClasses = {
-  "In progress": "bg-blue-extra-light-20 text-blue-extra-light",
-  completed: "bg-sub-sub-primary-completed-light text-primary-completed-light",
-  pending: "bg-orange-pending-light text-orange-dark",
-};
+
 
 
 const RecentProjects = () => {
@@ -33,7 +30,7 @@ const RecentProjects = () => {
               key={id}
               deadline={deadline}
               projectTitle={projectTitle}
-              statusColor={statusClasses[projectStatus]}
+              statusColor={statusClasses[projectStatus as Status]}
               projectStatusText={projectStatus}
               startDate={startDate}
               membersNums={members}
