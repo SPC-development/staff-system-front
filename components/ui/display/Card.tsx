@@ -1,5 +1,5 @@
 "use client";
-import { bgColorClasses, Colors, Variants } from "@/utils/colors";
+import { Colors, Variants } from "@/utils/types";
 import { ReactNode } from "react";
 
 interface CardProps {
