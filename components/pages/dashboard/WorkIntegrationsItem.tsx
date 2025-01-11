@@ -8,8 +8,8 @@ type WorkIntegrationsItemProps = {
 
 const WorkIntegrationsItem: React.FC<WorkIntegrationsItemProps> = ({title, image}) => {
   return (
-    <div className="w-[117px]  bg-secondary-dark text-white-default rounded-lg pt-3 pb-4 flex flex-col items-center justify-center gap-2">
-      <Image src={image} alt={`${image}`} width={60} height={60} />
+    <div className="w-11/12  bg-secondary-dark text-white-default rounded-lg pt-3 pb-4 flex flex-col items-center justify-center gap-2">
+      <Image src={image} alt={`${image}`} width={50} height={50} />
       <p className="font-inter text-[18px] font-medium leading-extra-tight">
         {title}
       </p>
