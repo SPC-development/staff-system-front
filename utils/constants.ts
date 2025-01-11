@@ -67,7 +67,10 @@ export const PATHS = {
     FORGET_PASS: '/forget-password',
     SPLASH: '/splash',
   },
-  RATINGS: '/ratings',
+  RATINGS: {
+    ROOT: "/ratings",
+    DETAILS: "/ratings/[id]",
+  },
   SETTINGS: '/settings',
   SUPPORT: '/support',
 };

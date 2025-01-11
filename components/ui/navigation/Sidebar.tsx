@@ -14,7 +14,7 @@ import { PATHS } from '@/utils/constants';
 
 const SideBar = () => {
   return (
-    <div className="bg-white-100 rounded-r-lg shadow-[0_0_60px_-10px_#ddd] w-[273px] h-full">
+    <div className="bg-white-default rounded-r-lg shadow-[0_0_60px_-10px_#ddd] w-[273px] h-full">
       <div className="flex flex-col items-center py-8 ">
         <Link href={PATHS.HOME.ROOT}>
           {/* <Image src={logo} alt="" width={60} height={60} /> */}
@@ -29,7 +29,7 @@ const SideBar = () => {
           {/* <Image src={projects} alt="" /> */}
           <p className="text-sky-700">Projects</p>
         </Link>
-        <Link href={PATHS.RATINGS} className="flex gap-3">
+        <Link href={PATHS.RATINGS.ROOT} className="flex gap-3">
           {/* <Image src={ratting} alt="" /> */}
           Ratings
         </Link>
