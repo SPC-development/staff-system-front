@@ -8,7 +8,7 @@ import {
   Paper,
 } from "@mui/material";
 
-import { Task } from "@/mock/DesignerTasks";
+import { Task } from "@/utils/types";
 
 interface TaskListProps {
   tasks: Task[];
