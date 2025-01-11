@@ -1,8 +1,8 @@
 "use client";
 import React, { ReactNode } from "react";
-import Navbar from "@/components/layoutComponents/Navbar";
-import SideBar from "@/components/layoutComponents/Sidebar";
-import ContentWrapper from "../organism/ContentWrapper";
+import SideBar from "./Sidebar";
+import Navbar from "./Navbar";
+import ContentWrapper from "./ContentWrapper";
 
 const MainLayoutPaegs = ({ children }: { children: ReactNode }) => {
   return (

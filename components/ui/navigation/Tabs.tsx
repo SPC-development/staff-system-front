@@ -1,36 +1,78 @@
-import React, { useState } from "react";
-import Button from "../buttons/Button";
+import * as React from "react";
+import Tabs from "@mui/material/Tabs";
+import Tab from "@mui/material/Tab";
+import Box from "@mui/material/Box";
 
-type Tab = {
-  label: string;
-  content: React.ReactNode;
-};
+interface TabPanelProps {
+  children?: React.ReactNode;
+  index: number;
+  value: number;
+}
 
-type TabsProps = {
-  tabs: Tab[];
-};
-
-const Tabs: React.FC<TabsProps> = ({ tabs }) => {
-  const [activeTab, setActiveTab] = useState(0);
+function CustomTabPanel(props: TabPanelProps) {
+  const { children, value, index, ...other } = props;
 
   return (
-    <div className="mt-12">
-      {/* Navigation for tabs */}
-      <div className="flex gap-6">
-        {tabs.map((tab, index) => (
-          <Button
-            key={index}
-            onClick={() => setActiveTab(index)}
-            className={activeTab === index ? "active" : ""}
-          >
-            {tab.label}
-          </Button>
-        ))}
-      </div>
-      {/* Content of active tab */}
-      <div className="mt-10">{tabs[activeTab]?.content}</div>
+    <div
+      role="tabpanel"
+      hidden={value !== index}
+      id={`tabpanel-${index}`}
+      aria-labelledby={`tab-${index}`}
+      {...other}
+    >
+      {value === index && <Box sx={{ marginTop: "40px" }}>{children}</Box>}
     </div>
+  );
+}
+
+interface DynamicTabsProps {
+  tabs: { label: string; content: React.ReactNode }[];
+}
+
+const DynamicTabs = ({ tabs }: DynamicTabsProps) => {
+  const [value, setValue] = React.useState(0);
+
+  const handleChange = (event: React.SyntheticEvent, newValue: number) => {
+    setValue(newValue);
+  };
+
+  return (
+    <Box sx={{ width: "100%" }}>
+      <Box>
+        <Tabs
+          value={value}
+          onChange={handleChange}
+          aria-label="dynamic tabs"
+          sx={{
+            marginTop: "30px",
+            "& .MuiTab-root": {
+              fontSize: "1.5rem",
+              fontWeight: 400,
+              textTransform: "capitalize",
+              padding: "12px 0",
+              marginRight: "24px",
+              transition: "all 0.3s ease-in-out",
+            },
+            "& .MuiTab-root[aria-selected='true']": {
+              color: "black",
+            },
+            "& .MuiTab-root[aria-selected='false']": {
+              color: "#939393",
+            },
+          }}
+        >
+          {tabs.map((tab, index) => (
+            <Tab key={index} label={tab.label} id={`tab-${index}`} />
+          ))}
+        </Tabs>
+      </Box>
+      {tabs.map((tab, index) => (
+        <CustomTabPanel key={index} value={value} index={index}>
+          {tab.content}
+        </CustomTabPanel>
+      ))}
+    </Box>
   );
 };
 
-export default Tabs;
+export default DynamicTabs;

@@ -21,4 +21,4 @@ const Button: React.FC<ButtonProps> = ({ children, onClick, className, type = "b
   </button>
 );
 
-export { Button };
+export default Button;

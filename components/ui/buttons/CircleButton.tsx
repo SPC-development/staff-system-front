@@ -1,3 +1,5 @@
+"use client";
+
 import { Colors, Variants } from "@/utils/types";
 import React, { ReactNode } from "react";
 
@@ -5,7 +7,7 @@ interface CircleButtonProps {
   color?: Colors;
   variant?: Variants;
   children: ReactNode;
-  onClick: () => void
+  onClick: () => void;
 }
 
 
@@ -23,6 +25,6 @@ const CircleButton: React.FC<CircleButtonProps> = ({
       {children}
     </button>
   );
-}
+};
 
 export default CircleButton;

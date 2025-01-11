@@ -1,8 +1,8 @@
 "use client";
 import React from "react";
-import ContentWrapper from "../navigation/ContentWrapper";
 import Badge from "./Badge";
 import TaskDetails from "./TasksDetails";
+import ContentWrapper from "../navigation/ContentWrapper";
 
 interface RecentProgressCardProps {
   children: React.ReactNode;
@@ -32,7 +32,7 @@ const RecentProgressCard: React.FC<RecentProgressCardProps> = ({
 
   return (
     <ContentWrapper
-      className={"py-8 px-5 shadow-default cursor-pointer"}
+      className={"p-5 shadow-default cursor-pointer"}
       onClick={onClick}
     >
       <header className="flex items-center justify-between gap-1">

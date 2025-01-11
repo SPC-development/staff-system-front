@@ -10,7 +10,7 @@ const TaskCard = ({
   taskName: string;
   taskCardColor: Colors;
 }>) => {
-  const [isCompleted, setIsCompleted] = useState(true);
+  const [isCompleted, setIsCompleted] = useState(false);
   const [attachments, setAttachments] = useState<string[]>([]);
 
   const handleToggleCompleted = () => {
@@ -27,13 +27,18 @@ const TaskCard = ({
   ];
 
   return (
-    // <div
-    //   className={`rounded-xl border-1 border-solid border-${taskCardColor} h-full overflow-hidden`}
-    // >
-    <Card borderColor={taskCardColor}>
-      <div className={`bg-${taskCardColor} text-center py-3 rounded-tr-xl`}>
+    <Card
+      borderColor={isCompleted ? "primary" : taskCardColor}
+      color={isCompleted ? "primary" : taskCardColor}
+      className="overflow-hidden !p-0 w-[216px]"
+    >
+      <Card
+        color={isCompleted ? "primary" : taskCardColor}
+        theme="dark"
+        className={`text-center py-3 rounded-none rounded-b-none rounded-t-xl`}
+      >
         <h3 className="text-2xl font-semibold text-white-100">{taskName}</h3>
-      </div>
+      </Card>
       <div className="bg-white-100 px-3 py-5">
         <TaskDetails
           items={taskItems}
@@ -41,6 +46,7 @@ const TaskCard = ({
           attachments={attachments}
           onToggleCompleted={handleToggleCompleted}
           onAddAttachment={handleAddAttachment}
+          taskCardColor={taskCardColor}
         />
         <div className="mt-3">
           <h4 className="text-rose-400 text-lg font-normal">Notes</h4>
@@ -52,7 +58,6 @@ const TaskCard = ({
         </div>
       </div>
     </Card>
-    // </div>
   );
 };
 
