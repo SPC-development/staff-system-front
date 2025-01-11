@@ -4,7 +4,7 @@ import RecentProgressCard from "@/components/molecules/RecentProgressCard";
 import { RECENT_PROJECTS } from "@/mock/RecentProjects";
 import ProgressBar from "@/components/atoms/ProgressBar";
 
-const statusClasses = {
+const statusClasses: { [key: string]: string }  = {
   "In progress": "bg-blue-extra-light-20 text-blue-extra-light",
   completed: "bg-sub-sub-primary-completed-light text-primary-completed-light",
   pending: "bg-orange-pending-light text-orange-dark",
