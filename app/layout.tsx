@@ -28,7 +28,8 @@ const RootLayout = ({ children }: Readonly<{ children: ReactNode }>) => {
 							</aside>
 							<main className="flex-1 px-[38px] pt-[30px] pb-[72px] w-full min-h-screen">
 								<Navbar />
-								<section className="bg-white-100 mt-7 px-8 py-[34px] rounded-xl">
+								{/* //mt-7 px-8 */}
+								<section className="bg-white-100  px-[34px] rounded-xl">
 									{children}
 								</section>
 							</main>
