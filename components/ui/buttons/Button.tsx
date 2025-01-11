@@ -1,6 +1,6 @@
 "use client";
 
-import { bgColorClasses, Colors } from "@/utils/colors";
+import { Colors } from "@/utils/types";
 import { ReactNode } from "react";
 
 interface ButtonProps {
