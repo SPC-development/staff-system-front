@@ -1,16 +1,6 @@
-import React, { FC } from "react";
-import AuthLayout from "../layout";
-import SignupPage from "@/components/pages/auth/signup";
+import Signup from "@/components/pages/auth/Signup";
+import React from "react";
 
+const SignupPage: React.FC = () => <Signup />;
 
-
-const Signup: React.FC = () => {
-  return (
-    <>
-      <SignupPage />
-    </>
-
-  );
-};
-
-export default Signup;
+export default SignupPage;

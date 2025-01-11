@@ -17,4 +17,5 @@ export const PATHS = {
   SIGNUP: "/signup",
   RESET_PASS: "/reset-password",
   FORGET_PASS: "/forget-password",
+  SPLASH: "/splash",
 };

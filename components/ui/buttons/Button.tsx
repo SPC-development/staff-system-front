@@ -9,7 +9,7 @@ interface ButtonProps {
   type: ButtonTypes;
   children: ReactNode;
   color?: Colors;
-  onClick: () => void;
+  onClick?: () => void;
 }
 
 const Button: React.FC<ButtonProps> = ({ children, onClick, className, type = "button", color = 'primary', }) => (

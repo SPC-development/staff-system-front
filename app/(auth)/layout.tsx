@@ -3,37 +3,23 @@
 import { ReactNode } from "react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import logo from "@/public/images/Logo.svg";
+import logo from "@/public/images/logo.svg";
+import { PATHS } from "@/constants/paths";
 
 const AuthLayout = ({ children }: { children: ReactNode }) => {
 	const pathname = usePathname();
 
-	const shouldShowLogo = () => {
-		return pathname !== "/splash";
-	};
-
-	// Function to get container class based on current page
-	const getContainerClass = () => {
-		const baseClass = "auth-bg flex flex-col max-h-screen";
-
-		if (pathname === "/splash") {
-			return `${baseClass} splash-bg`;
-		}
-
-		return baseClass;
-	};
-
 	return (
-		<div className={`${getContainerClass()} `}>
+		<div className={`auth-bg flex flex-col max-h-screen ${pathname === PATHS.SPLASH && 'splash-bg'}`}>
 			{/* Logo - Hidden on splash screen */}
-			{shouldShowLogo() && (
-				<div className="p-4 ">
-					<Image src={logo} width={200} alt="logo" priority />
+			{pathname !== PATHS.SPLASH && (
+				<div className="absolute top-8 left-8">
+					<Image src={logo} width={200} alt="Company Logo" priority />
 				</div>
 			)}
 
 			{/* Main Content */}
-			<main className="flex items-center justify-center ">{children}</main>
+			<main className="flex items-center justify-center min-h-screen">{children}</main>
 		</div>
 	);
 };
