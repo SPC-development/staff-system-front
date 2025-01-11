@@ -17,8 +17,8 @@ const MeetingDetails: React.FC<MeetingReminderProps> = ({
   const colorClass = colorClasses[reminderColor];
 
   return (
-    <div className="flex flex-col pl-2 py-1">
-      <div className="flex items-center space-x-1 pl-3">
+    <div className="w-full flex flex-col pl-2 py-1">
+      <div className="w-full flex items-center space-x-1 pl-3">
         <div
           className={`w-gap-12 h-gap-12 rounded-md flex justify-center items-center ${colorClass.bg}`}
         >
