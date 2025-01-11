@@ -1,11 +1,10 @@
 "use client";
-
 import Card from "./Card";
 
 interface CardMdProps {
   title: string;
   description: string;
-  color?: "primary";
+  color?: string;
   theme?: "dark" | "light";
   borderColor?: "primary";
 }

@@ -12,6 +12,7 @@ interface TaskDetailsProps {
   attachments?: string[];
   onToggleCompleted?: () => void;
   onAddAttachment?: (newAttachment: string) => void;
+  taskCardColor?: string;
 }
 
 const TaskDetails: React.FC<TaskDetailsProps> = ({
@@ -20,6 +21,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({
   attachments,
   onToggleCompleted,
   onAddAttachment,
+  taskCardColor,
 }) => {
   const handleAddAttachment = () => {
     const newAttachment = prompt("Enter attachment URL or name:") || "";
@@ -49,8 +51,16 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({
               checked={isCompleted}
               onChange={onToggleCompleted}
             />
-            <div className="relative w-5 h-5 bg-gray-300 rounded-sm transition-all duration-300 peer-checked:bg-teal-500">
-              <div className="absolute w-4 h-4 bg-white rounded-full left-1 top-1 transition-all duration-300 peer-checked:translate-x-4"></div>
+            <div
+              className={`relative w-5 h-5 rounded-sm transition-all duration-300 ${
+                isCompleted ? `bg-${taskCardColor}-100` : "bg-gray-300"
+              }`}
+            >
+              <div
+                className={`absolute w-4 h-4 bg-white rounded-full left-1 top-1 transition-all duration-300 ${
+                  isCompleted ? "translate-x-4" : ""
+                }`}
+              ></div>
             </div>
           </label>
         </li>

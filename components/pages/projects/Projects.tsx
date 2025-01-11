@@ -20,9 +20,24 @@ const Projects = () => {
         }}
       />
       <div className="my-8 pt-3 pb-3 grid grid-cols-3 gap-12">
-        <CardMd theme="dark" title={"10"} description="Current Projects" />
-        <CardMd theme="light" title={"10"} description="Completed Projects" />
-        <CardMd theme="dark" title={"10"} description="All Projects" />
+        <CardMd
+          color="blue"
+          theme="light"
+          title={"29"}
+          description="Current Projects"
+        />
+        <CardMd
+          color="subC"
+          theme="light"
+          title={"29"}
+          description="Completed Projects"
+        />
+        <CardMd
+          color="sub"
+          theme="light"
+          title={"58"}
+          description="All Projects"
+        />
       </div>
       <RecentProjects />
     </div>

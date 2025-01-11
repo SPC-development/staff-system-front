@@ -1,7 +1,7 @@
 "use client";
 import ProgressBar from "@/components/ui/display/ProgressBar";
 import Badge from "@/components/ui/display/Badge";
-import MyTasksCard from "@/components/ui/display/TaskCard";
+import TasksCard from "@/components/ui/display/TaskCard";
 import { STATUS_CLASS_MAPPER } from "@/utils/constants";
 import React from "react";
 
@@ -21,19 +21,19 @@ const ProjectTasks = () => {
         </div>
       </header>
       <div className="flex justify-between mt-14 mb-16">
-        <MyTasksCard
+        <TasksCard
           taskName={"Sketch"}
           taskCardColor={STATUS_CLASS_MAPPER.COMPETED}
         />
-        <MyTasksCard
+        <TasksCard
           taskName={"WireFrame"}
           taskCardColor={STATUS_CLASS_MAPPER.COMPETED}
         />
-        <MyTasksCard
+        <TasksCard
           taskName={"UI Design"}
           taskCardColor={STATUS_CLASS_MAPPER.UI_DESIGN}
         />
-        <MyTasksCard
+        <TasksCard
           taskName={"Prototype"}
           taskCardColor={STATUS_CLASS_MAPPER.PROTOTYPE}
         />
