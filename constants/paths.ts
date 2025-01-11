@@ -10,7 +10,10 @@ export const PATHS = {
     CREATE: "/projects/create",
     DETAILS: "/projects/[id]",
   },
-  RATINGS: "/ratings",
+  RATINGS: {
+    ROOT: "/ratings",
+    DETAILS: "/ratings/[id]",
+  },
   SETTINGS: "/settings",
   SUPPORT: "/support",
   LOGIN: "/login",
