@@ -45,3 +45,27 @@ export const notifications = [
     type: "invite",
   },
 ];
+
+export const PATHS = {
+  HOME: {
+    ROOT: "/",
+    NOTIFICATIONS: "/notifications",
+  },
+  MEETINGS: "/meetings",
+  NOTIFICATIONS: "/notifications",
+  PROJECTS: {
+    ROOT: "/projects",
+    CREATE: "/projects/create",
+    DETAILS: "/projects/[id]",
+  },
+  AUTH: {
+    LOGIN: "/login",
+    SIGNUP: "/signup",
+    RESET_PASS: "/reset-password",
+    FORGET_PASS: "/forget-password",
+    SPLASH: "/splash",
+  },
+  RATINGS: "/ratings",
+  SETTINGS: "/settings",
+  SUPPORT: "/support",
+};

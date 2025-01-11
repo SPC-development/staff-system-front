@@ -1,7 +1,6 @@
 "use client";
 
-import { Colors } from "@/utils/types";
-import { ButtonTypes } from "@/utils/Types/type";
+import { ButtonTypes, Colors } from "@/utils/types";
 import { ReactNode } from "react";
 
 interface ButtonProps {
@@ -9,7 +8,7 @@ interface ButtonProps {
   type: ButtonTypes;
   children: ReactNode;
   color?: Colors;
-  onClick: () => void;
+  onClick?: () => void;
 }
 
 const Button: React.FC<ButtonProps> = ({ children, onClick, className, type = "button", color = 'primary', }) => (
@@ -21,6 +20,5 @@ const Button: React.FC<ButtonProps> = ({ children, onClick, className, type = "b
     {children}
   </button>
 );
-
 
 export { Button };

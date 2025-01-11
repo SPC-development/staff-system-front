@@ -71,6 +71,19 @@ const config: Config = {
     'border-orange-dark',
     'border-orange-light',
     'border-beige-default',
+    // Add font
+    'font-light',
+    'font-normal',
+    'font-medium',
+    'font-semibold',
+    'font-bold',
+    // Add text size
+    'text-xs',
+    'text-sm',
+    'text-base',
+    'text-lg',
+    'text-xl',
+    'text-2xl'
   ],
   theme: {
     extend: {

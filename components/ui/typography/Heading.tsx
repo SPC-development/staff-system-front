@@ -6,9 +6,9 @@ export const H1 = ({ children, className = '' }: HeadingProps) => (
     <h1 className={`text-4xl font-bold font-inter ${className}`}>{children}</h1>
 );
 
-export const H2: React.FC<HeadingProps> = ({ children, className = '' }) => {
-    return <h2 className={`font-bold text-3xl ${className}`}>{children}</h2>
-};
+export const H2: React.FC<HeadingProps> = ({ children, className = '' }) => (
+    <h2 className={`font-bold text-3xl ${className}`}>{children}</h2>
+);
 
 export const H3 = ({ children, className = '' }: HeadingProps) => (
     <h1 className={`font-inter text-xl font-bold leading-[22px] ${className}`}>{children}</h1>

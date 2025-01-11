@@ -1,16 +1,6 @@
+import ResetPassword from "@/components/pages/auth/ResetPassword";
 import React from "react";
 
+const ResetPasswordPage = () => <ResetPassword />;
 
-import AuthLayout from "../layout";
-import ResetPasswordPage from "@/components/pages/auth/reset-password";
-
-
-const ResetPassword = () => {
-  return (
-    <>
-      <ResetPasswordPage />
-    </>
-  )
-};
-
-export default ResetPassword;
+export default ResetPasswordPage;

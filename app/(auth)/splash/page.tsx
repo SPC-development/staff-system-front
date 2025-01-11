@@ -4,27 +4,40 @@ import Image from "next/image";
 
 import { useEffect, useRef, useState } from "react";
 
-import splashLogo from '@/public/images/splash/SplashLogo.svg';
+import splashLogo from '@/public/images/splash/splash-logo.svg';
 import logo from '@/public/images/logo.svg'
-import empLogo from '@/public/images/splash/empLogo.svg';
-import ownerLogo from '@/public/images/splash/ownerLogo.svg';
+import empLogo from '@/public/images/splash/emp-logo.svg';
+import ownerLogo from '@/public/images/splash/owner-logo.svg';
 import { H1, H2 } from "@/components/ui/typography/Heading";
 
+const SplashScreen: React.FC<{ progress: number; opacity: number }> = ({ progress, opacity }) => (
+  <section className="h-screen w-full" style={{ scrollSnapAlign: 'start' }}>
+    <div
+      className="flex justify-center items-center h-screen w-full flex-col bg-[#2D3E50]"
+      style={{
+        transition: 'opacity 0.3s ease-in-out',
+        opacity: opacity === 1 ? '1' : '0',
+      }}
+    >
+      <div className="w-full max-w-md px-4 flex flex-col items-center">
+        <Image src={splashLogo} width={250} height={200} alt="SPC Logo" />
+        <div className="w-[50%] bg-secondary-80 rounded-full h-2 mt-2">
+          <div
+            className={`h-full rounded-full bg-primary-default transition-all duration-300`}
+            style={{ width: `${progress}%` }}
+          ></div>
+        </div>
+      </div>
+    </div>
+  </section>
+);
 
-
-const Splash: React.FC = () => {
+const SplashPage: React.FC = () => {
 	const [opacity, setOpacity] = useState(0);
 	const [progress, setProgress] = useState(0);
 	const [isScrolling, setIsScrolling] = useState(false);
 	const [showSplash, setShowSplash] = useState(true);
 	const containerRef = useRef<HTMLDivElement>(null);
-
-	const getProgressColor = (progress: number) => {
-		if (progress < 25) return 'bg-primary-20';
-		if (progress < 50) return 'bg-primary-20';
-		if (progress < 75) return 'bg-primary-60';
-		return 'bg-primary-100';
-	};
 
 	const scrollToContent = () => {
 		if (containerRef.current) {
@@ -64,45 +77,17 @@ const Splash: React.FC = () => {
 				scrollbarWidth: 'none',
 			}}
 		>
-			{showSplash && (
-				<section className="h-screen w-full" style={{ scrollSnapAlign: 'start' }}>
-					<div
-						className="flex justify-center items-center h-screen w-full flex-col bg-[#2D3E50]"
-						style={{
-							transition: 'opacity 0.3s ease-in-out',
-							opacity: opacity === 1 ? '1' : '0'
-						}}
-					>
-						<div className="w-full max-w-md px-4 flex flex-col items-center">
-							<div className="w-fit">
-								<Image src={splashLogo} width={250} height={200} alt="SPC Logo" />
-							</div>
-							<div className="w-[50%] bg-secondary-80 rounded-full h-2 mt-2">
-								<div
-									className={`h-full rounded-full ${getProgressColor(progress)} transition-all duration-300`}
-									style={{ width: `${progress}%` }}
-								></div>
-							</div>
-						</div>
-					</div>
-				</section>
-			)}
+			{showSplash && <SplashScreen opacity={opacity} progress={progress} />}
 
 			<section className="h-screen w-full relative" style={{ scrollSnapAlign: 'start' }}>
 				<div className="absolute top-0 left-0 ">
 					<Image src={logo} alt="SPC Logo" width={200} height={200} />
 				</div>
-				<div
-					className={`h-full flex flex-col items-center justify-center transition-opacity duration-300 ${isScrolling ? 'opacity-100' : 'opacity-0'
-						}`}
-				>
-					<div className="flex flex-col items-center gap-5">
-						<H1 className="flex flex-col mb-4  font-bold text-dark-80 tracking-wide">
-							Who Are You?
-						</H1>
-
-						<div className="flex gap-5">
-							<button className="flex flex-col justify-center items-center gap-2 w-[230px] h-[130px] border-2 border-primary hover:bg-primary-100 hover:text-white text-primary-100 font-bold py-2 px-4 rounded-lg group">
+				<div className={`h-full flex flex-col items-center justify-center transition-opacity duration-300 opacity-${isScrolling ? '100' : '0'}`}>
+					<div className="flex flex-col items-center gap-6">
+						<H1 className="mb-4 text-secondary-dark tracking-wide">Who Are You?</H1>
+						<div className="flex gap-10">
+							<button className="flex flex-col justify-center items-center gap-2 w-[230px] h-[150px] border-2 border-primary-default hover:bg-primary-default hover:text-white-default text-secondary-dark font-bold rounded-lg group">
 								<Image
 									className="transition-all duration-400 group-hover:brightness-0 group-hover:invert"
 									src={ownerLogo}
@@ -110,9 +95,9 @@ const Splash: React.FC = () => {
 									height={50}
 									alt="Project Manager"
 								/>
-								<H2 className="transition-all duration-400 group-hover:text-white-100">Project Manager</H2>
+								<H2 className="transition-all duration-400 group-hover:text-white-default">Project Manager</H2>
 							</button>
-							<button className="flex flex-col justify-center items-center gap-2 w-[230px] h-[130px] border-2 border-primary hover:bg-primary-100 hover:text-white text-primary-100 font-bold py-2 px-4 rounded-lg group">
+							<button className="flex flex-col justify-center items-center gap-2 w-[230px] h-[150px] border-2 border-primary-default hover:bg-primary-default hover:text-white-default text-secondary-dark font-bold rounded-lg group">
 								<Image
 									className="transition-all duration-400 group-hover:brightness-0 group-hover:invert"
 									src={empLogo}
@@ -120,7 +105,7 @@ const Splash: React.FC = () => {
 									height={50}
 									alt="Employee Logo"
 								/>
-								<H2 className="transition-all duration-400 group-hover:text-white-100">Employee</H2>
+								<H2 className="transition-all duration-400 group-hover:text-white-default">Employee</H2>
 							</button>
 						</div>
 					</div>
@@ -130,5 +115,4 @@ const Splash: React.FC = () => {
 	)
 }
 
-
-export default Splash
+export default SplashPage;

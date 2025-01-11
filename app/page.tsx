@@ -1,10 +1,6 @@
+;
+import SplashPage from "./(auth)/splash/page";
 
-import Splash from "./(auth)/splash/page";
-
-const Home = () => {
-  return <>
-    <Splash />
-  </>;
-};
+const Home = () => <SplashPage />;
 
 export default Home;
