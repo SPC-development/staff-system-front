@@ -95,6 +95,66 @@ const theme = createTheme({
         },
       },
     },
+    MuiInput: {
+      styleOverrides: {
+        input: {
+          padding: '10px 20px',
+        },
+      },
+    },
+    MuiSelect: {
+      styleOverrides: {
+        root: {
+          '& .MuiOutlinedInput-notchedOutline': {
+            border: 'none',
+          },
+          '& .MuiInputBase-input': {
+            color: '#468585',
+          },
+        },
+      },
+    },
+    MuiMenuItem: {
+      styleOverrides: {
+        root: {
+          '&.Mui-disabled': {
+            color: '#bdbdbd',         // Couleur pour les éléments désactivés
+          },
+        },
+      },
+    },
+    MuiTextField: {
+      defaultProps: {
+        variant: 'outlined',
+      },
+      styleOverrides: {
+        root: {
+          border: 'none',
+          backgroundColor: 'secondary.light', // Utilise une couleur de la palette
+          color: 'red',              // Couleur du texte
+          borderRadius: '12px',               // Coins arrondis
+          height: '48px',                     // Hauteur
+          paddingLeft: '14px',                // Padding interne
+          width: '100%',   
+          '&:after': {
+            borderBottom: 'none', // Remove underline after focus
+          },                 // Largeur par défaut
+        },
+      },
+    },
+  },
+  MuiTelInput: {
+    styleOverrides: {
+      root: {
+        '& .MuiOutlinedInput-notchedOutline': {
+          border: 'none',
+          outline: 'none',
+        },
+        '& .MuiInputBase-input': {
+          color: '#468585',
+        },
+      }
+    }
   }
 });
 
