@@ -16,6 +16,7 @@ export const PATHS = {
   },
   SETTINGS: "/settings",
   SUPPORT: "/support",
+  FOLLOW_UP: "/follow-up",
   LOGIN: "/login",
   SIGNUP: "/signup",
   RESET_PASS: "/reset-password",
