@@ -1,3 +1,4 @@
+import { light } from "@mui/material/styles/createPalette";
 import type { Config } from "tailwindcss";
 
 const config: Config = {
@@ -6,112 +7,115 @@ const config: Config = {
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
+  safelist: [
+    // bgColorClasses
+    "bg-primary-default",
+    "bg-primary-dark",
+    "bg-primary-light",
+    "bg-secondary-default",
+    "bg-secondary-dark",
+    "bg-secondary-light",
+    "bg-dark-default",
+    "bg-red-default",
+    "bg-red-dark",
+    "bg-red-light",
+    "bg-blue-default",
+    "bg-blue-dark",
+    "bg-blue-light",
+    "bg-purple-default",
+    "bg-purple-dark",
+    "bg-purple-light",
+    "bg-orange-default",
+    "bg-orange-dark",
+    "bg-orange-light",
+    "bg-beige-default",
+    // Add textColorClasses
+    "text-primary-default",
+    "text-primary-dark",
+    "text-primary-light",
+    "text-secondary-default",
+    "text-secondary-dark",
+    "text-secondary-light",
+    "text-dark-default",
+    "text-red-default",
+    "text-red-dark",
+    "text-red-light",
+    "text-blue-default",
+    "text-blue-dark",
+    "text-blue-light",
+    "text-purple-default",
+    "text-purple-dark",
+    "text-purple-light",
+    "text-orange-default",
+    "text-orange-dark",
+    "text-orange-light",
+    "text-beige-default",
+    // Add borderColorClasses
+    "border-primary-default",
+    "border-primary-dark",
+    "border-primary-light",
+    "border-secondary-default",
+    "border-secondary-dark",
+    "border-secondary-light",
+    "border-dark-default",
+    "border-red-default",
+    "border-red-dark",
+    "border-red-light",
+    "border-blue-default",
+    "border-blue-dark",
+    "border-blue-light",
+    "border-purple-default",
+    "border-purple-dark",
+    "border-purple-light",
+    "border-orange-default",
+    "border-orange-dark",
+    "border-orange-light",
+    "border-beige-default",
+  ],
   theme: {
     extend: {
       colors: {
-        // background: "var(--background)",
-        // foreground: "var(--foreground)",
         white: {
-          100: "#FFFFFF",
+          default: "#FFFFFF",
         },
         primary: {
-          "100": "#2FB896", // أخضر رئيسي
-          "80": "#2FB896CC", // أخضر رئيسي 80%
-          "60": "#2FB89699", // أخضر رئيسي 60%
-          "40": "#2FB89666", // أخضر رئيسي 40%
-          "20": "#2FB89633", // أخضر رئيسي 20%
-          "completed-light": "#BBE2CE80", // أخضر فاتح مع شفافية 80%
+          default: "#2fb896",
+          dark: "#468585",
+          light: "#4685851A",
         },
         secondary: {
-          "100": "#6C757D", // رمادي داكن
-          "80": "#6C757DCC", // رمادي داكن 80%
-          "60": "#6C757D99", // رمادي داكن 60%
-          "40": "#6C757D66", // رمادي داكن 40%
-          "20": "#6C757D33", // رمادي داكن 20%
+          default: "#6c757d",
+          dark: "#495057",
+          light: "#f8f9fa",
         },
         dark: {
-          "100": "#111111", // أسود
-          "80": "#111111CC", // أسود 80%
-          "60": "#11111199", // أسود 60%
-          "40": "#11111166", // أسود 40%
-          "20": "#11111133", // أسود 20%
-          "200": "#212529",
+          default: "#111111",
         },
-        sub: {
-          c: {
-            "100": "#468585", // أخضر غامق
-            "80": "#468585CC", // أخضر غامق 80%
-            "60": "#46858599", // أخضر غامق 60%
-            "40": "#46858566", // أخضر غامق 40%
-            "20": "#46858533", // أخضر غامق 20%
-            "completed-light": "#BBE2CE80", // أخضر فاتح مع شفافية 80%
-          },
-          "sub-secondary": {
-            "100": "#495057", // رمادي متوسط
-            "80": "#495057CC", // رمادي متوسط 80%
-            "60": "#49505799", // رمادي متوسط 60%
-            "40": "#49505766", // رمادي متوسط 40%
-            "20": "#49505733", // رمادي متوسط 20%
-          },
-          "sub-muted": {
-            "100": "#B2BAC1", // رمادي فاتح
-            "80": "#B2BAC1CC", // رمادي فاتح 80%
-            "60": "#B2BAC199", // رمادي فاتح 60%
-            "40": "#B2BAC166", // رمادي فاتح 40%
-            "20": "#B2BAC133", // رمادي فاتح 20%
-          },
-          "sub-gray": {
-            "100": "#939393", // رمادي متوسط
-            "80": "#939393CC", // رمادي متوسط 80%
-            "60": "#93939399", // رمادي متوسط 60%
-            "40": "#93939366", // رمادي متوسط 40%
-            "20": "#93939333", // رمادي متوسط 20%
-          },
+        red: {
+          default: "#f03b24",
+          light: "#e4797a",
+          dark: "	#9f0b30",
         },
 
-        red: {
-          base: "#E4797A", // أحمر أساسي
-          lighter: "#EA4335", // أحمر فاتح
-          dark: "#F03B24", // أحمر داكن
-          muted: "#EB7177", // أحمر معتدل
-          "base-20": "#9F0B3033", // أحمر مع شفافية 20%
-          "extra-light": "#DE3134", // أحمر إضافي
-        },
         blue: {
-          base: "#44C1EF", // أزرق أساسي
-          "base-20": "#44C1EF33", // أزرق أساسي مع شفافية 20%
-          lighter: "#3588C8", // أزرق فاتح
-          "lighter-20": "#3588C84D", // أزرق فاتح مع شفافية 30%
-          dark: "#2D3E50", // أزرق داكن
-          "dark-20": "#376BB2", // أزرق داكن مع شفافية 20%
-          darker: "#3A53A0CC", // أزرق غامق مع شفافية 20%
-          "extra-light": "#006BA6", // أزرق فاتح جدًا
-          "extra-light-20": "#E6F0F6", // أزرق فاتح جدًا مع شفافية 20%
-          lightest: "#F8F9FA", // أزرق فاتح جدًا
-          darkest: "#494A4C", // أزرق غامق جدًا
-          "darkest-20": "#494A4C33", // أزرق غامق جدًا مع شفافية 20%
+          default: "#44C1EF",
+          dark: "#3958a4",
+          light: "#CAE6FF59",
         },
+
         purple: {
-          base: "#9747FF", // بنفسيجي أساسي
-          "base-20": "#9F0B3033", // بنفسيجي مع شفافية 20%
-          "base-20-alt": "#9747FF33", // بنفسيجي أساسي مع شفافية 20%
+          default: "#9747FF",
+          light: "6F58E940",
         },
+
         orange: {
-          lightest: "#EEE7CA", // برتقالي فاتح جدًا
-          lighter: "#FFCB43", // برتقالي متوسط
-          base: "#FFB800", // برتقالي أساسي
-          "base-20": "#FFB80033", // برتقالي مع شفافية 20%
-          warm: "#FA8936", // برتقالي دافئ
-          "warm-20": "#FA893633", // برتقالي دافئ مع شفافية 20%
-          "warm-30": "#FA893633", // برتقالي دافئ مع شفافية 30%
-          darker: "#F1B32B", // برتقالي دافئ أكثر
-          darkest: "#ED9D5D", // برتقالي غامق
-          "pending-light": "#F1B32B66", // برتقالي فاتح مع شفافية 60%
-          dark: "#88610C", // برتقالي داكن
+          default: "#ffb800",
+          dark: "#fa8936",
+          light: "#FA89364D",
         },
 
         beige: {
-          DEFAULT: "#EEE7CA",
+          default: "#EEE7CA",
         },
       },
       fontFamily: {
@@ -210,4 +214,5 @@ const config: Config = {
   },
   plugins: [],
 };
+
 export default config;

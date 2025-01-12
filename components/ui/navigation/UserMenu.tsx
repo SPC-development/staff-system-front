@@ -1,6 +1,6 @@
 'use client';
-import Image from 'next/image';
-import React, { useState } from 'react';
+// import Image from 'next/image';
+//import React, { useState } from 'react';
 // import admin from "@/public/employeesLayout/greenAdmin.svg";
 // import Ellipse from "@/public/employeesLayout/profile.svg";
 // import chevrondown from "@/public/chevron-down.png";
@@ -8,7 +8,7 @@ import React, { useState } from 'react';
 // import logout from "@/public/employeesLayout/Logout.svg";
 
 const UserMenu = () => {
-	const [isOpen, setIsOpen] = useState<Boolean>(false);
+	//const [isOpen, setIsOpen] = useState<Boolean>(false);
 
 	return (
 		<div className="relative">

@@ -1,23 +1,24 @@
 "use client";
+import { Colors, Variants } from "@/utils/types";
 import Card from "./Card";
 
 interface CardMdProps {
   title: string;
   description: string;
-  color?: string;
-  theme?: "dark" | "light";
-  borderColor?: "primary";
+  color?: Colors;
+  variant?: Variants;
+  borderColor?: Colors;
 }
 
 const CardMd: React.FC<CardMdProps> = ({
   title,
   description,
   color = "primary",
-  theme = "light",
+  variant = "light",
   borderColor,
 }) => {
   return (
-    <Card borderColor={borderColor} color={color} theme={theme}>
+    <Card borderColor={borderColor} color={color} variant={variant}>
       <p
         className={`font-sans text-3xl font-semibold leading-9 tracking-wide text-left decoration-skip-ink pb-2`}
       >

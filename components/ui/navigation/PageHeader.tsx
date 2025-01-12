@@ -8,11 +8,11 @@ import AddIcon from "@mui/icons-material/Add";
 import { H2 } from "../typography/Heading";
 import IconButton from "../buttons/IconButton";
 interface PageHeaderProps {
-  title: string,
-  addBackButton: boolean,
+  title: string;
+  addBackButton: boolean;
   button?: {
-    children: ReactNode,
-    handleClick: () => void,
+    children: ReactNode;
+    handleClick: () => void;
   };
 }
 
@@ -33,19 +33,11 @@ const PageHeader: React.FC<PageHeaderProps> = ({
     <div className="flex items-center justify-between gap-2">
       <div className="flex items-center justify-between gap-4">
         {addBackButton && (
-          <CircleButton
-            onClick={handleBack}
-            color="primary"
-            children={
-              <ArrowBackIosNewIcon
-                color="primary"
-                fontSize="small"
-                className={`!text-blue-500 group-hover:!text-white-100`}
-              />
-            }
-          />
+          <CircleButton onClick={handleBack}>
+            <ArrowBackIosNewIcon color="primary" />
+          </CircleButton>
         )}
-        <H2 children={title} />
+        <H2>{title}</H2>
       </div>
       {children && handleClick && (
         <IconButton

@@ -1,24 +1,22 @@
-"use client";
+import { Colors, Variants } from "@/utils/types";
 import React, { ReactNode } from "react";
 
 interface CircleButtonProps {
-  color: "primary";
+  color?: Colors;
+  variant?: Variants;
   children: ReactNode;
   onClick: () => void;
 }
 
 const CircleButton: React.FC<CircleButtonProps> = ({
-  color,
+  color = "primary",
+  variant = "default",
   children,
   onClick,
 }) => {
-  const colorVariants = {
-    primary: "blue-dark-20",
-  };
-
   return (
     <button
-      className={`group w-8 h-8 rounded-full flex items-center justify-center border-1 transition-all hover:bg-${colorVariants[color]} border-${colorVariants[color]}`}
+      className={`w-12 h-12 rounded-full flex items-center justify-center border-2 border-${color}-${variant}`}
       onClick={onClick}
     >
       {children}
