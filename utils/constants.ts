@@ -54,6 +54,6 @@ export const STATUS_CLASS_MAPPER: {
   PROTOTYPE: Colors;
 } = {
   COMPETED: "primary",
-  UI_DESIGN: "yellow",
+  UI_DESIGN: "orange",
   PROTOTYPE: "red",
 };

@@ -14,7 +14,7 @@ import { PATHS } from "@/constants/paths";
 
 const SideBar = () => {
   return (
-    <div className="bg-white-100 rounded-r-lg shadow-[0_0_60px_-10px_#ddd] w-[273px] h-full">
+    <div className="bg-white-default rounded-r-lg shadow-[0_0_60px_-10px_#ddd] w-[273px] h-full">
       <div className="flex flex-col items-center py-8 ">
         <Link href={PATHS.HOME.ROOT}>
           {/* <Image src={logo} alt="" width={60} height={60} /> */}

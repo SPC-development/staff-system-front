@@ -81,7 +81,7 @@ const config: Config = {
         primary: {
           default: "#2fb896",
           dark: "#468585",
-          light: "#4685851A",
+          light: "#BBE2CE80",
         },
         secondary: {
           default: "#6c757d",

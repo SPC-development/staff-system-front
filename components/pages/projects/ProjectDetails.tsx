@@ -11,13 +11,13 @@ const ProjectDetails = () => {
     return (
       <div>
         <header className="flex items-center gap-gap-4">
-          <h1 className="text-gray-800 text-3xl font-semibold">Law Website</h1>
-          <Badge className="bg-sky-400 text-xl font-semibold text-white-100">
+          <h1 className="text-dark text-3xl font-semibold">Law Website</h1>
+          <Badge className="bg-blue-default text-xl font-semibold text-white-default">
             In progress
           </Badge>
         </header>
-        <div className="bg-sky-100 border-1 border-solid border-gray-300 py-3 px-4 rounded-lg mt-9 mb-11">
-          <p className="text-gray-500 text-lg font-normal">
+        <div className="bg-blue-light border-1 border-solid border-gray-300 py-3 px-4 rounded-lg mt-9 mb-11">
+          <p className="text-secondary-default text-lg font-normal">
             note from project manager dolor sit amet consectetur. Rhoncus
             pellentesque mi sed nisi sagittis. Porttitor fames commodo neque
             suspendisse. Quis proin at in congue magna. Quisque sit sed donec
@@ -26,36 +26,34 @@ const ProjectDetails = () => {
             nullam amet. Morbi quam nulla urna pellentesque.
           </p>
         </div>
-        <div className="grid grid-cols-2 gap-x-8 text-gray-800 text-sm mb-14">
+        <div className="grid grid-cols-2 gap-x-8 text-dark text-sm mb-14">
           <div>
             <div className="flex gap-1 text-xl">
               <p className="font-medium">members:</p>
-              <p className="text-gray-500">4 members</p>
+              <p className="text-secondary-default">4 members</p>
             </div>
             <div className="flex gap-1 text-xl mt-2">
-              <p className="font-medium">Project Manager:</p>
-              <p className="text-gray-500">Omar Khaled</p>
+              <p className="font-medium text-dark">Project Manager:</p>
+              <p className="text-secondary-default">Omar Khaled</p>
             </div>
           </div>
           <div>
             <div className="flex gap-1 text-xl">
-              <p className="font-medium">Start Date:</p>
-              <p className="text-gray-500">10 May 2024</p>
+              <p className="font-medium text-dark">Start Date:</p>
+              <p className="text-secondary-default">10 May 2024</p>
             </div>
             <div className="flex gap-1 text-xl mt-2">
-              <p className="font-medium">End Date:</p>
-              <p className="text-gray-500">10 September 2024</p>
+              <p className="font-medium text-dark">End Date:</p>
+              <p className="text-secondary-default">10 September 2024</p>
             </div>
           </div>
         </div>
         <ProgressBar
           title={"project Progress"}
-          titleColor={"text-gray-800"}
-          percentageLabelColor={"text-gray-800"}
           percentageLabel={`25%`}
           percentage={"25"}
-          progressBgColor={"bg-blue-100"}
-          progressColor={"bg-[#006BA6]"}
+          progressBgColor={"bg-blue-light"}
+          progressColor={"bg-blue-dark"}
         />
       </div>
     );

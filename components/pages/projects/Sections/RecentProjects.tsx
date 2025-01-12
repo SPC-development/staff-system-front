@@ -7,9 +7,9 @@ import { useRouter } from "next/navigation";
 import { PATHS } from "@/constants/paths";
 
 const statusClasses = {
-  "In progress": "bg-blue-extra-light-20 text-blue-extra-light",
-  completed: "bg-sub-sub-primary-completed-light text-primary-completed-light",
-  pending: "bg-orange-pending-light text-orange-dark",
+  "In progress": "bg-blue-light text-blue-dark",
+  completed: "bg-primary-light text-primary-default",
+  pending: "bg-orange-light text-orange-dark",
 };
 
 const RecentProjects = () => {
@@ -22,7 +22,7 @@ const RecentProjects = () => {
 
   return (
     <div>
-      <h2 className="text-darkest text-3xl font-semibold mb-6">
+      <h2 className="text-dark text-3xl font-semibold mb-6">
         Recent Projects
       </h2>
       <div className="grid grid-cols-[repeat(auto-fill,_minmax(477px,_1fr))] gap-x-[56px] gap-y-[32px]">
@@ -39,12 +39,12 @@ const RecentProjects = () => {
           >
             <ProgressBar
               title={"Project Progress"}
-              titleColor={"text-[#939393]"}
-              percentageLabelColor={"text-[#376BB2]"}
+              titleColor={"text-secondary-default"}
+              percentageLabelColor={"text-secondary-default"}
               percentageLabel={`${card.percentageProgress}%`}
               percentage={card.percentage}
-              progressBgColor={"bg-[#E6F0F6]"}
-              progressColor={"bg-[#006BA6]"}
+              progressBgColor={"bg-blue-light"}
+              progressColor={"bg-blue-dark"}
             />
           </RecentProgressCard>
         ))}

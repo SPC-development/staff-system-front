@@ -15,8 +15,8 @@ const ProgressBar: React.FC<ProgressBarProps> = ({
   title,
   percentageLabel,
   percentage,
-  titleColor = "text-dark-200",
-  percentageLabelColor = "text-dark-200",
+  titleColor = "text-dark",
+  percentageLabelColor = "text-dark",
   progressBgColor,
   progressColor,
 }) => {

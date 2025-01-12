@@ -12,7 +12,6 @@ interface TaskDetailsProps {
   attachments?: string[];
   onToggleCompleted?: () => void;
   onAddAttachment?: (newAttachment: string) => void;
-  taskCardColor?: string;
 }
 
 const TaskDetails: React.FC<TaskDetailsProps> = ({
@@ -21,7 +20,6 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({
   attachments,
   onToggleCompleted,
   onAddAttachment,
-  taskCardColor,
 }) => {
   const handleAddAttachment = () => {
     const newAttachment = prompt("Enter attachment URL or name:") || "";
@@ -34,8 +32,10 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({
     <ul className="flex flex-col gap-3">
       {items.map((item, index) => (
         <li key={index} className="w-full flex items-center justify-between">
-          <p className="text-gray-500 font-normal text-lg">{item.label}</p>
-          <span className="text-gray-600 font-medium text-lg">
+          <p className="text-secondary-default font-normal text-lg">
+            {item.label}
+          </p>
+          <span className="text-secondary-dark font-medium text-lg">
             {item.value}
           </span>
         </li>
@@ -43,7 +43,9 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({
 
       {typeof isCompleted !== "undefined" && onToggleCompleted && (
         <li className="w-full flex items-center justify-between">
-          <p className="text-gray-500 font-normal text-lg">Completed</p>
+          <p className="text-secondary-default font-normal text-lg">
+            Completed
+          </p>
           <label className="inline-flex items-center cursor-pointer">
             <input
               type="checkbox"
@@ -53,12 +55,12 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({
             />
             <div
               className={`relative w-5 h-5 rounded-sm transition-all duration-300 ${
-                isCompleted ? `bg-${taskCardColor}-100` : "bg-gray-300"
+                isCompleted ? `bg-primary-default` : "bg-gray-300"
               }`}
             >
               <div
-                className={`absolute w-4 h-4 bg-white rounded-full left-1 top-1 transition-all duration-300 ${
-                  isCompleted ? "translate-x-4" : ""
+                className={`absolute w-3 h-3 bg-white-default left-[50%] top-[50%] transform -translate-x-1/2 -translate-y-1/2 transition-all duration-300 ${
+                  isCompleted ? "scale-100" : "scale-0"
                 }`}
               ></div>
             </div>
@@ -69,9 +71,11 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({
       {attachments && onAddAttachment && (
         <li className="w-full">
           <div className="flex items-center justify-between mb-1.5">
-            <p className="text-gray-500 font-normal text-lg">Attachment</p>
+            <p className="text-secondary-default font-normal text-lg">
+              Attachment
+            </p>
             <button
-              className="w-5 h-5 text-2xl text-white-100 bg-blue-800 rounded-default flex items-center justify-center"
+              className="w-5 h-5 text-2xl text-white-default bg-blue-800 rounded-default flex items-center justify-center"
               onClick={handleAddAttachment}
             >
               <span>+</span>
@@ -81,7 +85,7 @@ const TaskDetails: React.FC<TaskDetailsProps> = ({
             {attachments.map((attachment, index) => (
               <div
                 key={index}
-                className="bg-sky-100 text-blue-300 text-base font-normal rounded-default p-1 mb-1"
+                className="bg-blue-light text-blue-default text-base font-normal rounded-default p-1 mb-1"
               >
                 {attachment}
               </div>

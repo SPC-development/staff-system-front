@@ -30,23 +30,24 @@ const TaskCard = ({
     <Card
       borderColor={isCompleted ? "primary" : taskCardColor}
       color={isCompleted ? "primary" : taskCardColor}
-      className="overflow-hidden !p-0 w-[216px]"
+      className="overflow-hidden !p-0 w-[216px] h-full border-1"
     >
       <Card
         color={isCompleted ? "primary" : taskCardColor}
-        theme="dark"
+        variant="default"
         className={`text-center py-3 rounded-none rounded-b-none rounded-t-xl`}
       >
-        <h3 className="text-2xl font-semibold text-white-100">{taskName}</h3>
+        <h3 className="text-2xl font-semibold text-white-default">
+          {taskName}
+        </h3>
       </Card>
-      <div className="bg-white-100 px-3 py-5">
+      <div className="bg-white-default px-3 py-5">
         <TaskDetails
           items={taskItems}
           isCompleted={isCompleted}
           attachments={attachments}
           onToggleCompleted={handleToggleCompleted}
           onAddAttachment={handleAddAttachment}
-          taskCardColor={taskCardColor}
         />
         <div className="mt-3">
           <h4 className="text-rose-400 text-lg font-normal">Notes</h4>
