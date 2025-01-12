@@ -1,7 +1,6 @@
 import React from "react";
 import MeetingDetails from "./MeetingDetails";
 import MeetingReminderHeading from "./MeetingReminderHeading";
-import { ColorsReminder } from "@/utils/types";
 import { meetingsData } from "@/mock/MeetingsData";
 import Button from "@mui/material/Button";
 // import SendIcon from '@mui/icons-material/Send';
@@ -12,7 +11,7 @@ const MeetingReminder: React.FC = () => {
     <div
       // min-w-[300px]
       // w-[479px]
-      className={` w-[70%] min-w-[270px] h-[343px] rounded-2xxl bg-white-100 shadow-2xl flex flex-col items-start justify-evenly`}
+      className={` w-[70%] h-full rounded-2xxl bg-white-default shadow-2xl flex flex-col items-start justify-evenly`}
     >
       <MeetingReminderHeading />
 

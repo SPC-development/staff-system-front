@@ -6,7 +6,7 @@ import WorkIntegrationsItem from "./WorkIntegrationsItem";
 const WorkIntegrations = () => {
   return (
     // w-1/3
-    <div className="w-[40%] h-fit rounded-2xl  px-4 py-8 bg-primary-dark">
+    <div className="w-[40%] h-full rounded-2xl  px-4 py-8 bg-primary-dark">
       <h3 className="text-white-100 mb-5 ">work integrations</h3>
 
       <div className="grid grid-cols-2 gap-[10px] justify-items-center">

@@ -8,7 +8,7 @@ const MeetingReminderHeading = () => {
       <h3 className="text-secondary-900 font-inter text-18 font-bold  ">
         Meeting Reminder
       </h3>
-      <NotificationsActiveOutlinedIcon className="text-yellow-500" />
+      <NotificationsActiveOutlinedIcon className="text-orange-default" />
     </div>
   );
 };

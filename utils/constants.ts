@@ -54,27 +54,3 @@ export const statusClasses: Record<Status, string> = {
   "completed": "bg-primary-default text-primary-dark",
   "pending": "bg-orange-light text-orange-dark",
 };
-
-
-export const colorClasses = {
-  green: {
-    bg: "bg-primary-light",
-    text: "text-primary-default",
-    icon: "text-primary-default",
-  },
-  orange: {
-    bg: "bg-orange-light",
-    text: "text-orange-default",
-    icon: "text-orange-default",
-  },
-  blue: {
-    bg: "bg-blue-light",
-    text: "text-blue-default",
-    icon: "text-blue-default",
-  },
-  red: {
-    bg: "bg-red-light",
-    text: "text-red-default",
-    icon: "text-red-default",
-  },
-};

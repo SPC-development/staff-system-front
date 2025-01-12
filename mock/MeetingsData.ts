@@ -1,10 +1,10 @@
-import { ColorsReminder } from "@/utils/types";
+import { Colors } from "@/utils/types";
 
-export const meetingsData: { meetTitle: string; meetWtih: string; reminderColor: ColorsReminder }[] = [
+export const meetingsData: { meetTitle: string; meetWtih: string; reminderColor: Colors }[] = [
   {
     meetTitle: "today at 5pm",
     meetWtih: "owner meeting",
-    reminderColor: "green",
+    reminderColor: "primary",
   },
   {
     meetTitle: "today at 5pm",
@@ -14,7 +14,7 @@ export const meetingsData: { meetTitle: string; meetWtih: string; reminderColor:
   {
     meetTitle: "today at 5pm",
     meetWtih: "owner meeting",
-    reminderColor: "blue",
+    reminderColor: "secondary",
   },
   {
     meetTitle: "today at 5pm",
