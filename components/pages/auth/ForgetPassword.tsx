@@ -9,6 +9,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/buttons/Button";
 import { PATHS } from "@/utils/constants";
+import { Label, TextInput, FormRow } from "@/components/ui/forms";
 
 
 
@@ -34,21 +35,15 @@ const ForgetPassword = () => {
         </div>
 
         <form className="w-full max-w-md">
-          <div className="mt-4">
-            <label
-              htmlFor="email"
-              className="block text-2xl font-medium text-secondary-dark mb-2 text-left"
-            >
-              Email
-            </label>
-            <input
+          <FormRow className="mt-4">
+            <Label htmlFor="email">Email</Label>
+            <TextInput 
               type="email"
               id="email"
               placeholder="Enter Your Email Address"
-              className="w-full px-4 py-2 rounded-md outline-none bg-secondary-light focus:ring-2 focus:ring-primary-100"
-              required
+              required={true}
             />
-          </div>
+          </FormRow>
           <Button type="submit">SEND CODE</Button>
         </form>
       </div>
