@@ -1,26 +1,66 @@
 import React from "react";
 
 type TabelContent = {
-    title: string,
-    date: Date,
-    time: number,
-}
+  date: string;
+  AttendanceTime: number;
+  AbsenceTime: number;
+};
 
-const Attendance: React.FC<TabelContent> = ({title, date, time}) => {
-    return (
-        <div> 
-            <div>{title}</div>
-            <div>
-                <div></div>
-                <div></div>
-            </div>
-            <div>
-                <div>{date.toLocaleDateString()}</div>
-                <div>{time}</div>
-                <div>{time}</div>
-            </div>
-        </div>
-    )
-}
+const AttendanceComJSX: React.FC<TabelContent> = ({
+  date,
+  AttendanceTime,
+  AbsenceTime,
+}) => {
+  return (
+    <div className="flex">
+      <div>
+        <div className="font-medium">Date</div>
+        <div>{date}</div>
+      </div>
+      <div>
+        <div className="font-medium">Attendance Time</div>
+        <div>{AttendanceTime}</div>
+      </div>
+      <div>
+        <div className="font-medium">Absence Time</div>
+        <div>{AbsenceTime}</div>
+      </div>
+    </div>
+  );
+};
+
+const Attendance = () => {
+  return (
+    <>
+      <div>
+        <AttendanceComJSX
+          date="01/05/2024"
+          AttendanceTime={0}
+          AbsenceTime={0}
+        />
+        <AttendanceComJSX
+          date="01/05/2024"
+          AttendanceTime={0}
+          AbsenceTime={0}
+        />
+        <AttendanceComJSX
+          date="01/05/2024"
+          AttendanceTime={0}
+          AbsenceTime={0}
+        />
+        <AttendanceComJSX
+          date="01/05/2024"
+          AttendanceTime={0}
+          AbsenceTime={0}
+        />
+        <AttendanceComJSX
+          date="01/05/2024"
+          AttendanceTime={0}
+          AbsenceTime={0}
+        />
+      </div>
+    </>
+  );
+};
 
 export default Attendance;
