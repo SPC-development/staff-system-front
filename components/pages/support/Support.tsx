@@ -11,9 +11,11 @@ export default function Support() {
 
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
-    if (title !== "" && message != "") {
+    if (title !== "" && message !== "") {
       console.log("Title:", title);
       console.log("Message:", message);
+      setTitle('');
+      setMessage('');
     } else {
         console.log("Either Message Title or Subject or both are empty!");
     }
