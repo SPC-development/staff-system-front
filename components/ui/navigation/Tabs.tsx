@@ -59,9 +59,6 @@ const DynamicTabs = ({ tabs }: DynamicTabsProps) => {
             "& .MuiTab-root[aria-selected='false']": {
               color: "#939393",
             },
-            "& .MuiTabs-indicator": {
-              backgroundColor: "#0ea5e9",
-            },
           }}
         >
           {tabs.map((tab, index) => (

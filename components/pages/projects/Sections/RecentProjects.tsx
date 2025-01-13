@@ -7,9 +7,9 @@ import { useRouter } from "next/navigation";
 import { PATHS } from "@/constants/paths";
 
 const statusClasses = {
-  "In progress": "bg-blue-light text-blue-dark",
-  completed: "bg-primary-light text-primary-default",
-  pending: "bg-orange-light text-orange-dark",
+  "In progress": "bg-blue-default text-white-default",
+  completed: "bg-primary-default text-white-default",
+  pending: "bg-orange-dark text-white-default",
 };
 
 const RecentProjects = () => {
@@ -22,9 +22,7 @@ const RecentProjects = () => {
 
   return (
     <div>
-      <h2 className="text-dark text-3xl font-semibold mb-6">
-        Recent Projects
-      </h2>
+      <h2 className="text-dark text-3xl font-semibold mb-6">Recent Projects</h2>
       <div className="grid grid-cols-[repeat(auto-fill,_minmax(477px,_1fr))] gap-x-[56px] gap-y-[32px]">
         {RECENT_PROJECTS.map((card) => (
           <RecentProgressCard
@@ -38,13 +36,13 @@ const RecentProjects = () => {
             onClick={() => handleClick(card.id)}
           >
             <ProgressBar
-              title={"Project Progress"}
-              titleColor={"text-secondary-default"}
-              percentageLabelColor={"text-secondary-default"}
+              title="Project Progress"
+              titleColor="text-secondary-default"
+              percentageLabelColor="text-primary-dark"
               percentageLabel={`${card.percentageProgress}%`}
               percentage={card.percentage}
-              progressBgColor={"bg-blue-light"}
-              progressColor={"bg-blue-dark"}
+              progressBgColor="bg-primary-light"
+              progressColor="bg-primary-default"
             />
           </RecentProgressCard>
         ))}

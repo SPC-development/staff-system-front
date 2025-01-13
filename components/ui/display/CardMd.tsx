@@ -17,8 +17,16 @@ const CardMd: React.FC<CardMdProps> = ({
   variant = "light",
   borderColor,
 }) => {
+  const baseClasses = `transition-all duration-300 ease-in-out p-4 rounded-lg`;
+  const hoverClasses = `hover:bg-primary-dark hover:text-white-default`;
+
   return (
-    <Card borderColor={borderColor} color={color} variant={variant}>
+    <Card
+      borderColor={borderColor}
+      color={color}
+      variant={variant}
+      className={`${baseClasses} ${hoverClasses}`}
+    >
       <p
         className={`font-sans text-3xl font-semibold leading-9 tracking-wide text-left decoration-skip-ink pb-2`}
       >

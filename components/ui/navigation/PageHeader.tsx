@@ -35,13 +35,13 @@ const PageHeader: React.FC<PageHeaderProps> = ({
         {addBackButton && (
           <CircleButton
             onClick={handleBack}
-            color="blue"
+            color="primary"
             variant="dark"
             children={
               <ArrowBackIosNewIcon
                 color="primary"
                 fontSize="small"
-                className={`!text-blue-dark group-hover:!text-white-default`}
+                className={`!text-primary-dark group-hover:!text-white-default`}
               />
             }
           />
@@ -52,7 +52,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({
         <IconButton
           onClick={handleClick}
           icon={<AddIcon fontSize="large" />}
-          color="blue"
+          color="primary"
         >
           {children}
         </IconButton>

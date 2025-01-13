@@ -49,11 +49,13 @@ const ProjectDetails = () => {
           </div>
         </div>
         <ProgressBar
-          title={"project Progress"}
-          percentageLabel={`25%`}
-          percentage={"25"}
-          progressBgColor={"bg-blue-light"}
-          progressColor={"bg-blue-dark"}
+          title="project Progress"
+          titleColor="text-primary-dark"
+          percentageLabelColor="text-primary-dark"
+          percentageLabel="25%"
+          percentage="25"
+          progressBgColor="bg-primary-light"
+          progressColor="bg-primary-default"
         />
       </div>
     );

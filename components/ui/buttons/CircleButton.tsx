@@ -16,7 +16,7 @@ const CircleButton: React.FC<CircleButtonProps> = ({
 }) => {
   return (
     <button
-      className={`group w-8 h-8 rounded-full flex items-center justify-center border-1 border-${color}-${variant} hover:bg-blue-dark transition-all`}
+      className={`group w-8 h-8 rounded-full flex items-center justify-center border-1 border-${color}-${variant} hover:bg-primary-dark transition-all`}
       onClick={onClick}
     >
       {children}

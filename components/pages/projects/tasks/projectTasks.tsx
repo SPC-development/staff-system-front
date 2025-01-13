@@ -9,13 +9,15 @@ const ProjectTasks = () => {
   return (
     <div>
       <header className="flex items-center justify-between gap-2">
-        <h1 className="text-blue-dark text-4xl font-semibold">UIUX Design</h1>
+        <h1 className="text-primary-dark text-4xl font-semibold">
+          UIUX Design
+        </h1>
         <div className="flex items-center gap-3">
-          <Badge className="bg-blue-light text-xl font-normal text-dark">
+          <Badge className="bg-primary-light text-xl font-normal text-dark">
             1 may 2024
           </Badge>
-          <span className="text-blue-default text-3xl font-semibold">-</span>
-          <Badge className="bg-blue-light text-xl font-normal text-dark">
+          <span className="text-primary-default text-3xl font-semibold">-</span>
+          <Badge className="bg-primary-light text-xl font-normal text-dark">
             15 may 2024
           </Badge>
         </div>
@@ -39,11 +41,13 @@ const ProjectTasks = () => {
         />
       </div>
       <ProgressBar
-        title={"your Progress"}
-        percentageLabel={`65%`}
-        percentage={"65"}
-        progressBgColor={"bg-blue-light"}
-        progressColor={"bg-blue-dark"}
+        title="your Progress"
+        titleColor="text-primary-dark"
+        percentageLabelColor="text-primary-dark"
+        percentageLabel="65%"
+        percentage="65"
+        progressBgColor="bg-primary-light"
+        progressColor="bg-primary-default"
       />
     </div>
   );

@@ -21,7 +21,7 @@ const Projects = () => {
       />
       <div className="my-8 pt-3 pb-3 grid grid-cols-3 gap-12">
         <CardMd
-          color="blue"
+          color="primary"
           variant="light"
           title={"29"}
           description="Current Projects"
@@ -33,7 +33,7 @@ const Projects = () => {
           description="Completed Projects"
         />
         <CardMd
-          color="secondary"
+          color="primary"
           variant="light"
           title={"58"}
           description="All Projects"
