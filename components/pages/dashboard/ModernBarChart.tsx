@@ -84,7 +84,3 @@ const ModernBarChart = ({
 };
 
 export default ModernBarChart;
-
-
-
-// هادا هو الكود الرسمي

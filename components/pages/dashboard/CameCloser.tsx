@@ -6,7 +6,7 @@ import { statusClasses, Status } from '@/utils/constants';
 
 const CameCloser = () => {
   return (
-    <div className="grid grid-cols-[repeat(auto-fill,_minmax(236px,1fr))]  gap-y-gap-14 ">
+    <div className=" flex flex-col gap-y-gap-14 ">
       {RECENT_PROJECTS.slice(0,3).map(
         ({
           id,

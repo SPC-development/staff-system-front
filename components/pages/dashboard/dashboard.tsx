@@ -3,7 +3,7 @@ import CameCloser from "./CameCloser";
 import WorkIntegrations from "./WorkIntegrations";
 import MeetingReminder from "./MeetingReminder";
 import ModernBarChart from "./ModernBarChart";
-const dashboardPage = () => {
+const Dashboard = () => {
   return (
     <div className="flex justify-between gap-8 ">
       <div className="flex flex-col gap-6  w-full">
@@ -22,4 +22,4 @@ const dashboardPage = () => {
   );
 };
 
-export default dashboardPage;
+export default Dashboard;

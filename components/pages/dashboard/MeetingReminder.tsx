@@ -19,9 +19,9 @@ const MeetingReminder: React.FC = () => {
       {meetingsData.map(({ meetTitle, meetWtih, reminderColor }, index) => (
         <MeetingDetails
           key={index}
-          meetTitle={meetTitle}
-          meetWtih={meetWtih}
-          reminderColor={reminderColor}
+          title={meetTitle}
+          wtih={meetWtih}
+          color={reminderColor}
         />
       ))}
       {/* </div> */}
