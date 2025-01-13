@@ -11,7 +11,7 @@ import { H1 } from "@/components/ui/typography/Heading";
 import Text from "@/components/ui/typography/Text";
 import { Button } from "@/components/ui/buttons/Button";
 import { PATHS } from "@/utils/constants";
-
+import { Label, TextInput, FormRow } from "@/components/ui/forms";
 const Login = () => (
   < div className="relative w-full mx-auto bg-white-default rounded-3xl p-8 border border-primary-default max-w-md" >
     <Text
@@ -28,42 +28,26 @@ const Login = () => (
       <H1 className="text-primary-default mb-12">LogIn</H1>
     </div>
 
-    <form className="mt-6">
-      {/* Email */}
-      <div className="mt-4 pb-2">
-        <label
-          htmlFor="email"
-          className="block text-2xl font-medium text-secondary-dark"
-        >
-          Email
-        </label>
-        <input
+    <form className="mt-6 pb-2">
+      <FormRow className="mt-4 pb-2">
+        <Label htmlFor="email">Email</Label>
+        <TextInput 
           type="email"
           id="email"
           placeholder="Enter Your Email Address"
-          className="w-full px-4 py-2 mt-1 rounded-md outline-none bg-secondary-light focus:ring-2 focus:ring-teal-500"
-          required
+          required={true}
         />
-      </div>
-
-      {/* Password */}
-      <div className="mt-4 pb-4">
-        <label
-          htmlFor="password"
-          className="block text-2xl font-medium text-secondary-dark"
-        >
-          Password
-        </label>
-        <input
+      </FormRow>
+      <FormRow className="mt-4 pb-2">
+        <Label htmlFor="password">Password</Label>
+        <TextInput 
           type="password"
           id="password"
           placeholder="Enter Your Password"
-          className="w-full px-4 py-2 mt-1 bg-secondary-light rounded-md focus:outline-none focus:ring-2 focus:ring-teal-500"
-          required
+          required={true}
         />
-      </div>
+      </FormRow>
 
-      {/* Forgot Password */}
       <div className="text-right">
         <Link
           href={PATHS.AUTH.FORGET_PASS}
@@ -73,7 +57,6 @@ const Login = () => (
         </Link>
       </div>
 
-      {/* Log In Button */}
       <Button type="submit">LOG IN</Button>
     </form>
 

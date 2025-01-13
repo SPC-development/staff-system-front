@@ -8,4 +8,4 @@ export type TextSize = 'xs' | 'sm' | 'base' | 'lg' | 'xl' | '2xl';
 
 export type ButtonTypes = "button" | "submit" | "reset";
 
-export type InputTypes = 'text' | 'password' | 'email' | 'number' |'tel' | 'date' | 'datetime-local' | 'time';
+export type InputTypes = 'text' | 'password' | 'email' | 'number' |'tel' | 'date' | 'time';

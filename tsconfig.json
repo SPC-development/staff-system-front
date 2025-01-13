@@ -30,7 +30,9 @@
     "app/layout.tsx",
     "app/page.tsx",
     "components/ui/forms/labels/index.js",
-    "components/ui/forms/inputs/index.js",
+    "components/ui/forms/inputs/index.tsx",
   ],
   "exclude": ["node_modules"],
 }
+
+

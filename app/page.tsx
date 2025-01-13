@@ -1,10 +1,12 @@
 'use client'; 
 
-//import React, { useState } from 'react';
+import React from 'react';
 //import {useForm, SubmitHandler} from 'react-hook-form';
-//import TextInput from "@/components/ui/forms/inputs/TextInput";
+import TextInput from "@/components/ui/forms/inputs/TextInput";
 // import { FaCalendarAlt } from "react-icons/fa";
-//import '@/app/globals.css';
+import '@/app/globals.css';
+import FormRow from '@/components/ui/forms/containers/FormRow';
+import Label from '@/components/ui/forms/Label';
 // import * as Yup from 'yup';
 //import {ValidationSchema} from "../components/ui/forms/userFormValidation";
 //import { yupResolver } from '@hookform/resolvers/yup';
@@ -25,17 +27,31 @@
   */
 const Home = () => {
 
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | { value: unknown }>) => {
+    console.log(e.target.value);
+  };
+
   /*const [email, setEmail] = useState("");
   const [date, setDate] = useState("");
   const [phone, setPhone] = useState('');
   const [location, setLocation] = useState(''); */
   /*const { register, handleSubmit, formState: { errors } } = useForm({
     resolver: yupResolver(ValidationSchema),
-  });*/
+  });
 
   const onSubmit = (data: any) => {
     console.log(data);
   };
+
+
+
+  const [selectedTime, setSelectedTime] = useState<string | ''>('');
+
+  const handleTimeChange = (e: React.ChangeEvent<{ value: unknown }>) => {
+    const value = e.target.value as string;
+    setSelectedTime(value); 
+  };
+  */
   return (
     <div>
       {/* <form onSubmit={handleSubmit(onSubmit)}> */}
@@ -57,6 +73,7 @@ const Home = () => {
                 bgColor = "bg-sub-sub-muted-light"
                 borderRadius = "rounded-xl"
                 />
+
               <TextInput
                 id = "lastName"
                 label = "Last Name"
@@ -145,6 +162,23 @@ const Home = () => {
               </button>
 
       </form> */}
+
+
+
+
+        <form>
+            <div className="flex flex-col space-y-6">
+              <FormRow>
+                <Label htmlFor='firstName'>First Name</Label>
+                <TextInput
+                  id = 'firstName'
+                  type='text'
+                  onChange={handleInputChange}
+                  />
+              </FormRow>
+  
+            </div>
+        </form>
     </div>
   );
 };
