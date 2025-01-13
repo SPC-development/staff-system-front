@@ -1,6 +1,6 @@
 "use client";
 
-import { Colors, Variants } from "@/utils/colors";
+import { Colors, Variants } from "@/utils/types";
 import Card from "./Card";
 
 interface CardMdProps {

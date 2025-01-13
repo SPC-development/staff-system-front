@@ -1,2 +1,7 @@
 export type Colors = 'primary' | 'white' | 'secondary' | 'dark' | 'red' | 'blue' | 'purple' | 'orange' | 'beige';
 export type Variants = 'default' | 'dark' | 'light';
+
+export type FontWeight = 'light' | 'normal' | 'medium' | 'semibold' | 'bold';
+export type TextSize = 'xs' | 'sm' | 'base' | 'lg' | 'xl' | '2xl';
+
+export type ButtonTypes = "button" | "submit" | "reset";

@@ -1,17 +1,23 @@
-'use client';
+import { HeadingProps } from '@/utils/Types/type';
+import React from 'react';
 
-import React, { ReactNode } from "react";
+// 28px variants
+export const H1 = ({ children, className = '' }: HeadingProps) => (
+    <h1 className={`text-4xl font-bold font-inter ${className}`}>{children}</h1>
+);
 
-interface HeadingProps {
-  children: ReactNode;
-}
+export const H2: React.FC<HeadingProps> = ({ children, className = '' }) => (
+    <h2 className={`font-bold text-3xl ${className}`}>{children}</h2>
+);
 
-export const H1: React.FC<HeadingProps> = ({children})=> {
+export const H3 = ({ children, className = '' }: HeadingProps) => (
+    <h1 className={`font-inter text-xl font-bold leading-[22px] ${className}`}>{children}</h1>
+);
 
-  return <h1 className={''}>{children}</h1>;
-}
+export const H4 = ({ children, className = '' }: HeadingProps) => (
+    <h1 className={`text-[28px] font-normal ${className}`}>{children}</h1>
+);
 
-export const H2: React.FC<HeadingProps> = ({children})=> {
-
-  return <h2 className='font-bold text-3xl color-dark-100'>{children}</h2>
-}
+export const H5 = ({ children, className = '' }: HeadingProps) => (
+    <h1 className={`text-[28px] font-light ${className}`}>{children}</h1>
+);

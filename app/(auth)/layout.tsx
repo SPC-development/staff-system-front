@@ -1,18 +1,26 @@
-import React, { ReactNode } from 'react';
+"use client";
 
-//Main layout for all the authentication pages
+import { ReactNode } from "react";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
+import logo from "@/public/images/logo.svg";
+import { PATHS } from "@/utils/constants";
 
 const AuthLayout = ({ children }: { children: ReactNode }) => {
+	const pathname = usePathname();
+
 	return (
-		<html lang="en">
-			<body className={`antialiased`}>
-			<div className="flex h-screen bg-gray-100">
-			<main className="flex-1 flex flex-col">
-					{children}
-			</main>
+		<div className={`auth-bg flex flex-col max-h-screen ${pathname === PATHS.AUTH.SPLASH && 'splash-bg'}`}>
+			{/* Logo - Hidden on splash screen */}
+			{pathname !== PATHS.AUTH.SPLASH && (
+				<div className="absolute top-8 left-8">
+					<Image src={logo} width={200} alt="Company Logo" priority />
+				</div>
+			)}
+
+			{/* Main Content */}
+			<main className="flex items-center justify-center min-h-screen">{children}</main>
 		</div>
-			</body>
-		</html>
 	);
 };
 
