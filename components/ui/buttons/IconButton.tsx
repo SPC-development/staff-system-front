@@ -1,7 +1,7 @@
 "use client";
 import { ReactNode } from "react";
-import Button from "./Button";
-import { Colors } from "@/utils/colors";
+import { Button } from "./Button";
+import { Colors } from "@/utils/types";
 
 interface IconButtonProps {
   children: ReactNode;
@@ -18,7 +18,7 @@ const IconButton: React.FC<IconButtonProps> = ({
 }) => {
 
   return (
-    <Button 
+    <Button
       onClick={onClick}
       color={color}
     >

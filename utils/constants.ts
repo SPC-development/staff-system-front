@@ -46,11 +46,4 @@ export const notifications = [
   },
 ];
 
-
-export type Status = "In progress" | "completed" | "pending";
-
-export const statusClasses: Record<Status, string> = {
-  "In progress": "bg-blue-light text-blue-dark",
-  "completed": "bg-primary-default text-primary-dark",
-  "pending": "bg-orange-light text-orange-dark",
 };
