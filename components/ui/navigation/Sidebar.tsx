@@ -9,7 +9,7 @@ import React from "react";
 // import support from "../../public/employeesLayout/Support.svg";
 // import meetings from "../../public/employeesLayout/Meetings.svg";
 import Link from "next/link";
-import { PATHS } from "@/constants/paths";
+import { PATHS } from "@/utils/constants";
 // import Image from "next/image";
 
 const SideBar = () => {

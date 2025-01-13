@@ -1,11 +1,7 @@
 import type { Metadata } from 'next';
 import React, { ReactNode } from 'react';
 import './globals.css';
-import theme from '../theme';
-import SideBar from '@/components/ui/navigation/Sidebar';
-import Navbar from '@/components/ui/navigation/Navbar';
-import { AppRouterCacheProvider } from '@mui/material-nextjs/v15-appRouter';
-import { ThemeProvider } from '@mui/material/styles';
+import Layout from '@/components/layout/Layout';
 
 export const metadata: Metadata = {
 	title: 'SPC',
@@ -15,26 +11,12 @@ export const metadata: Metadata = {
 	},
 };
 
-const RootLayout = ({ children }: Readonly<{ children: ReactNode }>) => {
+const RootLayout = async ({ children }: Readonly<{ children: ReactNode }>) => {
 
 	return (
 		<html lang="en">
 			<body className={`antialiased`}>
-				<AppRouterCacheProvider>
-					<ThemeProvider theme={theme}>
-						<div className="flex h-screen bg-gray-100">
-							<aside>
-								<SideBar />
-							</aside>
-							<main className="flex-1 px-[38px] pt-[30px] pb-[72px] w-full min-h-screen">
-								<Navbar />
-								<section className="bg-white-100 mt-7 px-8 py-[34px] rounded-xl">
-									{children}
-								</section>
-							</main>
-						</div>
-					</ThemeProvider>
-				</AppRouterCacheProvider>
+				<Layout>{children}</Layout>
 			</body>
 		</html>
 	);
