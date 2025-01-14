@@ -72,12 +72,12 @@ export const PATHS = {
   SUPPORT: "/support",
 }
 
-  export const STATUS_CLASS_MAPPER: {
-  COMPETED: Colors;
-  UI_DESIGN: Colors;
-  PROTOTYPE: Colors;
+export const STATUS_COLORS: {
+    completed: Colors;
+    in_progress: Colors;
+    pending: Colors;
 } = {
-  COMPETED: "primary",
-  UI_DESIGN: "yellow",
-  PROTOTYPE: "red",
+  completed: "primary",
+  in_progress: "orange",
+  pending: "red",
 }

@@ -12,7 +12,7 @@ const ContentWrapper: React.FC<ContentWrapperProps> = ({
   onClick,
 }) => {
   return (
-    <div className={`bg-white-100 rounded-xl ${className}`} onClick={onClick}>
+    <div className={`bg-white-default rounded-xl ${className}`} onClick={onClick}>
       {children}
     </div>
   );

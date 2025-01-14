@@ -4,10 +4,10 @@ import './globals.css';
 import Layout from '@/components/layout/Layout';
 
 export const metadata: Metadata = {
-  title: "SPC",
-  description: "Staff Management System",
+  title: 'SPC',
+  description: 'Staff Management System',
   icons: {
-    icon: "/images/logo.png",
+    icon: '/images/logo.png',
   },
 };
 

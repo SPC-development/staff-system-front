@@ -19,7 +19,7 @@ const Card: React.FC<CardProps> = ({
 }) => {
 
   return (
-    <div className={`py-gap-3 px-gap-4 rounded-xl ${className} bg-${color}-${variant}  ${borderColor ? `border-${color}-default` : ''}`}>
+    <div className={`py-gap-3 px-gap-4 rounded-xl ${className} bg-${color}-${variant}  ${borderColor ? `border-1 border-${borderColor}-default` : ''}`}>
       {children}
     </div>
   );

@@ -1,5 +1,9 @@
-import { HeadingProps } from '@/utils/Types/type';
-import React from 'react';
+import React, { ReactNode } from 'react';
+
+interface HeadingProps {
+    children: ReactNode;
+    className?: string;
+}
 
 // 28px variants
 export const H1 = ({ children, className = '' }: HeadingProps) => (

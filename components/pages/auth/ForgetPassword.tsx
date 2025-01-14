@@ -7,7 +7,7 @@ import Text from "@/components/ui/typography/Text";
 
 import Image from "next/image";
 import Link from "next/link";
-import { Button } from "@/components/ui/buttons/Button";
+import Button from "@/components/ui/buttons/Button";
 import { PATHS } from "@/utils/constants";
 import { Label, TextInput, FormRow } from "@/components/ui/forms";
 
@@ -44,7 +44,7 @@ const ForgetPassword = () => {
               required={true}
             />
           </FormRow>
-          <Button type="submit">SEND CODE</Button>
+          <Button type="submit" className="mt-10">SEND CODE</Button>
         </form>
       </div>
     </div>

@@ -1,75 +1,79 @@
 "use client";
-import ProjectTasks from "@/components/pages/projects/tasks/projectTasks";
-import Tabs from "@/components/ui/navigation/Tabs";
-import React from "react";
+
+import React, { ReactNode } from "react";
 import PageHeader from "@/components/ui/navigation/PageHeader";
 import Badge from "@/components/ui/display/Badge";
 import ProgressBar from "@/components/ui/display/ProgressBar";
+import DynamicTabs from "@/components/ui/navigation/Tabs";
+import { H1 } from "@/components/ui/typography/Heading";
+import { STATUS_COLORS } from "@/utils/constants";
+import Text from "@/components/ui/typography/Text";
 
 const ProjectDetails = () => {
   const Detail = () => {
+
+    const DetailItem: React.FC<{title: string, value: ReactNode}> = ({title, value}) => (
+      <div className="flex gap-1 text-xl">
+        <p className="font-medium">{title}:</p>
+        <p className="text-secondary-default">{value}</p>
+      </div>
+    );
+
     return (
-      <div>
+      <section className="flex flex-col gap-5">
         <header className="flex items-center gap-gap-4">
-          <h1 className="text-gray-800 text-3xl font-semibold">Law Website</h1>
-          <Badge className="bg-sky-400 text-xl font-semibold text-white-100">
+          <H1 className="text-3xl">Law Website</H1>
+          <Badge 
+            variant="default"
+            textColor="white"
+            bgColor={STATUS_COLORS['in_progress']}
+            className="h-9 text-xl"
+          >
             In progress
           </Badge>
         </header>
-        <div className="bg-sky-100 border-1 border-solid border-gray-300 py-3 px-4 rounded-lg mt-9 mb-11">
-          <p className="text-gray-500 text-lg font-normal">
-            note from project manager dolor sit amet consectetur. Rhoncus
-            pellentesque mi sed nisi sagittis. Porttitor fames commodo neque
-            suspendisse. Quis proin at in congue magna. Quisque sit sed donec
-            diam ut nunc tellus. Ornare ornare lacus non eu ligula sit
-            suspendisse a. Suspendisse mauris magna auctor volutpat duis lectus
-            nullam amet. Morbi quam nulla urna pellentesque.
-          </p>
+        <Text size="lg"  className="text-secondary-default bg-primary-light p-3 rounded-lg">
+          note from project manager dolor sit amet consectetur. Rhoncus
+          pellentesque mi sed nisi sagittis. Porttitor fames commodo neque
+          suspendisse. Quis proin at in congue magna. Quisque sit sed donec
+          diam ut nunc tellus. Ornare ornare lacus non eu ligula sit
+          suspendisse a. Suspendisse mauris magna auctor volutpat duis lectus
+          nullam amet. Morbi quam nulla urna pellentesque.
+        </Text>
+        <div className="grid grid-cols-2 gap-x-8 gap-y-4">
+          <DetailItem title="Members" value="4 members" />
+          <DetailItem title="Start Date" value="10 May 2024" />
+          <DetailItem title="Project Manager" value="Omar Khaled" />
+          <DetailItem title="End Date" value="10 Septembre 2024" />
+          <DetailItem title="Project Budget" value="1000$" />
+          <Text size="xl" className="text-red-light">20 Days Left</Text>
         </div>
-        <div className="grid grid-cols-2 gap-x-8 text-gray-800 text-sm mb-14">
-          <div>
-            <div className="flex gap-1 text-xl">
-              <p className="font-medium">members:</p>
-              <p className="text-gray-500">4 members</p>
-            </div>
-            <div className="flex gap-1 text-xl mt-2">
-              <p className="font-medium">Project Manager:</p>
-              <p className="text-gray-500">Omar Khaled</p>
-            </div>
-          </div>
-          <div>
-            <div className="flex gap-1 text-xl">
-              <p className="font-medium">Start Date:</p>
-              <p className="text-gray-500">10 May 2024</p>
-            </div>
-            <div className="flex gap-1 text-xl mt-2">
-              <p className="font-medium">End Date:</p>
-              <p className="text-gray-500">10 September 2024</p>
-            </div>
-          </div>
+        <div className="flex flex-row justify-between">
+          <Text size="xl" weight="medium">Project Progress</Text>
+          <Text size="xl" weight="medium">25%</Text>
         </div>
         <ProgressBar
-          title={"project Progress"}
-          titleColor={"text-gray-800"}
-          percentageLabelColor={"text-gray-800"}
-          percentageLabel={`25%`}
-          percentage={"25"}
-          progressBgColor={"bg-blue-100"}
-          progressColor={"bg-[#006BA6]"}
+          value={25}
+          color={STATUS_COLORS['in_progress']}
         />
-      </div>
+      </section>
     );
   };
 
-  const tabsData = [
-    { label: "Project Details", content: <Detail /> },
-    { label: "My Tasks", content: <ProjectTasks /> },
-  ];
+  const Tasks = () => {
+
+    return <>Tasks</>;
+  }
 
   return (
     <div>
       <PageHeader title={"Project Progress"} addBackButton={true} />
-      <Tabs tabs={tabsData} />
+      <div className="mt-10">
+        <DynamicTabs tabs={[
+          { label: "Project Details", content: <Detail /> },
+          { label: "My Tasks", content: <Tasks /> },
+        ]} />
+      </div>
     </div>
   );
 };

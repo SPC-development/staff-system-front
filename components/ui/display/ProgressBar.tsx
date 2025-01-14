@@ -1,40 +1,23 @@
 "use client";
+
+import { Colors } from "@/utils/types";
+import { LinearProgress } from "@mui/material";
 import React from "react";
 
 interface ProgressBarProps {
-  title: string;
-  percentageLabel: string;
-  percentage: string;
-  titleColor?: string;
-  percentageLabelColor?: string;
-  progressBgColor: string;
-  progressColor: string;
+  color: Colors;
+  value: number;
 }
 
 const ProgressBar: React.FC<ProgressBarProps> = ({
-  title,
-  percentageLabel,
-  percentage,
-  titleColor = "text-dark-200",
-  percentageLabelColor = "text-dark-200",
-  progressBgColor,
-  progressColor,
+  color,
+  value,
 }) => {
   return (
-    <div className="w-full mx-auto mt-3">
-      <div className="flex items-center justify-between mb-2">
-        <span className={`${titleColor} font-normal text-14`}>{title}</span>
-        <span className={`${percentageLabelColor} font-medium text-14`}>
-          {percentageLabel}
-        </span>
-      </div>
-      <div className={`w-full ${progressBgColor} rounded-5xl h-2`}>
-        <div
-          className={`${progressColor} h-2 rounded-5xl`}
-          style={{ width: `${percentage}%` }}
-        ></div>
-      </div>
-    </div>
+    <LinearProgress color={color} value={value} variant="determinate" className="h-10" sx={{
+      height: '8px',
+      borderRadius: 99
+    }}/>
   );
 };
 

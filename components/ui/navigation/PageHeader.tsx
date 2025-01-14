@@ -30,19 +30,14 @@ const PageHeader: React.FC<PageHeaderProps> = ({
   };
 
   return (
-    <div className="flex items-center justify-between gap-2">
+    <div className="flex items-center justify-between gap-2 mt-10">
       <div className="flex items-center justify-between gap-4">
-        {addBackButton && <CircleButton onClick={handleBack}><ArrowBackIosNewIcon color="primary" /></CircleButton>}
         {addBackButton && (
-          <CircleButton
+          <CircleButton 
             onClick={handleBack}
-            color="primary"
+            variant="default"
           >
-            <ArrowBackIosNewIcon
-              color="primary"
-              fontSize="small"
-              className={`!text-blue-500 group-hover:!text-white-100`}
-            />
+            <ArrowBackIosNewIcon color="primary" />
           </CircleButton>
         )}
         <H2>{title}</H2>
@@ -50,8 +45,10 @@ const PageHeader: React.FC<PageHeaderProps> = ({
       {children && handleClick && (
         <IconButton
           onClick={handleClick}
+          className="w-auto"
           icon={<AddIcon fontSize="large" />}
           color="primary"
+          variant="default"
         >
           {children}
         </IconButton>

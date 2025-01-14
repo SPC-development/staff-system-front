@@ -8,7 +8,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { H1 } from "@/components/ui/typography/Heading";
 import Text from "@/components/ui/typography/Text";
-import { Button } from "@/components/ui/buttons/Button";
+import Button from "@/components/ui/buttons/Button";
 import { PATHS } from "@/utils/constants";
 import { FormRow, Label, TextInput } from "@/components/ui/forms";
 
@@ -40,7 +40,7 @@ const ResetPassword = () => {
             <Label htmlFor="confirm-password">Confirm password <span className="text-red-light">*</span></Label>
             <TextInput type="password" id="confirm-password" placeholder="Confirm Password" required={true} />
           </FormRow>
-          <Button type="submit">LOG IN</Button>
+          <Button type="submit" className="mt-10">LOG IN</Button>
         </form>
       </div>
     </div>

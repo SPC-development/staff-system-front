@@ -10,7 +10,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { H1 } from "@/components/ui/typography/Heading";
 import Text from "@/components/ui/typography/Text";
-import { Button } from "@/components/ui/buttons/Button";
+import Button from "@/components/ui/buttons/Button";
 import { PATHS } from "@/utils/constants";
 import { FormRow, Label, TextInput } from "@/components/ui/forms";
 const Signup = () => {
@@ -88,7 +88,7 @@ const Signup = () => {
         </div>
 
         {/* Sign Up Button */}
-        <Button type="submit">Sign Up</Button>
+        <Button type="submit" className="mt-10">Sign Up</Button>
       </form>
 
       <Text size="2xl" className="absolute w-full left-0 text-center leading-4 text-secondary-dark -bottom-8">
