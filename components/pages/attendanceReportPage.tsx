@@ -30,7 +30,7 @@ const AttendanceComJSX: React.FC<TabelContent> = ({
   return (
     <div className="flex w-full justify-between bg-gray-200 text-center px-9 py-4 rounded-xl mb-5">
       <div>
-        <div className="font-medium text-customGray">Date</div>
+        <div className="font-medium text-sub-c-customGray">Date</div>
         <div>{date}</div>
       </div>
       <div>
