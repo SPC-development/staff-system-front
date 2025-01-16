@@ -1,35 +1,43 @@
 'use client';
 import { ReactNode } from 'react';
-import { Colors, Variants } from '@/utils/types';
-import Button from './Button';
+import Button, { ButtonProps } from './Button';
 
-interface IconButtonProps {
-  children: ReactNode;
-  icon: ReactNode;
-  color?: Colors;
-  variant?: Variants;
-  className?: string;
-  onClick?: () => void;
+interface IconButtonProps extends ButtonProps {
+	icon: ReactNode;
 }
 
-const IconButton: React.FC<IconButtonProps> = ({
-  children,
-  icon,
-  color = 'primary',
-  variant = 'dark',
-  className = '',
-  onClick = () => {},
-}) => {
-  return (
-    <Button
-      onClick={onClick}
-      color={color}
-      variant={variant}
-      className={className}
-    >
-      {icon} {children}
-    </Button>
-  );
-};
+function IconButton({
+	children,
+	icon,
+	iconPosition = 'left',
+	buttonWidth = 'fit',
+	bgColor = 'primary',
+	bgVariant = 'default',
+	textColor = 'white',
+	textSize = 'xl',
+	textWeight = 'medium',
+	borderRadius = 'md',
+	borderColor = 'secondary',
+	borderWidth = 'none',
+	onClick,
+}: IconButtonProps) {
+	return (
+		<Button
+			iconPosition={iconPosition}
+			buttonWidth={buttonWidth}
+			bgColor={bgColor}
+			bgVariant={bgVariant}
+			textColor={textColor}
+			textSize={textSize}
+			textWeight={textWeight}
+			borderRadius={borderRadius}
+			borderColor={borderColor}
+			borderWidth={borderWidth}
+			onClick={onClick}
+		>
+			{icon} {children}
+		</Button>
+	);
+}
 
 export default IconButton;
