@@ -1,7 +1,17 @@
 
+import { Colors, Variants } from '@/utils/types';
 import React from 'react';
 
+interface DividerProps {
+    className?: string;
+    color?: Colors;
+    variant?: Variants;
+}
 
-export const Divider = ({ className = '' }: { className?: string }) => (
-    <hr className={`border-t border-secondary-200 my-4 ${className}`} />
+export const Divider: React.FC<DividerProps> = ({
+     className = '',
+     color = 'secondary',
+     variant = 'default'
+    }) => (
+        <hr className={`${className} border-t border-${color}-${variant}`} />
 );
