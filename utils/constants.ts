@@ -1,3 +1,5 @@
+import { Colors } from "./types";
+
 export const notifications = [
   {
     id: 1,
@@ -45,5 +47,3 @@ export const notifications = [
     type: "invite",
   },
 ];
-
-};

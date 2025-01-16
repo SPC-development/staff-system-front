@@ -3,29 +3,98 @@ import { createTheme } from '@mui/material/styles';
 
 const theme = createTheme({
   palette: {
-      primary: {
-        main: '#2FB896', // أخضر رئيسي
-        dark: '#376BB2',
-        light: '#2FB896CC'
-      },
-      secondary: {
-        main: '#6C757D', // رمادي داكن
-      },
+    white: {
+      main: "#FFFFFF",  
+    },
+    primary: {
+      main: '#2fb896',
+      dark: '#468585',
+      light: '#4685851A',
+    },
+    secondary: {
+      main: '#6c757d',
+      dark: '#495057',
+      light: '#f8f9fa',
+    },
+    dark: {
+      main: '#111111',
+    },
+    red: {
+      main: '#f03b24',
+      light: '#e4797a',
+      dark: '	#9f0b30',
+    },
+
+    blue: {
+      main: '#44C1EF',
+      dark: '#3958a4',
+      light: '#CAE6FF59',
+    },
+
+    purple: {
+      main: '#9747FF',
+      light: '6F58E940',
+    },
+
+    orange: {
+      main: '#ffb800',
+      dark: '#fa8936',
+      light: '#FA89364D',
+    },
+
+    beige: {
+      default: "#EEE7CA",
+    },
   },
   typography: {
     fontFamily: 'var(--font-roboto)',
   },
+  weight: {
+    light: "300",
+    normal: "400",
+    medium: "500",
+    semibold: "600",
+    bold: "700",
+    extrabold: "800",
+  },
   components: {
-    MuiButton: {
+    MuiTabs: {
       styleOverrides: {
         root: {
-          borderRadius: "8px",
-          textTransform: "none",
-          padding: "8px 16px",
-          fontWeight: "777",
-        }
-      }
-    }
+        },
+        indicator: {
+          display: 'none',
+        },
+      },
+    },
+    MuiTab: {
+      styleOverrides: {
+        root: {
+          textTransform: 'none',
+          fontSize: '24px',
+          fontWeight: '400',
+          color: '#6c757d',
+          borderBottom: '2px solid transparent',
+          '&.Mui-selected': {
+            fontSize: '24px',
+            fontWeight: '500',
+            color: 'black',
+            borderBottom: '2px solid #2fb896',
+          },
+          '&:hover': {
+            color: '#666',
+          },
+        },
+      },
+    },
+    MuiTabPanel: {
+      styleOverrides: {
+        root: {
+          padding: 'unset',
+          paddingTop: '52px',
+        },
+      },
+    },
   }
 });
 

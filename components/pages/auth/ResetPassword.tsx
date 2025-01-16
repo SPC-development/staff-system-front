@@ -8,8 +8,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { H1 } from "@/components/ui/typography/Heading";
 import Text from "@/components/ui/typography/Text";
-import { Button } from "@/components/ui/buttons/Button";
+import Button from "@/components/ui/buttons/Button";
 import { PATHS } from "@/utils/constants";
+import { FormRow, Label, TextInput } from "@/components/ui/forms";
 
 const ResetPassword = () => {
   return (
@@ -31,37 +32,15 @@ const ResetPassword = () => {
         </div>
 
         <form className="w-full max-w-md">
-          <div className="mt-4">
-            <label
-              htmlFor="resetPassword"
-              className="block text-2xl font-medium text-secondary-dark mb-2 text-left"
-            >
-              reset password
-            </label>
-            <input
-              type="password"
-              id="email"
-              placeholder="Enter Your Email Address"
-              className="w-full px-4 py-2 rounded-md outline-none bg-secondary-light focus:ring-2 focus:ring-primary-100"
-              required
-            />
-          </div>
-          <div className="mt-4">
-            <label
-              htmlFor="confirmPassword"
-              className="block text-2xl font-medium text-secondary-dark mb-2 text-left"
-            >
-              confirm password
-            </label>
-            <input
-              type="password"
-              id="email"
-              placeholder="Enter Your Email Address"
-              className="w-full px-4 py-2 rounded-md outline-none bg-secondary-light focus:ring-2 focus:ring-primary-100"
-              required
-            />
-          </div>
-          <Button type="submit">LOG IN</Button>
+          <FormRow className="flex flex-col">
+            <Label htmlFor="reset-password">Reset password <span className="text-red-light">*</span></Label>
+            <TextInput type="password" id="reset-password" placeholder="Password" required={true} />
+          </FormRow>
+          <FormRow className="flex flex-col">
+            <Label htmlFor="confirm-password">Confirm password <span className="text-red-light">*</span></Label>
+            <TextInput type="password" id="confirm-password" placeholder="Confirm Password" required={true} />
+          </FormRow>
+          <Button type="submit" className="mt-10">LOG IN</Button>
         </form>
       </div>
     </div>

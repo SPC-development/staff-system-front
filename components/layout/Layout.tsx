@@ -26,15 +26,15 @@ export default function Layout({ children }: Readonly<{ children: ReactNode }>) 
   return (
       <AppRouterCacheProvider>
       <ThemeProvider theme={theme}>
-        <div className="flex h-screen bg-gray-100">
+        <div className="flex h-screen bg-secondary-light">
           <aside>
             <SideBar />
           </aside>
-          <main className="flex-1 px-[38px] pt-[30px] pb-[72px] w-full min-h-screen">
+          <main className="flex-1 px-gap-17 pt-gap-13 pb-gap-72 w-full min-h-screen">
             <Navbar />
-            <section className="bg-white-100 mt-7 px-8 py-[34px] rounded-xl">
+            <div className="flex flex-col bg-white-default rounded-xl mt-7 px-8 pb-20">
               {children}
-            </section>
+            </div>
           </main>
         </div>
       </ThemeProvider>

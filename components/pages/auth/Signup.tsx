@@ -10,8 +10,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { H1 } from "@/components/ui/typography/Heading";
 import Text from "@/components/ui/typography/Text";
-import { Button } from "@/components/ui/buttons/Button";
+import Button from "@/components/ui/buttons/Button";
 import { PATHS } from "@/utils/constants";
+import { FormRow, Label, TextInput } from "@/components/ui/forms";
 const Signup = () => {
   return (
     <div className="relative w-full mx-auto bg-white-default rounded-3xl p-8 border border-primary-default max-w-md">
@@ -34,38 +35,23 @@ const Signup = () => {
         {/* Name Row */}
         <div className="flex gap-6">
           {/* First Name */}
-          <div className="flex flex-col w-1/2">
-            <label className="block text-2xl font-medium text-secondary-dark">First Name <span className="text-red-light">*</span></label>
-            <input
-              type="text"
-              placeholder="First Name"
-              required
-              className="w-full px-4 py-2 mt-1 rounded-md outline-none bg-secondary-light focus:ring-2 focus:ring-teal-500"
-            />
-          </div>
+          <FormRow className="flex flex-col w-1/2">
+            <Label htmlFor="firstname">First Name <span className="text-red-light">*</span></Label>
+            <TextInput type="text" id="firstname" placeholder="First Name" required={true} />
+          </FormRow>
 
           {/* Last Name */}
-          <div className="flex flex-col w-1/2">
-            <label className="block text-2xl font-medium text-secondary-dark">Last Name <span className="text-red-light">*</span></label>
-            <input
-              type="text"
-              required
-              placeholder="Last Name"
-              className="w-full px-4 py-2 mt-1 rounded-md outline-none bg-secondary-light focus:ring-2 focus:ring-teal-500"
-            />
-          </div>
+          <FormRow className="flex flex-col w-1/2">
+            <Label htmlFor="lastname">Last Name <span className="text-red-light">*</span></Label>
+            <TextInput type="text" id="lastname" placeholder="Last Name" required={true} />
+          </FormRow>
         </div>
 
         {/* Email */}
-        <div className="flex flex-col">
-          <label className="block text-2xl font-medium text-secondary-dark">Email <span className="text-red-light">*</span></label>
-          <input
-            type="email"
-            required
-            placeholder="example@email.com"
-            className="w-full px-4 py-2 mt-1 rounded-md outline-none bg-secondary-light focus:ring-2 focus:ring-teal-500"
-          />
-        </div>
+        <FormRow className="flex flex-col">
+          <Label htmlFor="email">Email <span className="text-red-light">*</span></Label>
+          <TextInput type="email" id="email" placeholder="example@email.com" required={true} />
+        </FormRow>
 
         {/* Date and Location Row */}
         <div className="flex gap-6">
@@ -102,12 +88,7 @@ const Signup = () => {
         </div>
 
         {/* Sign Up Button */}
-        <Button
-          type="submit"
-          className="bg-primary-100 text-white-100 py-2 px-4 rounded-lg  hover:bg-primary-90 transition-colors mt-4"
-        >
-          Sign Up
-        </Button>
+        <Button type="submit" className="mt-10">Sign Up</Button>
       </form>
 
       <Text size="2xl" className="absolute w-full left-0 text-center leading-4 text-secondary-dark -bottom-8">
