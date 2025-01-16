@@ -1,77 +1,31 @@
-import * as React from "react";
-import Tabs from "@mui/material/Tabs";
-import Tab from "@mui/material/Tab";
-import Box from "@mui/material/Box";
-
-interface TabPanelProps {
-  children?: React.ReactNode;
-  index: number;
-  value: number;
-}
-
-function CustomTabPanel(props: TabPanelProps) {
-  const { children, value, index, ...other } = props;
-
-  return (
-    <div
-      role="tabpanel"
-      hidden={value !== index}
-      id={`tabpanel-${index}`}
-      aria-labelledby={`tab-${index}`}
-      {...other}
-    >
-      {value === index && <Box sx={{ marginTop: "40px" }}>{children}</Box>}
-    </div>
-  );
-}
+import Tab from '@mui/material/Tab';
+import { TabContext, TabList, TabPanel } from '@mui/lab';
+import { ReactNode, useState } from 'react';
 
 interface DynamicTabsProps {
-  tabs: { label: string; content: React.ReactNode }[];
+  tabs: { label: string; content: ReactNode }[];
 }
 
 const DynamicTabs = ({ tabs }: DynamicTabsProps) => {
-  const [value, setValue] = React.useState(0);
+  const [value, setValue] = useState<string>('0');
 
-  const handleChange = (event: React.SyntheticEvent, newValue: number) => {
+  const handleChange = (event: React.SyntheticEvent, newValue: string) => {
     setValue(newValue);
   };
 
   return (
-    <Box sx={{ width: "100%" }}>
-      <Box>
-        <Tabs
-          value={value}
-          onChange={handleChange}
-          aria-label="dynamic tabs"
-          sx={{
-            marginTop: "30px",
-            "& .MuiTab-root": {
-              fontSize: "1.5rem",
-              fontWeight: 400,
-              textTransform: "capitalize",
-              padding: "12px 0",
-              marginRight: "24px",
-              transition: "all 0.3s ease-in-out",
-            },
-            "& .MuiTab-root[aria-selected='true']": {
-              color: "black",
-            },
-            "& .MuiTab-root[aria-selected='false']": {
-              color: "#939393",
-            },
-          }}
-        >
-          {tabs.map((tab, index) => (
-            <Tab key={index} label={tab.label} id={`tab-${index}`} />
-          ))}
-        </Tabs>
-      </Box>
+    <TabContext value={value}>
+      <TabList onChange={handleChange} aria-label="Tabs">
+        {tabs.map((tab, index) => (
+          <Tab key={index} label={tab.label} value={index.toString()} />
+        ))}
+      </TabList>
       {tabs.map((tab, index) => (
-        <CustomTabPanel key={index} value={value} index={index}>
+        <TabPanel value={index.toString()} key={index}>
           {tab.content}
-        </CustomTabPanel>
+        </TabPanel>
       ))}
-    </Box>
+    </TabContext>
   );
 };
 

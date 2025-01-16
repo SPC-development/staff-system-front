@@ -1,4 +1,5 @@
 "use client";
+
 import { Colors, Variants } from "@/utils/types";
 import Card from "./Card";
 
@@ -18,7 +19,8 @@ const CardMd: React.FC<CardMdProps> = ({
   borderColor,
 }) => {
   const baseClasses = `transition-all duration-300 ease-in-out p-4 rounded-lg`;
-  const hoverClasses = `hover:bg-primary-dark hover:text-white-default`;
+  const hoverClasses = `hover:bg-${color}-dark hover:text-${variant}-default`;
+  const textColor = variant === 'light' ? 'dark' : 'white';
 
   return (
     <Card
@@ -28,13 +30,11 @@ const CardMd: React.FC<CardMdProps> = ({
       className={`${baseClasses} ${hoverClasses}`}
     >
       <p
-        className={`font-sans text-3xl font-semibold leading-9 tracking-wide text-left decoration-skip-ink pb-2`}
+        className={`font-sans text-3xl font-semibold leading-9 text-left decoration-skip-ink pb-2 text-${textColor}-default`}
       >
         {title}
       </p>
-      <p
-        className={`font-inter text-2xl font-medium leading-7 tracking-wider text-left`}
-      >
+      <p className={`font-inter text-2xl font-medium leading-7 text-left text-${textColor}-default`}>
         {description}
       </p>
     </Card>

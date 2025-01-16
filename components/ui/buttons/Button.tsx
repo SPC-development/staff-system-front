@@ -1,27 +1,32 @@
-"use client";
+'use client';
 
-import { Colors } from "@/utils/types";
-import { ReactNode } from "react";
+import { ButtonTypes, Colors, Variants } from '@/utils/types';
+import { ReactNode } from 'react';
 
 interface ButtonProps {
+  className?: string;
+  type?: ButtonTypes;
   children: ReactNode;
   color?: Colors;
-  onClick: () => void;
+  variant?: Variants;
+  onClick?: () => void;
 }
 
 const Button: React.FC<ButtonProps> = ({
   children,
-  color = "primary",
   onClick,
-}) => {
-  return (
-    <button
-      className={`flex items-center justify-center gap-3 text-2xl font-semibold py-2 px-gap-23 rounded-lg text-white-default bg-${color}-dark`}
-      onClick={onClick}
-    >
-      {children}
-    </button>
-  );
-};
+  className,
+  type = 'button',
+  color = 'primary',
+  variant = 'dark',
+}) => (
+  <button
+    type={type}
+    onClick={onClick}
+    className={`${className} w-full px-4 py-2 text-white-default text-2xl font-bold bg-${color}-${variant} rounded-md hover:bg-secondary-default`}
+  >
+    {children}
+  </button>
+);
 
 export default Button;

@@ -1,7 +1,6 @@
+import Login from "@/components/pages/auth/Login";
 import React from "react";
 
-const Login = () => {
-  return <div>Login</div>;
-};
+const LoginPage: React.FC = () => <Login />;
 
-export default Login;
+export default LoginPage;

@@ -1,9 +1,10 @@
-"use client";
-import ProgressBar from "@/components/ui/display/ProgressBar";
-import Badge from "@/components/ui/display/Badge";
-import TasksCard from "@/components/ui/display/TaskCard";
-import { STATUS_CLASS_MAPPER } from "@/utils/constants";
-import React from "react";
+'use client';
+import ProgressBar from '@/components/ui/display/ProgressBar';
+import Badge from '@/components/ui/display/Badge';
+import TasksCard from '@/components/ui/display/TaskCard';
+import { STATUS_COLORS } from '@/utils/constants';
+import React from 'react';
+import Text from '@/components/ui/typography/Text';
 
 const ProjectTasks = () => {
   return (
@@ -24,31 +25,33 @@ const ProjectTasks = () => {
       </header>
       <div className="flex justify-between mt-14 mb-16">
         <TasksCard
-          taskName={"Sketch"}
-          taskCardColor={STATUS_CLASS_MAPPER.COMPETED}
+          taskName={'Sketch'}
+          taskCardColor={STATUS_COLORS.completed}
         />
         <TasksCard
-          taskName={"WireFrame"}
-          taskCardColor={STATUS_CLASS_MAPPER.COMPETED}
+          taskName={'WireFrame'}
+          taskCardColor={STATUS_COLORS.completed}
         />
         <TasksCard
-          taskName={"UI Design"}
-          taskCardColor={STATUS_CLASS_MAPPER.UI_DESIGN}
+          taskName={'UI Design'}
+          taskCardColor={STATUS_COLORS.in_progress}
         />
         <TasksCard
-          taskName={"Prototype"}
-          taskCardColor={STATUS_CLASS_MAPPER.PROTOTYPE}
+          taskName={'Prototype'}
+          taskCardColor={STATUS_COLORS.pending}
         />
       </div>
-      <ProgressBar
-        title="your Progress"
-        titleColor="text-primary-dark"
-        percentageLabelColor="text-primary-dark"
-        percentageLabel="65%"
-        percentage="65"
-        progressBgColor="bg-primary-light"
-        progressColor="bg-primary-default"
-      />
+      <div>
+        <div className="flex flex-row justify-between mb-2">
+          <Text size="xl" weight="medium" className="text-primary-dark">
+            your progress
+          </Text>
+          <Text size="xl" weight="medium" className="text-primary-dark">
+            65%
+          </Text>
+        </div>
+        <ProgressBar value={65} color={STATUS_COLORS['completed']} />
+      </div>
     </div>
   );
 };

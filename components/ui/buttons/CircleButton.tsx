@@ -1,5 +1,7 @@
-import { Colors, Variants } from "@/utils/types";
-import React, { ReactNode } from "react";
+'use client';
+
+import { Colors, Variants } from '@/utils/types';
+import React, { ReactNode } from 'react';
 
 interface CircleButtonProps {
   color?: Colors;
@@ -9,14 +11,14 @@ interface CircleButtonProps {
 }
 
 const CircleButton: React.FC<CircleButtonProps> = ({
-  color = "primary",
-  variant = "default",
+  color = 'primary',
+  variant = 'default',
   children,
   onClick,
 }) => {
   return (
     <button
-      className={`group w-8 h-8 rounded-full flex items-center justify-center border-1 border-${color}-${variant} hover:bg-primary-dark transition-all`}
+      className={`w-12 h-12 rounded-full flex items-center justify-center border-2 border-${color}-${variant} hover:bg-${color}-dark transition-all`}
       onClick={onClick}
     >
       {children}

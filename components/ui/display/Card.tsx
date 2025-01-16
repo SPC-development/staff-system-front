@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import { Colors, Variants } from "@/utils/types";
-import { ReactNode } from "react";
+import { Colors, Variants } from '@/utils/types';
+import { ReactNode } from 'react';
 
 interface CardProps {
   children: ReactNode;
@@ -13,15 +13,15 @@ interface CardProps {
 
 const Card: React.FC<CardProps> = ({
   children,
-  color = "primary",
-  variant = "light",
+  color = 'primary',
+  variant = 'light',
   borderColor,
-  className,
+  className = '',
 }) => {
   return (
     <div
-      className={`py-gap-3 px-gap-4 rounded-xl bg-${color}-${variant} ${className} ${
-        borderColor ? `border-${color}-default` : ""
+      className={`py-gap-3 px-gap-4 rounded-xl ${className} bg-${color}-${variant}  ${
+        borderColor ? `border-1 border-${borderColor}-default` : ''
       }`}
     >
       {children}
