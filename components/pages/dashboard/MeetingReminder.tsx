@@ -24,9 +24,11 @@ const MeetingReminder: React.FC = () => {
         />
       ))}
 
-      <IconButton className="mt-10 w-[90%] m-auto" icon={<AddIcon />}>
-        Send
-      </IconButton>
+      <div className="w-[90%] mt-10  m-auto">
+        <IconButton width="full" icon={<AddIcon />}>
+          Send
+        </IconButton>
+      </div>
     </Card>
   );
 };

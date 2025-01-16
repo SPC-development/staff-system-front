@@ -1,43 +1,46 @@
 'use client';
+
 import { ReactNode } from 'react';
 import Button, { ButtonProps } from './Button';
 
 interface IconButtonProps extends ButtonProps {
-	icon: ReactNode;
+  icon: ReactNode;
+  iconPosition?: 'right' | 'left';
 }
 
-function IconButton({
-	children,
-	icon,
-	iconPosition = 'left',
-	buttonWidth = 'fit',
-	bgColor = 'primary',
-	bgVariant = 'default',
-	textColor = 'white',
-	textSize = 'xl',
-	textWeight = 'medium',
-	borderRadius = 'md',
-	borderColor = 'secondary',
-	borderWidth = 'none',
-	onClick,
-}: IconButtonProps) {
-	return (
-		<Button
-			iconPosition={iconPosition}
-			buttonWidth={buttonWidth}
-			bgColor={bgColor}
-			bgVariant={bgVariant}
-			textColor={textColor}
-			textSize={textSize}
-			textWeight={textWeight}
-			borderRadius={borderRadius}
-			borderColor={borderColor}
-			borderWidth={borderWidth}
-			onClick={onClick}
-		>
-			{icon} {children}
-		</Button>
-	);
-}
+const IconButton: React.FC<IconButtonProps> = ({
+  children,
+  icon,
+  iconPosition = 'left',
+  width = 'fit',
+  bgColor = 'primary',
+  bgVariant = 'default',
+  textColor = 'white',
+  textSize = 'xl',
+  textWeight = 'medium',
+  borderColor = 'secondary',
+  borderWidth = 'none',
+  onClick,
+}: IconButtonProps) => {
+  return (
+    <Button
+      width={width}
+      bgColor={bgColor}
+      bgVariant={bgVariant}
+      textColor={textColor}
+      textSize={textSize}
+      textWeight={textWeight}
+      borderColor={borderColor}
+      borderWidth={borderWidth}
+      onClick={onClick}
+    >
+      <div
+        className={`flex flex-row items-center justify-center gap-1 ${iconPosition == 'right' ? 'flex-row-reverse' : 'flex-row'}`}
+      >
+        {icon} {children}
+      </div>
+    </Button>
+  );
+};
 
 export default IconButton;

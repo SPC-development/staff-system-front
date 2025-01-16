@@ -41,9 +41,11 @@ const ForgetPassword = () => {
               required={true}
             />
           </FormRow>
-          <Button type="submit" className="mt-10">
-            SEND CODE
-          </Button>
+          <div className="mt-10">
+            <Button type="submit" width="full">
+              SEND CODE
+            </Button>
+          </div>
         </form>
       </div>
     </div>

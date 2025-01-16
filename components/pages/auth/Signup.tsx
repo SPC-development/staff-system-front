@@ -126,9 +126,11 @@ const Signup = () => {
         </div>
 
         {/* Sign Up Button */}
-        <Button type="submit" className="mt-10">
-          Sign Up
-        </Button>
+        <div className="mt-10 w-full">
+          <Button type="submit" width="full">
+            Sign Up
+          </Button>
+        </div>
       </form>
 
       <Text
