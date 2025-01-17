@@ -32,7 +32,7 @@ export default function Layout({ children }: Readonly<{ children: ReactNode }>) 
           </aside>
           <main className="flex-1 px-gap-17 pt-gap-13 pb-gap-72 w-full min-h-screen">
             <Navbar />
-            <div className="flex flex-col bg-white-default rounded-xl mt-7 px-8 pb-20">
+            <div className={`flex flex-col ${pathname !== PATHS.HOME.ROOT ? 'bg-white-default' : ''} rounded-xl mt-7 px-8 pb-20`}>
               {children}
             </div>
           </main>

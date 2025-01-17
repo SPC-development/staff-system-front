@@ -15,13 +15,13 @@ export const H2: React.FC<HeadingProps> = ({ children, className = '' }) => (
 );
 
 export const H3 = ({ children, className = '' }: HeadingProps) => (
-    <h1 className={`font-inter text-xl font-bold leading-[22px] ${className}`}>{children}</h1>
+    <h3 className={`font-inter text-xl font-bold leading-[22px] ${className}`}>{children}</h3>
 );
 
 export const H4 = ({ children, className = '' }: HeadingProps) => (
-    <h1 className={`text-[28px] font-normal ${className}`}>{children}</h1>
+    <h4 className={`text-[28px] font-normal ${className}`}>{children}</h4>
 );
 
 export const H5 = ({ children, className = '' }: HeadingProps) => (
-    <h1 className={`text-[28px] font-light ${className}`}>{children}</h1>
+    <h5 className={`text-[28px] font-light ${className}`}>{children}</h5>
 );
