@@ -6,7 +6,7 @@ interface FormRowProps {
 }
 
 const FormRow: React.FC<FormRowProps> = ({children, className = ''}) => (
-    <div className={`relative flex flex-col ${className}`}>{children}</div>
+  <div className={`relative flex flex-col ${className}`}>{children}</div>
 );
 
 export default FormRow;
