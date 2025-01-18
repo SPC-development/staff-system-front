@@ -1,4 +1,4 @@
-import Attendance from "@/components/pages/attendanceReportPage";
+import Attendance from "@/components/pages/attendance/attendanceReportPage";
 
 export const PATHS = {
   HOME: {
