@@ -9,7 +9,7 @@ import { H2 } from '../typography/Heading';
 import IconButton from '../buttons/IconButton';
 interface PageHeaderProps {
   title: string;
-  addBackButton: boolean;
+  addBackButton?: boolean;
   button?: {
     children: ReactNode;
     handleClick: () => void;
