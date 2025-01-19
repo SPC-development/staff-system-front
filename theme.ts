@@ -4,7 +4,7 @@ import { createTheme } from '@mui/material/styles';
 const theme = createTheme({
   palette: {
     white: {
-      main: "#FFFFFF",  
+      main: '#FFFFFF',
     },
     primary: {
       main: '#2fb896',
@@ -43,25 +43,24 @@ const theme = createTheme({
     },
 
     beige: {
-      default: "#EEE7CA",
+      default: '#EEE7CA',
     },
   },
   typography: {
     fontFamily: 'var(--font-roboto)',
   },
   weight: {
-    light: "300",
-    normal: "400",
-    medium: "500",
-    semibold: "600",
-    bold: "700",
-    extrabold: "800",
+    light: '300',
+    normal: '400',
+    medium: '500',
+    semibold: '600',
+    bold: '700',
+    extrabold: '800',
   },
   components: {
     MuiTabs: {
       styleOverrides: {
-        root: {
-        },
+        root: {},
         indicator: {
           display: 'none',
         },
@@ -84,14 +83,6 @@ const theme = createTheme({
           '&:hover': {
             color: '#666',
           },
-        },
-      },
-    },
-    MuiTabPanel: {
-      styleOverrides: {
-        root: {
-          padding: 'unset',
-          paddingTop: '52px',
         },
       },
     },
@@ -118,7 +109,7 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           '&.Mui-disabled': {
-            color: '#bdbdbd',         // Couleur pour les éléments désactivés
+            color: '#bdbdbd', // Couleur pour les éléments désactivés
           },
         },
       },
@@ -131,14 +122,14 @@ const theme = createTheme({
         root: {
           border: 'none',
           backgroundColor: 'secondary.light', // Utilise une couleur de la palette
-          color: 'red',              // Couleur du texte
-          borderRadius: '12px',               // Coins arrondis
-          height: '48px',                     // Hauteur
-          paddingLeft: '14px',                // Padding interne
-          width: '100%',   
+          color: 'red', // Couleur du texte
+          borderRadius: '12px', // Coins arrondis
+          height: '48px', // Hauteur
+          paddingLeft: '14px', // Padding interne
+          width: '100%',
           '&:after': {
             borderBottom: 'none', // Remove underline after focus
-          },                 // Largeur par défaut
+          }, // Largeur par défaut
         },
       },
     },
@@ -153,9 +144,9 @@ const theme = createTheme({
         '& .MuiInputBase-input': {
           color: '#468585',
         },
-      }
-    }
-  }
+      },
+    },
+  },
 });
 
 export default theme;

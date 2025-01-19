@@ -1,83 +1,83 @@
-import { Colors } from "./types";
+import { Colors } from './types';
 
 export const notifications = [
   {
     id: 1,
-    userName: "John Doe",
-    message: "invited you to the project",
-    companyName: "SPC Management",
-    time: "1h ago",
-    image: "/employeesLayout/profile.svg",
+    userName: 'John Doe',
+    message: 'invited you to the project',
+    companyName: 'SPC Management',
+    time: '1h ago',
+    image: '/employeesLayout/profile.svg',
     isNew: true,
     isRead: false,
-    type: "invite",
+    type: 'invite',
   },
   {
     id: 2,
-    userName: "mohammed",
-    message: "accepted you invitation in the project",
-    companyName: "SPC Management",
-    time: "3h ago",
-    image: "/employeesLayout/profile.svg",
+    userName: 'mohammed',
+    message: 'accepted you invitation in the project',
+    companyName: 'SPC Management',
+    time: '3h ago',
+    image: '/employeesLayout/profile.svg',
     isNew: false,
     isRead: true,
-    type: "accept",
+    type: 'accept',
   },
 
   {
     id: 3,
-    userName: "John Doe",
-    message: "invited you to the project",
-    companyName: "SPC Management",
-    time: "14h ago",
-    image: "/employeesLayout/profile.svg",
+    userName: 'John Doe',
+    message: 'invited you to the project',
+    companyName: 'SPC Management',
+    time: '14h ago',
+    image: '/employeesLayout/profile.svg',
     isNew: false,
     isRead: true,
-    type: "invite",
+    type: 'invite',
   },
   {
     id: 4,
-    userName: "John Doe",
-    message: "invited you to the project",
-    companyName: "SPC Management",
-    time: "20h ago",
-    image: "/employeesLayout/profile.svg",
+    userName: 'John Doe',
+    message: 'invited you to the project',
+    companyName: 'SPC Management',
+    time: '20h ago',
+    image: '/employeesLayout/profile.svg',
     isNew: false,
     isRead: true,
-    type: "invite",
+    type: 'invite',
   },
 ];
 
 export const PATHS = {
   HOME: {
-    ROOT: "/",
-    NOTIFICATIONS: "/notifications",
+    ROOT: '/',
+    NOTIFICATIONS: '/notifications',
   },
-  MEETINGS: "/meetings",
-  NOTIFICATIONS: "/notifications",
+  MEETINGS: '/meetings',
+  NOTIFICATIONS: '/notifications',
   PROJECTS: {
-    ROOT: "/projects",
-    CREATE: "/projects/create",
-    DETAILS: "/projects/[id]",
+    ROOT: '/projects',
+    CREATE: '/projects/create',
+    DETAILS: '/projects/[id]',
   },
   AUTH: {
-    LOGIN: "/login",
-    SIGNUP: "/signup",
-    RESET_PASS: "/reset-password",
-    FORGET_PASS: "/forget-password",
-    SPLASH: "/splash",
+    LOGIN: '/login',
+    SIGNUP: '/signup',
+    RESET_PASS: '/reset-password',
+    FORGET_PASS: '/forget-password',
+    SPLASH: '/splash',
   },
-  RATINGS: "/ratings",
-  SETTINGS: "/settings",
-  SUPPORT: "/support",
-}
+  RATINGS: '/ratings',
+  SETTINGS: '/settings',
+  SUPPORT: '/support',
+};
 
 export const STATUS_COLORS: {
-    completed: Colors;
-    in_progress: Colors;
-    pending: Colors;
+  completed: Colors;
+  in_progress: Colors;
+  pending: Colors;
 } = {
-  completed: "primary",
-  in_progress: "orange",
-  pending: "red",
-}
+  completed: 'primary',
+  in_progress: 'orange',
+  pending: 'red',
+};

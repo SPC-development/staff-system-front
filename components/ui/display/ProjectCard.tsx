@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import React, { ReactNode } from "react";
-import Badge from "./Badge";
-import Card from "./Card";
-import { STATUS_COLORS } from "@/utils/constants";
-import { projectStatus } from "@/utils/types";
+import React, { ReactNode } from 'react';
+import Badge from './Badge';
+import Card from './Card';
+import { STATUS_COLORS } from '@/utils/constants';
+import { projectStatus } from '@/utils/types';
 
 interface RecentProgressCardProps {
   children: ReactNode;
@@ -27,13 +27,13 @@ const ProjectCard: React.FC<RecentProgressCardProps> = ({
   percentage,
   onClick,
 }) => {
-  const CardItem: React.FC<{children: ReactNode}> = ({children}) => {
+  const CardItem: React.FC<{ children: ReactNode }> = ({ children }) => {
     return (
       <div className="flex flex-row justify-between w-full my-2">
         {children}
       </div>
-    )
-  }
+    );
+  };
 
   return (
     <Card
@@ -44,8 +44,16 @@ const ProjectCard: React.FC<RecentProgressCardProps> = ({
     >
       <div className="flex flex-col w-full" onClick={onClick}>
         <CardItem>
-          <span className="text-secondary-default uppercase">DEADLINE {deadline}</span>
-          <Badge variant="default" textColor="white" bgColor={STATUS_COLORS[status]}>{status}</Badge>
+          <span className="text-secondary-default uppercase">
+            DEADLINE {deadline}
+          </span>
+          <Badge
+            variant="default"
+            textColor="white"
+            bgColor={STATUS_COLORS[status]}
+          >
+            {status}
+          </Badge>
         </CardItem>
         <CardItem>
           <span className="text-2xl font-bold">{title}</span>

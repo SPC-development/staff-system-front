@@ -102,6 +102,7 @@ This document outlines the structure and purpose of various directories and comp
 ## Component Descriptions
 
 ### **1. Forms**
+
 Reusable components for form fields and validation.
 
 - **`InputField.tsx`**: A generic input field for text, email, password, etc.
@@ -111,6 +112,7 @@ Reusable components for form fields and validation.
 - **`ValidationMessage.tsx`**: Displays validation errors or help text for form fields.
 
 ### **2. Buttons**
+
 Components for various types of buttons.
 
 - **`Button.tsx`**: A standard button component with primary, secondary, or other styles.
@@ -118,6 +120,7 @@ Components for various types of buttons.
 - **`ToggleButton.tsx`**: A button that toggles between states (e.g., on/off).
 
 ### **3. Feedback**
+
 Components to provide feedback to the user.
 
 - **`Alert.tsx`**: Displays alert messages (e.g., success, error, warning).
@@ -125,6 +128,7 @@ Components to provide feedback to the user.
 - **`Spinner.tsx`**: A loading spinner to indicate progress.
 
 ### **4. Navigation**
+
 Components for navigating the application.
 
 - **`Navbar.tsx`**: The main navigation bar for the application.
@@ -133,6 +137,7 @@ Components for navigating the application.
 - **`Pagination.tsx`**: A component for paginating large datasets or lists.
 
 ### **5. Display**
+
 Components to display information visually.
 
 - **`Card.tsx`**: A container for grouping related information.
@@ -142,6 +147,7 @@ Components to display information visually.
 - **`Tooltip.tsx`**: An information popup that appears on hover or focus.
 
 ### **6. Typography**
+
 Components for text and headings.
 
 - **`Heading.tsx`**: A component for page or section titles (e.g., `h1` to `h6`).
@@ -149,6 +155,7 @@ Components for text and headings.
 - **`Divider.tsx`**: A horizontal or vertical line to separate content.
 
 ### **7. Media**
+
 Components for handling media like images and videos.
 
 - **`Image.tsx`**: A wrapper for images with optional optimization.
@@ -156,6 +163,7 @@ Components for handling media like images and videos.
 - **`Gallery.tsx`**: A component to display a collection of images or videos.
 
 ### **8. Layout**
+
 Components to structure the application layout.
 
 - **`Container.tsx`**: A wrapper for page content with optional padding.
@@ -164,6 +172,7 @@ Components to structure the application layout.
 - **`Section.tsx`**: A component to define distinct sections of a page.
 
 ### **9. Hooks**
+
 Custom hooks to encapsulate reusable logic.
 
 - **`useTheme.ts`**: Provides theme management utilities.
@@ -171,6 +180,7 @@ Custom hooks to encapsulate reusable logic.
 - **`useFetch.ts`**: A hook for making API requests.
 
 ### **10. Utils**
+
 Utility functions and constants.
 
 - **`helpers.ts`**: General-purpose helper functions.
@@ -178,6 +188,7 @@ Utility functions and constants.
 - **`validations.ts`**: Validation utilities for forms and inputs.
 
 ### **11. Context**
+
 Context providers for global state management.
 
 - **`ThemeContext.tsx`**: Provides a theme context for the application.
@@ -206,4 +217,3 @@ Context providers for global state management.
 ### Documentation
 
 Update this document whenever new components or categories are added.
-

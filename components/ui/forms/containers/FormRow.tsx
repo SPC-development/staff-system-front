@@ -1,11 +1,11 @@
-import React, { ReactNode } from 'react'
+import React, { ReactNode } from 'react';
 
 interface FormRowProps {
   children: ReactNode;
   className?: string;
 }
 
-const FormRow: React.FC<FormRowProps> = ({children, className = ''}) => (
+const FormRow: React.FC<FormRowProps> = ({ children, className = '' }) => (
   <div className={`relative flex flex-col ${className}`}>{children}</div>
 );
 

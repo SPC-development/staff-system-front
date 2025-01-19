@@ -12,8 +12,8 @@ interface InputProps {
   required?: boolean;
   label: string;
   placeholder?: string;
-  variant? : 'filled' | 'outlined';
-  error?: boolean 
+  variant?: 'filled' | 'outlined';
+  error?: boolean;
 }
 
 const TextInput: React.FC<InputProps> = ({
@@ -23,10 +23,9 @@ const TextInput: React.FC<InputProps> = ({
   onChange,
   required = false,
   placeholder = '',
-  variant = 'filled', 
+  variant = 'filled',
   error = false,
 }) => {
-
   return (
     <TextField
       id={id}

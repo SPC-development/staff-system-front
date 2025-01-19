@@ -1,18 +1,18 @@
-"use client";
+'use client';
 
-import React, { ReactNode } from "react";
-import { useRouter } from "next/navigation";
-import CircleButton from "../buttons/CircleButton";
-import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
-import AddIcon from "@mui/icons-material/Add";
-import { H2 } from "../typography/Heading";
-import IconButton from "../buttons/IconButton";
+import React, { ReactNode } from 'react';
+import { useRouter } from 'next/navigation';
+import CircleButton from '../buttons/CircleButton';
+import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
+import AddIcon from '@mui/icons-material/Add';
+import { H2 } from '../typography/Heading';
+import IconButton from '../buttons/IconButton';
 interface PageHeaderProps {
-  title: string,
-  addBackButton: boolean,
+  title: string;
+  addBackButton: boolean;
   button?: {
-    children: ReactNode,
-    handleClick: () => void,
+    children: ReactNode;
+    handleClick: () => void;
   };
 }
 
@@ -33,10 +33,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({
     <div className="flex items-center justify-between gap-2 mt-10">
       <div className="flex items-center justify-between gap-4">
         {addBackButton && (
-          <CircleButton 
-            onClick={handleBack}
-            variant="default"
-          >
+          <CircleButton onClick={handleBack} variant="default">
             <ArrowBackIosNewIcon color="primary" />
           </CircleButton>
         )}

@@ -10,12 +10,11 @@ interface PhoneInputProps {
 }
 
 const PhoneInput: React.FC<PhoneInputProps> = ({
-  id, 
+  id,
   onChange,
   required = false,
-  value
+  value,
 }) => {
-
   return (
     <MuiTelInput
       id={id}

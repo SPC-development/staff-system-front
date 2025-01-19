@@ -1,7 +1,7 @@
-"use client";
-import { ReactNode } from "react";
-import { Colors, Variants } from "@/utils/types";
-import Button from "./Button";
+'use client';
+import { ReactNode } from 'react';
+import { Colors, Variants } from '@/utils/types';
+import Button from './Button';
 
 interface IconButtonProps {
   children: ReactNode;
@@ -20,7 +20,6 @@ const IconButton: React.FC<IconButtonProps> = ({
   className = '',
   onClick = () => {},
 }) => {
-
   return (
     <Button
       onClick={onClick}
@@ -28,7 +27,7 @@ const IconButton: React.FC<IconButtonProps> = ({
       variant={variant}
       className={className}
     >
-        {icon} { children}
+      {icon} {children}
     </Button>
   );
 };

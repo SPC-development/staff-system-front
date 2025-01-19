@@ -1,5 +1,5 @@
-"use client";
-import React from "react";
+'use client';
+import React from 'react';
 // import logo from "../../public/main-logo.png";
 // import home from "../../public/employeesLayout/home.svg";
 // import projects from "../../public/employeesLayout/Projects.svg";
@@ -8,8 +8,8 @@ import React from "react";
 // import ratting from "../../public/employeesLayout/Ratings.svg";
 // import support from "../../public/employeesLayout/Support.svg";
 // import meetings from "../../public/employeesLayout/Meetings.svg";
-import Link from "next/link";
-import { PATHS } from "@/utils/constants";
+import Link from 'next/link';
+import { PATHS } from '@/utils/constants';
 // import Image from "next/image";
 
 const SideBar = () => {
@@ -46,11 +46,11 @@ const SideBar = () => {
         <hr className="border-2 border-sky-200 shadow-lg rounded w-[80%]  " />
       </div>
       <div className="pl-6 flex flex-col gap-6 pt-6">
-        <Link href={"/settings"} className="flex gap-3">
+        <Link href={'/settings'} className="flex gap-3">
           {/* <Image src={setting} alt="" /> */}
           Settings
         </Link>
-        <Link href={"/logout"} className="flex gap-3">
+        <Link href={'/logout'} className="flex gap-3">
           {/* <Image src={logout} alt="" /> */}
           <p className="text-red-700">Log Out</p>
         </Link>

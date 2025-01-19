@@ -1,19 +1,24 @@
 'use client';
 
 import React from 'react';
-import { Select, MenuItem, FormControl, SelectChangeEvent } from '@mui/material';
+import {
+  Select,
+  MenuItem,
+  FormControl,
+  SelectChangeEvent,
+} from '@mui/material';
 
 interface SelectInputProps {
   id: string;
   value: string;
   label: string;
-  onChange:(e: SelectChangeEvent) => void;
+  onChange: (e: SelectChangeEvent) => void;
   required?: boolean;
   options: Array<{ value: string; label: string }>;
 }
 
 const SelectInput: React.FC<SelectInputProps> = ({
-  id, 
+  id,
   value,
   onChange,
   required = false,
@@ -23,17 +28,19 @@ const SelectInput: React.FC<SelectInputProps> = ({
     <FormControl fullWidth>
       <Select
         id={id}
-        value= {value}
+        value={value}
         onChange={onChange}
         required={required}
         className="bg-secondary-light text-primary-dark rounded-xl h-14"
       >
         {options.map((option, index) => (
-          <MenuItem key={index} value={option.value} disabled>{option.label}</MenuItem>
+          <MenuItem key={index} value={option.value} disabled>
+            {option.label}
+          </MenuItem>
         ))}
       </Select>
     </FormControl>
-  )
+  );
 };
 
 export default SelectInput;

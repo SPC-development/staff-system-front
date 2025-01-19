@@ -1,6 +1,5 @@
-import React from "react";
-import NotificationsActiveOutlinedIcon from "@mui/icons-material/NotificationsActiveOutlined";
-
+import React from 'react';
+import NotificationsActiveOutlinedIcon from '@mui/icons-material/NotificationsActiveOutlined';
 
 const MeetingReminderHeading = () => {
   return (
