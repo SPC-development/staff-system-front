@@ -218,7 +218,6 @@ const config: Config = {
         'gap-56': '56px',
         'gap-72': '72px',
       },
-
       boxShadow: {
         default: '0px 2px 20px 0px #00000012',
       },

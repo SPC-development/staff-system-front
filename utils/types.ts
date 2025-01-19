@@ -21,3 +21,5 @@ export type ButtonTypes = 'button' | 'submit' | 'reset';
 export type InputTypes = 'text' | 'password' | 'email' | 'number';
 
 export type projectStatus = 'completed' | 'in_progress' | 'pending';
+
+export type borderWidth = 'none' | '1' | '2';

@@ -68,10 +68,11 @@ const Login = () => (
           Forget password?
         </Link>
       </div>
-
-      <Button type="submit" className="mt-10">
-        LOG IN
-      </Button>
+      <div className="mt-10 w-full">
+        <Button type="submit" width="full">
+          LOG IN
+        </Button>
+      </div>
     </form>
 
     <Text

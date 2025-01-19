@@ -57,9 +57,11 @@ const ResetPassword = () => {
               required={true}
             />
           </FormRow>
-          <Button type="submit" className="mt-10">
-            LOG IN
-          </Button>
+          <div className="mt-10">
+            <Button type="submit" width="full">
+              LOG IN
+            </Button>
+          </div>
         </form>
       </div>
     </div>
