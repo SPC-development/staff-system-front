@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import { Colors, Variants } from "@/utils/types";
-import Card from "./Card";
+import { Colors, Variants } from '@/utils/types';
+import Card from './Card';
 
 interface CardMdProps {
   title: string;
@@ -14,8 +14,8 @@ interface CardMdProps {
 const CardMd: React.FC<CardMdProps> = ({
   title,
   description,
-  color = "primary",
-  variant = "light",
+  color = 'primary',
+  variant = 'light',
   borderColor,
 }) => {
   const textColor = variant === 'light' ? 'dark' : 'white';

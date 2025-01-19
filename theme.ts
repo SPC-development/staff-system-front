@@ -4,7 +4,7 @@ import { createTheme } from '@mui/material/styles';
 const theme = createTheme({
   palette: {
     white: {
-      main: "#FFFFFF",  
+      main: '#FFFFFF',
     },
     primary: {
       main: '#2fb896',
@@ -43,25 +43,24 @@ const theme = createTheme({
     },
 
     beige: {
-      default: "#EEE7CA",
+      default: '#EEE7CA',
     },
   },
   typography: {
     fontFamily: 'var(--font-roboto)',
   },
   weight: {
-    light: "300",
-    normal: "400",
-    medium: "500",
-    semibold: "600",
-    bold: "700",
-    extrabold: "800",
+    light: '300',
+    normal: '400',
+    medium: '500',
+    semibold: '600',
+    bold: '700',
+    extrabold: '800',
   },
   components: {
     MuiTabs: {
       styleOverrides: {
-        root: {
-        },
+        root: {},
         indicator: {
           display: 'none',
         },
@@ -95,7 +94,7 @@ const theme = createTheme({
         },
       },
     },
-  }
+  },
 });
 
 export default theme;

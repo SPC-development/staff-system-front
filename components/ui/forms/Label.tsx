@@ -1,7 +1,7 @@
-'use client'; 
+'use client';
 
-import { TextSize } from "@/utils/types";
-import React, { ReactNode } from "react";
+import { TextSize } from '@/utils/types';
+import React, { ReactNode } from 'react';
 
 interface LabelProps {
   htmlFor: string;
@@ -16,10 +16,13 @@ const Label: React.FC<LabelProps> = ({
   children,
   required = false,
   className = '',
-  size = '2xl'
+  size = '2xl',
 }) => {
   return (
-    <label htmlFor={htmlFor} className={`font-medium text-secondary-dark mb-2 text-left text-${size} ${className}`}>
+    <label
+      htmlFor={htmlFor}
+      className={`font-medium text-secondary-dark mb-2 text-left text-${size} ${className}`}
+    >
       {children}
       {required && <span className="text-red-light ml-1">*</span>}
     </label>

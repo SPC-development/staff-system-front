@@ -8,11 +8,11 @@
 // import logout from "@/public/employeesLayout/Logout.svg";
 
 const UserMenu = () => {
-	//const [isOpen, setIsOpen] = useState<Boolean>(false);
+  //const [isOpen, setIsOpen] = useState<Boolean>(false);
 
-	return (
-		<div className="relative">
-			{/* <div className="flex gap-2 ">
+  return (
+    <div className="relative">
+      {/* <div className="flex gap-2 ">
         <Image src={Ellipse} alt="" width={40} />
         <div className="flex flex-col ">
           <div className="flex gap-2">
@@ -47,8 +47,8 @@ const UserMenu = () => {
           </div>
         </div>
       )} */}
-		</div>
-	);
+    </div>
+  );
 };
 
 export default UserMenu;

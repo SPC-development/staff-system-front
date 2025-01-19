@@ -19,7 +19,7 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"],
+      "@/*": ["./*"]
     }
   },
   "include": [
@@ -30,9 +30,7 @@
     "app/layout.tsx",
     "app/page.tsx",
     "components/ui/forms/labels/index.js",
-    "components/ui/forms/inputs/index.tsx",
+    "components/ui/forms/inputs/index.tsx"
   ],
-  "exclude": ["node_modules"],
+  "exclude": ["node_modules"]
 }
-
-

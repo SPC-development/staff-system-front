@@ -10,10 +10,10 @@
 
 ## Branch Types Each branch has a specific prefix:
 
-* **Feature Branches**: `feature/` - For developing new features.
-* **Bugfix Branches**: `bugfix/` - For fixing bugs discovered during development.
-* **Release Branches**: `release/` - For preparing a production release.
-* **Hotfix Branches**: `hotfix/` - For quickly fixing critical issues in production.
+- **Feature Branches**: `feature/` - For developing new features.
+- **Bugfix Branches**: `bugfix/` - For fixing bugs discovered during development.
+- **Release Branches**: `release/` - For preparing a production release.
+- **Hotfix Branches**: `hotfix/` - For quickly fixing critical issues in production.
 
 ## Git Flow Process
 
@@ -26,7 +26,7 @@ git checkout develop git checkout -b feature/feature-name
 2. Work on the branch and commit changes:
 
 ```bash
-git add . git commit -m "feat: description of the feature" 
+git add . git commit -m "feat: description of the feature"
 ```
 
 3. Merge the branch into `develop` after code review.

@@ -1,28 +1,40 @@
-"use client";
+'use client';
 
-import React from "react";
+import React from 'react';
 
-import mouse1 from '@/public/images/login/mouse1.svg'
-import mouse2 from '@/public/images/login/mouse2.svg'
+import mouse1 from '@/public/images/login/mouse1.svg';
+import mouse2 from '@/public/images/login/mouse2.svg';
 
-import Image from "next/image";
-import Link from "next/link";
-import { H1 } from "@/components/ui/typography/Heading";
-import Text from "@/components/ui/typography/Text";
-import Button from "@/components/ui/buttons/Button";
-import { PATHS } from "@/utils/constants";
-import { Label, TextInput, FormRow } from "@/components/ui/forms";
+import Image from 'next/image';
+import Link from 'next/link';
+import { H1 } from '@/components/ui/typography/Heading';
+import Text from '@/components/ui/typography/Text';
+import Button from '@/components/ui/buttons/Button';
+import { PATHS } from '@/utils/constants';
+import { Label, TextInput, FormRow } from '@/components/ui/forms';
 const Login = () => (
-  < div className="relative w-full mx-auto bg-white-default rounded-3xl p-8 border border-primary-default max-w-md" >
+  <div className="relative w-full mx-auto bg-white-default rounded-3xl p-8 border border-primary-default max-w-md">
     <Text
-        weight="normal"
-        size="lg"
-        className="absolute text-secondary-default top-4 right-5"
+      weight="normal"
+      size="lg"
+      className="absolute text-secondary-default top-4 right-5"
     >
       Welcome back
     </Text>
-    <Image src={mouse1} width={110} height={100} alt="login Icons" className="absolute -top-11 -left-16"/>
-    <Image src={mouse2} width={110} height={100} alt="login Icons" className="absolute -bottom-7 -right-14"/>
+    <Image
+      src={mouse1}
+      width={110}
+      height={100}
+      alt="login Icons"
+      className="absolute -top-11 -left-16"
+    />
+    <Image
+      src={mouse2}
+      width={110}
+      height={100}
+      alt="login Icons"
+      className="absolute -bottom-7 -right-14"
+    />
 
     <div className="text-center">
       <H1 className="text-primary-default mb-12">LogIn</H1>
@@ -31,7 +43,7 @@ const Login = () => (
     <form className="mt-6 pb-2">
       <FormRow className="mt-4 pb-2">
         <Label htmlFor="email">Email</Label>
-        <TextInput 
+        <TextInput
           type="email"
           id="email"
           placeholder="Enter Your Email Address"
@@ -40,7 +52,7 @@ const Login = () => (
       </FormRow>
       <FormRow className="mt-4 pb-2">
         <Label htmlFor="password">Password</Label>
-        <TextInput 
+        <TextInput
           type="password"
           id="password"
           placeholder="Enter Your Password"
@@ -57,12 +69,20 @@ const Login = () => (
         </Link>
       </div>
 
-      <Button type="submit" className="mt-10">LOG IN</Button>
+      <Button type="submit" className="mt-10">
+        LOG IN
+      </Button>
     </form>
 
-    <Text size="2xl" className="absolute w-full left-0 text-center leading-4 text-secondary-dark -bottom-8">
-      Don&apos;t Have An Account ?{"  "}
-      <Link href={PATHS.AUTH.SIGNUP} className="text-primary-default hover:underline">
+    <Text
+      size="2xl"
+      className="absolute w-full left-0 text-center leading-4 text-secondary-dark -bottom-8"
+    >
+      Don&apos;t Have An Account ?{'  '}
+      <Link
+        href={PATHS.AUTH.SIGNUP}
+        className="text-primary-default hover:underline"
+      >
         Sign Up
       </Link>
     </Text>

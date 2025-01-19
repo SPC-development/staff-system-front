@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 
 interface ContentWrapperProps {
   children: React.ReactNode;
@@ -12,7 +12,10 @@ const ContentWrapper: React.FC<ContentWrapperProps> = ({
   onClick,
 }) => {
   return (
-    <div className={`bg-white-default rounded-xl ${className}`} onClick={onClick}>
+    <div
+      className={`bg-white-default rounded-xl ${className}`}
+      onClick={onClick}
+    >
       {children}
     </div>
   );

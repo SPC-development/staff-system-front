@@ -1,7 +1,5 @@
-import React from 'react'
+import React from 'react';
 
-const ErrorMessage = () => (
-  <span>ErrorMessage</span>
-)
+const ErrorMessage = () => <span>ErrorMessage</span>;
 
 export default ErrorMessage;

@@ -12,14 +12,13 @@ export const metadata: Metadata = {
 };
 
 const RootLayout = async ({ children }: Readonly<{ children: ReactNode }>) => {
-
-	return (
-		<html lang="en">
-			<body className={`antialiased`}>
-				<Layout>{children}</Layout>
-			</body>
-		</html>
-	);
-}
+  return (
+    <html lang="en">
+      <body className={`antialiased`}>
+        <Layout>{children}</Layout>
+      </body>
+    </html>
+  );
+};
 
 export default RootLayout;
