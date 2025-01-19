@@ -92,9 +92,9 @@ const config: Config = {
           default: "#FFFFFF",
         },
         primary: {
-          default: "#2fb896",
-          dark: "#468585",
-          light: "#BBE2CE80",
+          default: '#2fb896',
+          dark: '#468585',
+          light: '#EEF0F680',
         },
         secondary: {
           default: "#6c757d",

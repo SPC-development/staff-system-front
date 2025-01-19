@@ -9,7 +9,7 @@ interface IconButtonProps {
   color?: Colors;
   variant?: Variants;
   className?: string;
-  onClick: () => void;
+  onClick?: () => void;
 }
 
 const IconButton: React.FC<IconButtonProps> = ({
@@ -18,7 +18,7 @@ const IconButton: React.FC<IconButtonProps> = ({
   color = 'primary',
   variant = 'dark',
   className = '',
-  onClick,
+  onClick = () => {},
 }) => {
   return (
     <Button

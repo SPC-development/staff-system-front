@@ -23,7 +23,7 @@ const Button: React.FC<ButtonProps> = ({
   <button
     type={type}
     onClick={onClick}
-    className={`${className} w-full px-4 py-2 text-white-default text-2xl font-bold bg-${color}-${variant} rounded-md hover:bg-secondary-default`}
+    className={`w-full px-4 py-2 text-white-default text-2xl font-bold bg-${color}-${variant} rounded-md hover:bg-secondary-default ${className}`}
   >
     {children}
   </button>
