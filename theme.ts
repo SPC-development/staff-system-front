@@ -133,19 +133,27 @@ const theme = createTheme({
         },
       },
     },
-  },
-  MuiTelInput: {
-    styleOverrides: {
-      root: {
-        '& .MuiOutlinedInput-notchedOutline': {
-          border: 'none',
-          outline: 'none',
-        },
-        '& .MuiInputBase-input': {
-          color: '#468585',
-        },
-      },
+    MuiTelInput: {
+      styleOverrides: {
+        root: {
+          '& .MuiOutlinedInput-notchedOutline': {
+            border: 'none',
+            outline: 'none',
+          },
+          '& .MuiInputBase-input': {
+            color: '#468585',
+          },
+        }
+      }
     },
+    MuiAvatar: {
+      styleOverrides: {
+        root: {
+          width: '45px',
+          height: '45px'
+        }
+      }
+    }
   },
 });
 

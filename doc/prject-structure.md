@@ -39,6 +39,7 @@ This document outlines the structure and purpose of various directories and comp
 │   │   │   ├── Tabs.tsx
 │   │   │   └── Pagination.tsx
 │   │   │   └── ContentWrapper.tsx
+│   │   │   └── MonthlyNav.tsx
 │   │   ├── display/
 │   │   │   ├── Card.tsx
 │   │   │   ├── Modal.tsx
