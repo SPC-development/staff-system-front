@@ -2,45 +2,41 @@
 
 import React from 'react';
 import { InputTypes } from '@/utils/types';
+import { TextField } from '@mui/material';
 
 interface InputProps {
   id: string;
+  value: string;
   type: InputTypes;
-  placeholder?: string;
-  onChange?: (
-    e: React.ChangeEvent<HTMLInputElement | { value: unknown }>
-  ) => void;
-  icon?: React.ReactNode;
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   required?: boolean;
-  className?: string;
+  label: string;
+  placeholder?: string;
+  variant?: 'filled' | 'outlined';
+  error?: boolean;
 }
 
 const TextInput: React.FC<InputProps> = ({
   id,
+  value,
   type,
-  placeholder,
-  onChange = () => {},
-  icon,
+  onChange,
   required = false,
-  className = '',
+  placeholder = '',
+  variant = 'filled',
+  error = false,
 }) => {
   return (
-    <>
-      <input
-        id={id}
-        type={type}
-        placeholder={placeholder}
-        onChange={onChange}
-        required={required}
-        className={`w-full px-4 py-2 rounded-md outline-none bg-secondary-light focus:ring-2 focus:ring-primary-default ${className}`}
-      />
-
-      {icon && (
-        <div className={`absolute top-11 right-4 text-sub-sub-gray-100`}>
-          {icon}
-        </div>
-      )}
-    </>
+    <TextField
+      id={id}
+      value={value}
+      type={type}
+      onChange={onChange}
+      placeholder={placeholder}
+      required={required}
+      variant={variant}
+      error={error}
+    />
   );
 };
 
