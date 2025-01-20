@@ -9,7 +9,7 @@ interface IconButtonProps extends ButtonProps {
 }
 
 const IconButton: React.FC<IconButtonProps> = ({
-  children,
+  children = <></>,
   icon,
   iconPosition = 'left',
   width = 'fit',
@@ -20,7 +20,9 @@ const IconButton: React.FC<IconButtonProps> = ({
   textWeight = 'medium',
   borderColor = 'secondary',
   borderWidth = 'none',
+  className = '',
   onClick,
+  disabled = false,
 }: IconButtonProps) => {
   return (
     <Button
@@ -33,6 +35,8 @@ const IconButton: React.FC<IconButtonProps> = ({
       borderColor={borderColor}
       borderWidth={borderWidth}
       onClick={onClick}
+      disabled={disabled}
+      className={className}
     >
       <div
         className={`flex flex-row items-center justify-center gap-1 ${iconPosition == 'right' ? 'flex-row-reverse' : 'flex-row'}`}

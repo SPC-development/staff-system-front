@@ -13,7 +13,7 @@ import { ReactNode } from 'react';
 
 export interface ButtonProps {
   type?: ButtonTypes;
-  children: ReactNode;
+  children?: ReactNode;
   disabled?: boolean;
   width?: 'fit' | 'medium' | 'full';
   bgColor?: Colors;
@@ -24,11 +24,12 @@ export interface ButtonProps {
   borderColor?: Colors;
   borderWidth?: borderWidth;
   onClick?: () => void;
+  className?: string;
 }
 
 const Button: React.FC<ButtonProps> = ({
   type = 'button',
-  children,
+  children = <></>,
   onClick,
   disabled = false,
   width = 'medium',
@@ -39,8 +40,9 @@ const Button: React.FC<ButtonProps> = ({
   textWeight = 'medium',
   borderColor = 'secondary',
   borderWidth = 'none',
+  className = '',
 }: ButtonProps) => {
-  const className = `w-${width} px-gap-4 py-2 text-${textSize} font-${textWeight} rounded-md text-${textColor}-default bg-${bgColor}-${bgVariant} border-${borderColor}-default border-${borderWidth}`;
+  const defaultClassName = `w-${width} px-gap-4 py-2 text-${textSize} font-${textWeight} rounded-md text-${textColor}-default bg-${bgColor}-${bgVariant} border-${borderColor}-default border-${borderWidth}`;
   const disabledClassName =
     ' disabled:cursor-not-allowed disabled:bg-secondary-default disabled:text-white-default';
   const hoverClassName = ' hover:bg-secondary-default hover:text-white-default';
@@ -50,7 +52,9 @@ const Button: React.FC<ButtonProps> = ({
       type={type}
       onClick={onClick}
       disabled={disabled}
-      className={className + disabledClassName + hoverClassName}
+      className={
+        defaultClassName + disabledClassName + hoverClassName + ' ' + className
+      }
     >
       {children}
     </button>

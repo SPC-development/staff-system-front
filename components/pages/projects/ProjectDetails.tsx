@@ -8,6 +8,8 @@ import DynamicTabs from '@/components/ui/navigation/Tabs';
 import { H1 } from '@/components/ui/typography/Heading';
 import { STATUS_COLORS } from '@/utils/constants';
 import Text from '@/components/ui/typography/Text';
+import TaskCard from '@/components/ui/display/TaskCard';
+import { TASKS } from '@/mock/Tasks';
 
 const ProjectDetails = () => {
   const Detail = () => {
@@ -69,7 +71,36 @@ const ProjectDetails = () => {
   };
 
   const Tasks = () => {
-    return <>Tasks</>;
+    return (
+      <section className="flex flex-col gap-20">
+        <header className="flex items-center justify-between">
+          <H1 className="text-primary-dark font-semibold">UIUX Design</H1>
+          <div className="flex flex-row items-center gap-3">
+            <Badge textColor="dark">1 may 2024</Badge>
+            <span className="text-primary-default text-3xl font-semibold">
+              -
+            </span>
+            <Badge textColor="dark">15 may 2024</Badge>
+          </div>
+        </header>
+        <div className="grid grid-cols-4 gap-12">
+          {TASKS.map((task) => (
+            <TaskCard key={task.id} {...task} />
+          ))}
+        </div>
+        <div>
+          <div className="flex flex-row justify-between mb-2">
+            <Text size="xl" weight="medium" className="text-primary-dark">
+              your progress
+            </Text>
+            <Text size="xl" weight="medium" className="text-primary-dark">
+              65%
+            </Text>
+          </div>
+          <ProgressBar value={65} color={STATUS_COLORS['completed']} />
+        </div>
+      </section>
+    );
   };
 
   return (

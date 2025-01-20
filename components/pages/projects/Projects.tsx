@@ -44,15 +44,15 @@ const Projects = () => {
             <ProjectCard
               key={project.id}
               deadline={project.deadline}
-              title={project.projectTitle}
-              status={project.projectStatus}
+              title={project.title}
+              status={project.status}
               startedAt={project.startDate}
               membersCount={project.members}
-              percentage={project.percentage}
+              percentage={project.percentageProgress}
             >
               <ProgressBar
-                color={STATUS_COLORS[project.projectStatus]}
-                value={project.percentage}
+                color={STATUS_COLORS[project.status]}
+                value={project.percentageProgress}
               />
             </ProjectCard>
           </Link>
