@@ -153,6 +153,32 @@ const theme = createTheme({
           height: '45px'
         }
       }
+    },
+    MuiTable: {
+      styleOverrides: {
+        root: {
+          '& .MuiTableHead-root': {
+            backgroundColor: '#f8f9fa', // fix color !palete colors don't work
+
+            '& th:first-child' : {
+              borderRadius: '12px 12px 12px 12px',
+            },
+            '& th:last-child': {
+              borderRadius: '12px 12px 12px 12px',
+            },
+
+            '& .MuiTableCell-root': {
+              padding: '10.5px 0 10.5px',
+              color: '#6c757d', // fix color !palete colors don't work
+            }
+          },
+          '& .MuiTableCell-root': {
+            paddingTop: '28.5px',
+            borderBottom: '0',
+            textAlign: 'center',
+          }
+        }
+      }
     }
   },
 });
