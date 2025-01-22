@@ -19,7 +19,7 @@ const Badge: React.FC<BadgeProps> = ({
 }) => {
   return (
     <span
-      className={`${className} text-${textColor}-default bg-${bgColor}-${variant} font-semibold rounded-default py-1 px-2 text-medium flex items-center`}
+      className={`text-${textColor}-default bg-${bgColor}-${variant} font-semibold rounded-default py-1 px-2 text-medium flex items-center ${className}`}
     >
       {children}
     </span>

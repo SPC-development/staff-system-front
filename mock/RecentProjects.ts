@@ -1,53 +1,40 @@
-import { projectStatus } from '@/utils/types';
+import Project from '@/interfaces/Project';
 
-export const RECENT_PROJECTS: {
-  id: number;
-  deadline: string;
-  projectTitle: string;
-  projectStatus: projectStatus;
-  startDate: string;
-  members: number;
-  percentageProgress: number;
-  percentage: number;
-}[] = [
+export const RECENT_PROJECTS: Project[] = [
   {
-    id: 1,
+    id: '1',
     deadline: '20 September',
-    projectTitle: 'law website',
-    projectStatus: 'in_progress',
+    title: 'law website',
+    status: 'in_progress',
     startDate: '10 May 2024',
     members: 4,
     percentageProgress: 25,
-    percentage: 25,
   },
   {
-    id: 2,
+    id: '2',
     deadline: '20 September',
-    projectTitle: 'law website',
-    projectStatus: 'in_progress',
+    title: 'law website',
+    status: 'in_progress',
     startDate: '10 May 2024',
     members: 4,
     percentageProgress: 25,
-    percentage: 25,
   },
   {
-    id: 3,
+    id: '3',
     deadline: '20 September',
-    projectTitle: 'law website',
-    projectStatus: 'completed',
+    title: 'law website',
+    status: 'completed',
     startDate: '10 May 2024',
     members: 4,
     percentageProgress: 100,
-    percentage: 100,
   },
   {
-    id: 4,
+    id: '4',
     deadline: '20 September',
-    projectTitle: 'law website',
-    projectStatus: 'pending',
+    title: 'law website',
+    status: 'pending',
     startDate: '10 May 2024',
     members: 4,
     percentageProgress: 25,
-    percentage: 25,
   },
 ];

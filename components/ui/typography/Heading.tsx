@@ -21,7 +21,7 @@ export const H3 = ({ children, className = '' }: HeadingProps) => (
 );
 
 export const H4 = ({ children, className = '' }: HeadingProps) => (
-  <h4 className={`text-[28px] font-normal ${className}`}>{children}</h4>
+  <h4 className={`text-l font-normal ${className}`}>{children}</h4>
 );
 
 export const H5 = ({ children, className = '' }: HeadingProps) => (

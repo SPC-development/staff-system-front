@@ -1,12 +1,12 @@
 'use client';
-import { Colors, Variants } from '@/utils/types';
+import { Variants } from '@/utils/types';
 import { ReactNode } from 'react';
 
 interface CardProps {
   children: ReactNode;
-  color?: Colors;
+  color?: string;
   variant?: Variants;
-  borderColor?: Colors;
+  borderColor?: string;
   className?: string;
 }
 
