@@ -1,31 +1,33 @@
 import React from 'react';
-import { MuiTelInput } from 'mui-tel-input';
+import { MuiTelInput, MuiTelInputInfo } from 'mui-tel-input';
 
 interface PhoneInputProps {
   id: string;
   value: string;
-  label: string;
-  onChange: () => void;
+  onChange: (value: string) => void;  
   required?: boolean;
+  placeholder?: string;
 }
 
 const PhoneInput: React.FC<PhoneInputProps> = ({
   id, 
+  value,
   onChange,
   required = false,
-  value
+  placeholder = '',
 }) => {
 
   return (
     <MuiTelInput
       id={id}
       value={value}
-      onChange={onChange}
+      onChange={(value: string) => onChange(value)}
       variant="outlined"
       required={required}
+      placeholder={placeholder}
       fullWidth
-      className="bg-secondary-light rounded-xl h-14"
-    />
+      className="bg-secondary-light text-primary-dark rounded-xl h-14"
+      />
   );
 };
 

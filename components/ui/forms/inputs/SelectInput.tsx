@@ -6,9 +6,9 @@ import { Select, MenuItem, FormControl, SelectChangeEvent } from '@mui/material'
 interface SelectInputProps {
   id: string;
   value: string;
-  label: string;
   onChange:(e: SelectChangeEvent) => void;
   required?: boolean;
+  placeholder?: string;
   options: Array<{ value: string; label: string }>;
 }
 
@@ -17,6 +17,7 @@ const SelectInput: React.FC<SelectInputProps> = ({
   value,
   onChange,
   required = false,
+  placeholder = '',
   options,
 }) => {
   return (
@@ -28,8 +29,13 @@ const SelectInput: React.FC<SelectInputProps> = ({
         required={required}
         className="bg-secondary-light text-primary-dark rounded-xl h-14"
       >
+      {placeholder && (
+          <MenuItem value="" disabled>
+            {placeholder}
+          </MenuItem>
+        )}
         {options.map((option, index) => (
-          <MenuItem key={index} value={option.value} disabled>{option.label}</MenuItem>
+          <MenuItem key={index} value={option.value} >{option.label}</MenuItem>
         ))}
       </Select>
     </FormControl>

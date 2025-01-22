@@ -10,7 +10,6 @@ interface InputProps {
   type: InputTypes;
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   required?: boolean;
-  label: string;
   placeholder?: string;
   variant? : 'filled' | 'outlined';
   error?: boolean 
