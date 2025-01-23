@@ -99,7 +99,7 @@ const config: Config = {
         secondary: {
           default: '#6c757d',
           dark: '#495057',
-          light: '#f8f9fa',
+          light: 'rgba(248, 249, 250, 1)',
         },
         dark: {
           default: '#111111',

@@ -14,10 +14,7 @@ const Label: React.FC<LabelProps> = ({
   required = false,
 }) => {
   return (
-    <label
-      htmlFor={htmlFor}
-      className="font-inter text-secondary-dark mb-2 ml-1"
-    >
+    <label htmlFor={htmlFor} className="font-inter text-secondary-dark mb-2">
       {children}
       {required && <span className="text-red-light ml-1">*</span>}
     </label>
