@@ -1,12 +1,14 @@
 import React from "react";
-import AddTasks from "@/components/pages/progress/AddTasks";
+import AddTask from "@/components/progress/tasks-details";
 
-const progress = () => {
-    return(
+const progressAssignTask = () => {
+    return (
         <div>
-            <AddTasks />
+            <AddTask name="Mohammed Altaweel" postion="UIUX Designer"></AddTask>
+            <AddTask name="Mohammed Altaweel" postion="UIUX Designer"/>
+            <AddTask name="Mohammed Altaweel" postion="UIUX Designer"/>
         </div>
     )
 }
 
-export default progress;
+export default progressAssignTask;
