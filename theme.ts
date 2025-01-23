@@ -93,45 +93,83 @@ const theme = createTheme({
         },
       },
     },
-    MuiSelect: {
-      styleOverrides: {
-        root: {
-          '& .MuiOutlinedInput-notchedOutline': {
-            border: 'none',
-          },
-          '& .MuiInputBase-input': {
-            color: '#468585',
-          },
-        },
-      },
-    },
-    MuiMenuItem: {
-      styleOverrides: {
-        root: {
-          '&.Mui-disabled': {
-            color: '#bdbdbd', // Couleur pour les éléments désactivés
-          },
-        },
-      },
-    },
+    
     MuiTextField: {
       defaultProps: {
         variant: 'outlined',
       },
       styleOverrides: {
         root: {
-          border: 'none',
-          backgroundColor: 'secondary.light', // Utilise une couleur de la palette
-          color: 'red', // Couleur du texte
-          borderRadius: '12px', // Coins arrondis
-          height: '48px', // Hauteur
-          paddingLeft: '14px', // Padding interne
-          width: '100%',
           '&:after': {
-            borderBottom: 'none', // Remove underline after focus
-          }, // Largeur par défaut
+            borderBottom: 'none',
+          },
         },
       },
+    },
+    MuiInputBase: {
+      styleOverrides: {
+        root: {
+          '&:hover': {
+            border: 'none',
+          },
+          '&:focused': {
+            border: 'none',
+          },
+        }
+      }
+    },
+    MuiFilledInput: {
+      styleOverrides: {
+        root: {
+          background: 'none',
+          border: 'none',
+          '&.Mui-focused': {
+            border: 'none',
+            background: 'none',
+          },
+          '&.Mui-disabled': {
+            background: 'none',
+            '&:before': {
+              border: 'none',
+            },
+            '&:after': {
+              border: 'none',
+            }
+          },
+          '&:before': {
+            border: 'none',
+          },
+          '&:after': {
+            border: 'none',
+          },
+          '&:hover': {
+            border: 'none',
+            background: 'none',
+            '&:not(.Mui-disabled, .Mui-error)': {
+              '&:before': {
+                border: 'none',
+              },
+            },
+            '&:before': {
+              border: 'none',
+            },
+          },
+          '&:focused': {
+            border: 'none',
+          },
+        },
+        input: {
+          borderRadius: '12px',
+          padding: '10px 16px',
+          backgroundColor: 'rgba(248, 249, 250, 1)',
+          '&:after': {
+            border: 'none',
+          },
+          '&:before': {
+            border: 'none',
+          },
+        },
+      }
     },
     MuiTelInput: {
       styleOverrides: {
