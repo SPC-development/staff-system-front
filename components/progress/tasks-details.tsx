@@ -9,7 +9,7 @@ interface AddTaskProps {
   postion: string;
 }
 
-const AddTask: React.FC<AddTaskProps> = ({ children, name, postion }) => {
+const UserTask: React.FC<AddTaskProps> = ({ children, name, postion }) => {
   return (
     <div className="border-1 border-solid border-primary-default rounded-lg p-6 mb-9">
       <div className="flex justify-between">
@@ -27,4 +27,4 @@ const AddTask: React.FC<AddTaskProps> = ({ children, name, postion }) => {
   );
 };
 
-export default AddTask;
+export default UserTask;
