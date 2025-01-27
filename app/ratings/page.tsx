@@ -1,5 +1,5 @@
-import React from "react";
-import Ratings from "@/components/pages/ratings/Ratings";
+import React from 'react';
+import Ratings from '@/components/pages/ratings/Ratings';
 
 const RatingsPage = () => <Ratings />;
 

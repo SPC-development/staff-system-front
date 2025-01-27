@@ -1,11 +1,6 @@
-import TaskView from "@/components/pages/ratings/TaskView";
-import React from "react";
+import RatingDetails from '@/components/pages/ratings/RatingDetails';
+import React from 'react';
 
-/*
-    FIX [ratings/[id]]: I'M NOT SURE IF THIS IS THE RIGHT WAY TO GO TO `TaskView` PAGE,
-    MAYBE IT'S WRONG, BUT THIS IS AN INITIAL IMPLEMENTATION
-*/
+const RatingEditPage = () => <RatingDetails mode="edit" />;
 
-const TaskViewPage = () => <TaskView />;
-
-export default TaskViewPage;
+export default RatingEditPage;

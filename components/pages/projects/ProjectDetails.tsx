@@ -13,10 +13,7 @@ import { TASKS } from '@/mock/Tasks';
 
 const ProjectDetails = () => {
   const Detail = () => {
-    const DetailItem: React.FC<{ title: string; value: ReactNode }> = ({
-      title,
-      value,
-    }) => (
+    const DetailItem: React.FC<{ title: string; value: ReactNode }> = ({ title, value }) => (
       <div className="flex gap-1 text-xl">
         <p className="font-medium">{title}:</p>
         <p className="text-secondary-default">{value}</p>
@@ -27,25 +24,15 @@ const ProjectDetails = () => {
       <section className="flex flex-col gap-5">
         <header className="flex items-center gap-gap-4">
           <H1 className="text-3xl">Law Website</H1>
-          <Badge
-            variant="default"
-            textColor="white"
-            bgColor={STATUS_COLORS['in_progress']}
-            className="h-9 text-xl"
-          >
+          <Badge variant="default" textColor="white" bgColor={STATUS_COLORS['in_progress']} className="h-9 text-xl">
             In progress
           </Badge>
         </header>
-        <Text
-          size="lg"
-          className="text-secondary-default bg-primary-light p-3 rounded-lg"
-        >
-          note from project manager dolor sit amet consectetur. Rhoncus
-          pellentesque mi sed nisi sagittis. Porttitor fames commodo neque
-          suspendisse. Quis proin at in congue magna. Quisque sit sed donec diam
-          ut nunc tellus. Ornare ornare lacus non eu ligula sit suspendisse a.
-          Suspendisse mauris magna auctor volutpat duis lectus nullam amet.
-          Morbi quam nulla urna pellentesque.
+        <Text size="lg" className="text-secondary-default bg-primary-light p-3 rounded-lg">
+          note from project manager dolor sit amet consectetur. Rhoncus pellentesque mi sed nisi sagittis. Porttitor
+          fames commodo neque suspendisse. Quis proin at in congue magna. Quisque sit sed donec diam ut nunc tellus.
+          Ornare ornare lacus non eu ligula sit suspendisse a. Suspendisse mauris magna auctor volutpat duis lectus
+          nullam amet. Morbi quam nulla urna pellentesque.
         </Text>
         <div className="grid grid-cols-2 gap-x-8 gap-y-4">
           <DetailItem title="Members" value="4 members" />
@@ -77,9 +64,7 @@ const ProjectDetails = () => {
           <H1 className="text-primary-dark font-semibold">UIUX Design</H1>
           <div className="flex flex-row items-center gap-3">
             <Badge textColor="dark">1 may 2024</Badge>
-            <span className="text-primary-default text-3xl font-semibold">
-              -
-            </span>
+            <span className="text-primary-default text-3xl font-semibold">-</span>
             <Badge textColor="dark">15 may 2024</Badge>
           </div>
         </header>

@@ -1,126 +1,71 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import {
-  Box,
-  Typography,
-  List,
-  Rating,
-  Accordion,
-  AccordionSummary,
-  AccordionDetails,
-} from "@mui/material";
+import { useState } from 'react';
+import PageHeader from '@/components/ui/navigation/PageHeader';
+import Text from '@/components/ui/typography/Text';
+import Rating from '@/components/ui/display/Rating';
+import { H3 } from '@/components/ui/typography/Heading';
+import Accordion from '@/components/ui/display/Accordion';
+import Project from '@/interfaces/Project';
+import { PROJECTS } from '@/mock/Projects';
+import { Rating as RatingObject } from '@/interfaces/Rating';
+import Employee from '@/interfaces/Employee';
+import { getEmployees } from '@/utils/project.helpers';
+import { RATINGS } from '@/mock/Ratings';
+import RatingItem from './RatingItem';
 
-import { ExpandMore as ExpandMoreIcon } from "@mui/icons-material";
-import ProjectRatingItem from "@/components/molecules/ProjectRatingItem";
-import PageHeader from "@/components/ui/navigation/PageHeader";
-
-import { PROJECT_RATINGS } from "@/mock/ProjectRatings";
-
-export default function Ratings() {
-  const [expanded, setExpanded] = useState<string | false>("panel1");
+const Ratings = () => {
   const [ownerRating] = useState(4.5);
 
-  const handleChange =
-    (panel: string) => (_: React.SyntheticEvent, newExpanded: boolean) => {
-      setExpanded(newExpanded ? panel : false);
+  const [projects] = useState<Project[]>(PROJECTS);
+
+  const [ratings] = useState<RatingObject[]>(RATINGS);
+
+  const renderProjectRatings = (project: Project) => {
+    const employees = getEmployees(project);
+
+    const generateRating = (employee: Employee): RatingObject => {
+      const rating = ratings.find((rating) => rating.employee.id === employee.id && rating.project.id === project.id);
+      const { id, value } = rating ?? {};
+
+      return {
+        id: id,
+        value: value,
+        employee: employee,
+        project: project,
+      };
     };
 
-  const handleRate = (id: string, rating: number) => {
-    console.log(`Rating project ${id} with ${rating} stars`);
+    return (
+      <div className="flex flex-col gap-4">
+        {employees.map((employee) => (
+          <RatingItem key={project.id + employee.id} project={project} rating={generateRating(employee)} />
+        ))}
+      </div>
+    );
   };
 
   return (
-    <Box sx={{ mx: "auto", p: 3 }}>
-      <Box sx={{ mb: 4 }}>
-        <Box sx={{ mb: 3 }}>
-          <PageHeader title="Ratings" addBackButton={false} />
-          <Box
-            sx={{
-              bgcolor: "#2FB8960D",
-              borderRadius: 1,
-              my: 3,
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              gap: 2,
-              p: 1,
-            }}
-          >
-            <Typography variant="h6">Owner Rating</Typography>
-            <Rating
-              value={ownerRating}
-              readOnly
-              precision={0.5}
-              sx={{
-                color: "#FFB800",
-              }}
-            />
-          </Box>
-        </Box>
-        <Typography variant="h6" sx={{ color: "success.main", mb: 2 }}>
-          My Rating
-        </Typography>
-      </Box>
+    <>
+      <PageHeader title="Ratings" addBackButton={false} />
+
+      <div className="flex justify-between bg-secondary-light mt-7 p-3 rounded-sm">
+        <Text weight="medium" size="2xl">
+          Owner Rating
+        </Text>
+        <Rating value={ownerRating} />
+      </div>
+
+      <H3 className="text-primary-default mt-7 mb-6">My Rating</H3>
 
       <Accordion
-        expanded={expanded === "panel1"}
-        onChange={handleChange("panel1")}
-        sx={{
-          "&:before": { display: "none" },
-          boxShadow: "none",
-          border:
-            expanded === "panel1"
-              ? "2px solid #2FB896 !important"
-              : "1px solid",
-          borderColor: "divider",
-          borderRadius: "8px !important",
-          mb: 2,
-        }}
-      >
-        <AccordionSummary
-          expandIcon={<ExpandMoreIcon />}
-          sx={{
-            borderBottom: expanded === "panel1" ? 1 : 0,
-            borderColor: "divider",
-          }}
-        >
-          <Typography variant="h6">Law Website Project</Typography>
-        </AccordionSummary>
-        <AccordionDetails sx={{ p: 2 }}>
-          <List sx={{ p: 0 }}>
-            {PROJECT_RATINGS.map((project) => (
-              <ProjectRatingItem
-                key={project.id}
-                project={project}
-                onRate={handleRate}
-              />
-            ))}
-          </List>
-        </AccordionDetails>
-      </Accordion>
-
-      <Accordion
-        expanded={expanded === "panel2"}
-        onChange={handleChange("panel2")}
-        sx={{
-          "&:before": { display: "none" },
-          boxShadow: "none",
-          border:
-            expanded === "panel2"
-              ? "2px solid #2FB896 !important"
-              : "1px solid",
-          borderColor: "divider",
-          borderRadius: "8px !important",
-        }}
-      >
-        <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-          <Typography variant="h6">Law Website Project</Typography>
-        </AccordionSummary>
-        <AccordionDetails>
-          <Typography>No ratings yet</Typography>
-        </AccordionDetails>
-      </Accordion>
-    </Box>
+        data={projects.map((project) => ({
+          title: project.title,
+          content: renderProjectRatings(project),
+        }))}
+      />
+    </>
   );
-}
+};
+
+export default Ratings;

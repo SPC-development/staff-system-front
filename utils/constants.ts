@@ -48,33 +48,6 @@ export const notifications = [
   },
 ];
 
-export const PATHS = {
-  HOME: {
-    ROOT: '/',
-    NOTIFICATIONS: '/notifications',
-  },
-  MEETINGS: '/meetings',
-  NOTIFICATIONS: '/notifications',
-  PROJECTS: {
-    ROOT: '/projects',
-    CREATE: '/projects/create',
-    DETAILS: '/projects/[id]',
-  },
-  AUTH: {
-    LOGIN: '/login',
-    SIGNUP: '/signup',
-    RESET_PASS: '/reset-password',
-    FORGET_PASS: '/forget-password',
-    SPLASH: '/splash',
-  },
-  RATINGS: {
-    ROOT: "/ratings",
-    DETAILS: "/ratings/[id]",
-  },
-  SETTINGS: '/settings',
-  SUPPORT: '/support',
-};
-
 export const STATUS_COLORS: {
   completed: Colors;
   in_progress: Colors;
