@@ -1,15 +1,15 @@
 "use client";
 import React, { ReactNode } from "react";
 import { Avatar } from "@mui/material";
-import Button from "../ui/buttons/Button";
+import Button from "../../../ui/buttons/Button";
 
-interface AddTaskProps {
+interface UserTaskProps {
   children?: ReactNode;
   name: string;
   postion: string;
 }
 
-const UserTask: React.FC<AddTaskProps> = ({ children, name, postion }) => {
+const UserTasks: React.FC<UserTaskProps> = ({ children, name, postion }) => {
   return (
     <div className="border-1 border-solid border-primary-default rounded-lg p-6 mb-9">
       <div className="flex justify-between">
@@ -27,4 +27,4 @@ const UserTask: React.FC<AddTaskProps> = ({ children, name, postion }) => {
   );
 };
 
-export default UserTask;
+export default UserTasks;
