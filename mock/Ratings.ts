@@ -1,0 +1,34 @@
+import { Rating } from '@/interfaces/Rating';
+
+export const RATINGS: Rating[] = [
+  {
+    id: '1',
+    value: 4,
+    employee: {
+      id: '1',
+      firstname: 'Ellouze',
+      lastname: 'Abdellatif',
+      position: 'UiUX Designer',
+      avatar: '/images/users/avatar.jpeg',
+    },
+    project: {
+      id: '1',
+      title: 'Project 1',
+    }
+  },
+  {
+    id: '2',
+    value: 3,
+    employee: {
+      id: '2',
+      firstname: 'Ellouze',
+      lastname: 'Abdellatif',
+      position: 'UiUX Designer',
+      avatar: '/images/users/avatar.jpeg',
+    },
+    project: {
+      id: '1',
+      title: 'Project 1',
+    }
+  }
+];

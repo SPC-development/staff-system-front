@@ -10,31 +10,15 @@ import Link from 'next/link';
 import { H1 } from '@/components/ui/typography/Heading';
 import Text from '@/components/ui/typography/Text';
 import Button from '@/components/ui/buttons/Button';
-import { PATHS } from '@/utils/constants';
 import { Label, TextInput, FormRow } from '@/components/ui/forms';
+import { PATHS } from '@/utils/router.helper';
 const Login = () => (
   <div className="relative w-full mx-auto bg-white-default rounded-3xl p-8 border border-primary-default max-w-md">
-    <Text
-      weight="normal"
-      size="lg"
-      className="absolute text-secondary-default top-4 right-5"
-    >
+    <Text weight="normal" size="lg" className="absolute text-secondary-default top-4 right-5">
       Welcome back
     </Text>
-    <Image
-      src={mouse1}
-      width={110}
-      height={100}
-      alt="login Icons"
-      className="absolute -top-11 -left-16"
-    />
-    <Image
-      src={mouse2}
-      width={110}
-      height={100}
-      alt="login Icons"
-      className="absolute -bottom-7 -right-14"
-    />
+    <Image src={mouse1} width={110} height={100} alt="login Icons" className="absolute -top-11 -left-16" />
+    <Image src={mouse2} width={110} height={100} alt="login Icons" className="absolute -bottom-7 -right-14" />
 
     <div className="text-center">
       <H1 className="text-primary-default mb-12">LogIn</H1>
@@ -43,28 +27,15 @@ const Login = () => (
     <form className="mt-6 pb-2">
       <FormRow className="mt-4 pb-2">
         <Label htmlFor="email">Email</Label>
-        <TextInput
-          type="email"
-          id="email"
-          placeholder="Enter Your Email Address"
-          required={true}
-        />
+        <TextInput type="email" id="email" placeholder="Enter Your Email Address" required={true} />
       </FormRow>
       <FormRow className="mt-4 pb-2">
         <Label htmlFor="password">Password</Label>
-        <TextInput
-          type="password"
-          id="password"
-          placeholder="Enter Your Password"
-          required={true}
-        />
+        <TextInput type="password" id="password" placeholder="Enter Your Password" required={true} />
       </FormRow>
 
       <div className="text-right">
-        <Link
-          href={PATHS.AUTH.FORGET_PASS}
-          className="text-xl text-primary-default hover:underline"
-        >
+        <Link href={PATHS.AUTH.FORGET_PASS} className="text-xl text-primary-default hover:underline">
           Forget password?
         </Link>
       </div>
@@ -75,15 +46,9 @@ const Login = () => (
       </div>
     </form>
 
-    <Text
-      size="2xl"
-      className="absolute w-full left-0 text-center leading-4 text-secondary-dark -bottom-8"
-    >
+    <Text size="2xl" className="absolute w-full left-0 text-center leading-4 text-secondary-dark -bottom-8">
       Don&apos;t Have An Account ?{'  '}
-      <Link
-        href={PATHS.AUTH.SIGNUP}
-        className="text-primary-default hover:underline"
-      >
+      <Link href={PATHS.AUTH.SIGNUP} className="text-primary-default hover:underline">
         Sign Up
       </Link>
     </Text>
