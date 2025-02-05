@@ -1,7 +1,8 @@
 'use client';
-import React from 'react';
-import Settings from '@/components/pages/settings/settings';
 
-export default function SettingsScreen() {
-  return <Settings />;
-}
+import Settings from '@/components/pages/settings/Settings';
+import React from 'react';
+
+const SettingsPage = () => <Settings />;
+
+export default SettingsPage;

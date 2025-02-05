@@ -4,7 +4,6 @@ import { MuiTelInput } from 'mui-tel-input';
 interface PhoneInputProps {
   id: string;
   value: string;
-  label: string;
   onChange: () => void;
   required?: boolean;
 }

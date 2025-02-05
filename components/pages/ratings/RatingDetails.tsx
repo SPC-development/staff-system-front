@@ -2,7 +2,6 @@
 
 import { Avatar } from '@mui/material';
 import PageHeader from '@/components/ui/navigation/PageHeader';
-import { DesignerData } from '@/mock/DesignerTasks';
 import { useEffect, useState } from 'react';
 import Project from '@/interfaces/Project';
 import Employee from '@/interfaces/Employee';
@@ -74,7 +73,7 @@ const RatingDetails: React.FC<RatingFormProps> = ({ mode }) => {
         <Loader />
       ) : (
         <>
-          <PageHeader title={DesignerData.role} addBackButton={true} />
+          <PageHeader title={employee?.role} addBackButton={true} />
 
           <div className="flex justify-between mt-7">
             <div className="flex gap-3 items-center w-1/4 mb-7">
