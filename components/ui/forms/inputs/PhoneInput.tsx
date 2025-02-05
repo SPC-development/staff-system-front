@@ -9,12 +9,7 @@ interface PhoneInputProps {
   required?: boolean;
 }
 
-const PhoneInput: React.FC<PhoneInputProps> = ({
-  id,
-  onChange,
-  required = false,
-  value,
-}) => {
+const PhoneInput: React.FC<PhoneInputProps> = ({ id, onChange, required = false, value }) => {
   return (
     <MuiTelInput
       id={id}

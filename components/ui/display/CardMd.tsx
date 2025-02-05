@@ -11,13 +11,7 @@ interface CardMdProps {
   borderColor?: Colors;
 }
 
-const CardMd: React.FC<CardMdProps> = ({
-  title,
-  description,
-  color = 'primary',
-  variant = 'light',
-  borderColor,
-}) => {
+const CardMd: React.FC<CardMdProps> = ({ title, description, color = 'primary', variant = 'light', borderColor }) => {
   const textColor = variant === 'light' ? 'dark' : 'white';
 
   return (
@@ -27,11 +21,7 @@ const CardMd: React.FC<CardMdProps> = ({
       >
         {title}
       </p>
-      <p
-        className={`font-inter text-2xl font-medium leading-7 text-left text-${textColor}-default`}
-      >
-        {description}
-      </p>
+      <p className={`font-inter text-2xl font-medium leading-7 text-left text-${textColor}-default`}>{description}</p>
     </Card>
   );
 };

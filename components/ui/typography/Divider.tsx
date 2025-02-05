@@ -7,8 +7,12 @@ interface DividerProps {
   variant?: Variants;
 }
 
-export const Divider: React.FC<DividerProps> = ({
-  className = '',
-  color = 'secondary',
-  variant = 'default',
-}) => <hr className={`border-t border-${color}-${variant} ${className}`} />;
+export const Divider: React.FC<DividerProps> = ({ className = '', color = 'secondary', variant = 'default' }) => (
+  <hr
+    className={className}
+    style={{
+      borderTop: '1px solid',
+      borderColor: `var(--${color}-${variant})`,
+    }}
+  />
+);
