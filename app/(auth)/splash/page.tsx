@@ -10,10 +10,7 @@ import empLogo from '@/public/images/splash/emp-logo.svg';
 import ownerLogo from '@/public/images/splash/owner-logo.svg';
 import { H1, H2 } from '@/components/ui/typography/Heading';
 
-const SplashScreen: React.FC<{ progress: number; opacity: number }> = ({
-  progress,
-  opacity,
-}) => (
+const SplashScreen: React.FC<{ progress: number; opacity: number }> = ({ progress, opacity }) => (
   <section className="h-screen w-full" style={{ scrollSnapAlign: 'start' }}>
     <div
       className="flex justify-center items-center h-screen w-full flex-col bg-[#2D3E50]"
@@ -82,10 +79,7 @@ const SplashPage: React.FC = () => {
     >
       {showSplash && <SplashScreen opacity={opacity} progress={progress} />}
 
-      <section
-        className="h-screen w-full relative"
-        style={{ scrollSnapAlign: 'start' }}
-      >
+      <section className="h-screen w-full relative" style={{ scrollSnapAlign: 'start' }}>
         <div className="absolute top-0 left-0 ">
           <Image src={logo} alt="SPC Logo" width={200} height={200} />
         </div>
@@ -93,9 +87,7 @@ const SplashPage: React.FC = () => {
           className={`h-full flex flex-col items-center justify-center transition-opacity duration-300 opacity-${isScrolling ? '100' : '0'}`}
         >
           <div className="flex flex-col items-center gap-6">
-            <H1 className="mb-4 text-secondary-dark tracking-wide">
-              Who Are You?
-            </H1>
+            <H1 className="mb-4 text-secondary-dark tracking-wide">Who Are You?</H1>
             <div className="flex gap-10">
               <button className="flex flex-col justify-center items-center gap-2 w-[230px] h-[150px] border-2 border-primary-default hover:bg-primary-default hover:text-white-default text-secondary-dark font-bold rounded-lg group">
                 <Image
@@ -105,9 +97,7 @@ const SplashPage: React.FC = () => {
                   height={50}
                   alt="Project Manager"
                 />
-                <H2 className="transition-all duration-400 group-hover:text-white-default">
-                  Project Manager
-                </H2>
+                <H2 className="transition-all duration-400 group-hover:text-white-default">Project Manager</H2>
               </button>
               <button className="flex flex-col justify-center items-center gap-2 w-[230px] h-[150px] border-2 border-primary-default hover:bg-primary-default hover:text-white-default text-secondary-dark font-bold rounded-lg group">
                 <Image
@@ -117,9 +107,7 @@ const SplashPage: React.FC = () => {
                   height={50}
                   alt="Employee Logo"
                 />
-                <H2 className="transition-all duration-400 group-hover:text-white-default">
-                  Employee
-                </H2>
+                <H2 className="transition-all duration-400 group-hover:text-white-default">Employee</H2>
               </button>
             </div>
           </div>

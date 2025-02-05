@@ -1,3 +1,4 @@
+import { cn } from '@/utils/utils';
 import React, { ReactNode } from 'react';
 
 interface FormRowProps {
@@ -6,7 +7,7 @@ interface FormRowProps {
 }
 
 const FormRow: React.FC<FormRowProps> = ({ children, className = '' }) => (
-  <div className={`relative flex flex-col ml-1 mt-9 ${className}`}>{children}</div>
+  <div className={cn(`relative flex flex-col ml-1 mt-9`, className)}>{children}</div>
 );
 
 export default FormRow;

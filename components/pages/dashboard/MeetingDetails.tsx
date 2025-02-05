@@ -9,26 +9,15 @@ type MeetingReminderProps = {
   color: Colors;
 };
 
-const MeetingDetails: React.FC<MeetingReminderProps> = ({
-  title,
-  wtih,
-  color,
-}) => {
+const MeetingDetails: React.FC<MeetingReminderProps> = ({ title, wtih, color }) => {
   return (
     <>
       <div className="w-full flex flex-row gap-2 pl-6 py-1">
-        <div
-          className={`w-gap-12 h-gap-12 rounded-md flex justify-center items-center bg-${color}-light`}
-        >
-          <CalendarTodayOutlinedIcon
-            fontSize="inherit"
-            className={`w-5 h-5 text-${color}-default`}
-          />
+        <div className={`w-gap-12 h-gap-12 rounded-md flex justify-center items-center bg-${color}-light`}>
+          <CalendarTodayOutlinedIcon fontSize="inherit" className={`w-5 h-5 text-${color}-default`} />
         </div>
         <div>
-          <p className="font-inter text-medium text-secondary-dark">
-            {`You have a meeting ${title}`}
-          </p>
+          <p className="font-inter text-medium text-secondary-dark">{`You have a meeting ${title}`}</p>
           <p className={`text-base text-${color}-default`}>{wtih}</p>
         </div>
       </div>
