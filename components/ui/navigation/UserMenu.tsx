@@ -14,7 +14,7 @@ import { useRouter } from 'next/navigation';
 
 const UserMenu = () => {
   const router = useRouter();
-  const [isOpen, setIsOpen] = useState<Boolean>(false);
+  const [isOpen, setIsOpen] = useState<boolean>(false);
 
   return (
     <div className="relative">
