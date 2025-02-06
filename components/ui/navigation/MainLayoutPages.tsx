@@ -12,7 +12,9 @@ const MainLayoutPaegs = ({ children }: { children: ReactNode }) => {
       </aside>
       <main className="flex-1 px-gap-17 pt-gap-13 pb-gap-72 w-full min-h-screen">
         <Navbar />
-        <ContentWrapper className={'mt-7 px-8 py-[34px]'}>{children}</ContentWrapper>
+        <ContentWrapper className={'mt-7 px-8 py-[34px]'}>
+          {children}
+        </ContentWrapper>
       </main>
     </div>
   );

@@ -6,8 +6,8 @@ import Text from '@/components/ui/typography/Text';
 import Image from 'next/image';
 import Link from 'next/link';
 import Button from '@/components/ui/buttons/Button';
+import { PATHS } from '@/utils/constants';
 import { Label, TextInput, FormRow } from '@/components/ui/forms';
-import { PATHS } from '@/utils/router.helper';
 
 const ForgetPassword = () => {
   return (
@@ -34,7 +34,12 @@ const ForgetPassword = () => {
         <form className="w-full max-w-md">
           <FormRow className="mt-4">
             <Label htmlFor="email">Email</Label>
-            <TextInput type="email" id="email" placeholder="Enter Your Email Address" required={true} />
+            <TextInput
+              type="email"
+              id="email"
+              placeholder="Enter Your Email Address"
+              required={true}
+            />
           </FormRow>
           <div className="mt-10">
             <Button type="submit" width="full">

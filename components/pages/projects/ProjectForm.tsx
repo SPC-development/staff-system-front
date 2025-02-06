@@ -1,5 +1,11 @@
 'use client';
-import { FileInput, FormRow, Label, SelectInput, TextInput } from '@/components/ui/forms';
+import {
+  FileInput,
+  FormRow,
+  Label,
+  SelectInput,
+  TextInput,
+} from '@/components/ui/forms';
 import PageHeader from '@/components/ui/navigation/PageHeader';
 import React, { useState } from 'react';
 import Button from '@/components/ui/buttons/Button';
@@ -21,7 +27,12 @@ const ProjectForm = () => {
           <Label htmlFor={'projectName'} required>
             Project Name
           </Label>
-          <TextInput id="projectName" type="text" placeholder="Project Name" required={true} />
+          <TextInput
+            id="projectName"
+            type="text"
+            placeholder="Project Name"
+            required={true}
+          />
         </FormRow>
         <FormRow>
           <Label htmlFor={'projectDocument'} required>
@@ -34,7 +45,9 @@ const ProjectForm = () => {
           >
             <p className="bg-secondary-light w-full px-4 py-3 rounded-xl text-secondary-default cursor-pointer">
               {fileName}
-              <AttachFileIcon style={{ transform: 'rotate(45deg)', float: 'right' }} />
+              <AttachFileIcon
+                style={{ transform: 'rotate(45deg)', float: 'right' }}
+              />
             </p>
           </FileInput>
         </FormRow>
@@ -60,7 +73,12 @@ const ProjectForm = () => {
             <Label htmlFor={'numOfEmployees'} required>
               Number Of Employees
             </Label>
-            <TextInput id="numOfEmployees" type="number" placeholder="0" required={true} />
+            <TextInput
+              id="numOfEmployees"
+              type="number"
+              placeholder="0"
+              required={true}
+            />
           </FormRow>
           <FormRow className="w-[47%]">
             <Label htmlFor={'numOfEmployees'} required>
@@ -79,7 +97,13 @@ const ProjectForm = () => {
         </div>
 
         <ButtonGroup>
-          <Button type="submit" bgColor="primary" width="fit" textSize="2xl" textWeight="semibold">
+          <Button
+            type="submit"
+            bgColor="primary"
+            width="fit"
+            textSize="2xl"
+            textWeight="semibold"
+          >
             Create Project
           </Button>
         </ButtonGroup>

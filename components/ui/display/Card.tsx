@@ -10,7 +10,13 @@ interface CardProps {
   className?: string;
 }
 
-const Card: React.FC<CardProps> = ({ children, color = 'primary', variant = 'light', borderColor, className = '' }) => {
+const Card: React.FC<CardProps> = ({
+  children,
+  color = 'primary',
+  variant = 'light',
+  borderColor,
+  className = '',
+}) => {
   return (
     <div
       className={`py-gap-3 px-gap-4 rounded-xl bg-${color}-${variant}  ${borderColor ? `border-1 border-${borderColor}-default` : ''} ${className}`}

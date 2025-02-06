@@ -6,12 +6,15 @@ interface LabelProps {
   htmlFor: string;
   children: ReactNode;
   required?: boolean;
-  className?: string;
 }
 
-const Label: React.FC<LabelProps> = ({ htmlFor, children, required = false, className = '' }) => {
+const Label: React.FC<LabelProps> = ({
+  htmlFor,
+  children,
+  required = false,
+}) => {
   return (
-    <label htmlFor={htmlFor} className={`font-inter text-secondary-dark mb-2 ${className}`}>
+    <label htmlFor={htmlFor} className="font-inter text-secondary-dark mb-2">
       {children}
       {required && <span className="text-red-light ml-1">*</span>}
     </label>

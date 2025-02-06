@@ -10,7 +10,12 @@ interface CircleButtonProps {
   onClick: () => void;
 }
 
-const CircleButton: React.FC<CircleButtonProps> = ({ color = 'primary', variant = 'default', children, onClick }) => {
+const CircleButton: React.FC<CircleButtonProps> = ({
+  color = 'primary',
+  variant = 'default',
+  children,
+  onClick,
+}) => {
   return (
     <button
       className={`w-12 h-12 rounded-full flex items-center justify-center border-2 border-${color}-${variant} hover:bg-${color}-dark transition-all`}

@@ -26,7 +26,9 @@ export const MonthlyNav: React.FC<MonthlyNavProps> = ({ onDateChange }) => {
       <button onClick={subtractMonth}>
         <ArrowBackIos color="dark" />
       </button>
-      <div className=" text-primary-default text-2xl font-bold">{date.format('MMMM YYYY')}</div>
+      <div className=" text-primary-default text-2xl font-bold">
+        {date.format('MMMM YYYY')}
+      </div>
       <button onClick={addMonth}>
         <ArrowForwardIos color="dark" />
       </button>

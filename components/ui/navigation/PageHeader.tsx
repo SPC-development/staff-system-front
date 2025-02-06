@@ -16,7 +16,11 @@ interface PageHeaderProps {
   };
 }
 
-const PageHeader: React.FC<PageHeaderProps> = ({ title, addBackButton = false, button }) => {
+const PageHeader: React.FC<PageHeaderProps> = ({
+  title,
+  addBackButton = false,
+  button,
+}) => {
   const { children, handleClick } = button || {};
 
   const router = useRouter();

@@ -10,17 +10,33 @@ import Link from 'next/link';
 import { H1 } from '@/components/ui/typography/Heading';
 import Text from '@/components/ui/typography/Text';
 import Button from '@/components/ui/buttons/Button';
+import { PATHS } from '@/utils/constants';
 import { FormRow, Label, TextInput } from '@/components/ui/forms';
-import { PATHS } from '@/utils/router.helper';
 const Signup = () => {
   return (
     <div className="relative w-full mx-auto bg-white-default rounded-3xl p-8 border border-primary-default max-w-md">
-      <Text weight="normal" size="lg" className="absolute text-secondary-default top-4 right-5">
+      <Text
+        weight="normal"
+        size="lg"
+        className="absolute text-secondary-default top-4 right-5"
+      >
         Welcome back
       </Text>
 
-      <Image src={mouse1} width={125} height={100} alt="login Icons" className="absolute -top-[3.25rem] -left-16" />
-      <Image src={mouse2} width={120} height={100} alt="login Icons" className="absolute -bottom-7 -right-14" />
+      <Image
+        src={mouse1}
+        width={125}
+        height={100}
+        alt="login Icons"
+        className="absolute -top-[3.25rem] -left-16"
+      />
+      <Image
+        src={mouse2}
+        width={120}
+        height={100}
+        alt="login Icons"
+        className="absolute -bottom-7 -right-14"
+      />
 
       <div className="text-center">
         <H1 className="text-primary-default mb-12">Sign Up</H1>
@@ -34,7 +50,12 @@ const Signup = () => {
             <Label htmlFor="firstname">
               First Name <span className="text-red-light">*</span>
             </Label>
-            <TextInput type="text" id="firstname" placeholder="First Name" required={true} />
+            <TextInput
+              type="text"
+              id="firstname"
+              placeholder="First Name"
+              required={true}
+            />
           </FormRow>
 
           {/* Last Name */}
@@ -42,7 +63,12 @@ const Signup = () => {
             <Label htmlFor="lastname">
               Last Name <span className="text-red-light">*</span>
             </Label>
-            <TextInput type="text" id="lastname" placeholder="Last Name" required={true} />
+            <TextInput
+              type="text"
+              id="lastname"
+              placeholder="Last Name"
+              required={true}
+            />
           </FormRow>
         </div>
 
@@ -51,14 +77,21 @@ const Signup = () => {
           <Label htmlFor="email">
             Email <span className="text-red-light">*</span>
           </Label>
-          <TextInput type="email" id="email" placeholder="example@email.com" required={true} />
+          <TextInput
+            type="email"
+            id="email"
+            placeholder="example@email.com"
+            required={true}
+          />
         </FormRow>
 
         {/* Date and Location Row */}
         <div className="flex gap-6">
           {/* Date of Birth */}
           <div className="flex flex-col flex-1">
-            <label className="block text-2xl font-medium text-secondary-dark">Date OF Birth</label>
+            <label className="block text-2xl font-medium text-secondary-dark">
+              Date OF Birth
+            </label>
             <input
               type="date"
               className="w-full px-4 py-2 mt-1 rounded-md outline-none bg-secondary-light focus:ring-2 focus:ring-teal-500"
@@ -100,9 +133,15 @@ const Signup = () => {
         </div>
       </form>
 
-      <Text size="2xl" className="absolute w-full left-0 text-center leading-4 text-secondary-dark -bottom-8">
+      <Text
+        size="2xl"
+        className="absolute w-full left-0 text-center leading-4 text-secondary-dark -bottom-8"
+      >
         have an account ?{' '}
-        <Link href={PATHS.AUTH.LOGIN} className="text-primary-default hover:underline">
+        <Link
+          href={PATHS.AUTH.LOGIN}
+          className="text-primary-default hover:underline"
+        >
           Sign In
         </Link>
       </Text>

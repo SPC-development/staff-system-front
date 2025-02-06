@@ -28,15 +28,30 @@ const ProjectCard: React.FC<RecentProgressCardProps> = ({
   onClick,
 }) => {
   const CardItem: React.FC<{ children: ReactNode }> = ({ children }) => {
-    return <div className="flex flex-row justify-between w-full my-2">{children}</div>;
+    return (
+      <div className="flex flex-row justify-between w-full my-2">
+        {children}
+      </div>
+    );
   };
 
   return (
-    <Card borderColor="primary" color="white" variant="default" className="cursor-pointer">
+    <Card
+      borderColor="primary"
+      color="white"
+      variant="default"
+      className="cursor-pointer"
+    >
       <div className="flex flex-col w-full" onClick={onClick}>
         <CardItem>
-          <span className="text-secondary-default uppercase">DEADLINE {deadline}</span>
-          <Badge variant="default" textColor="white" bgColor={STATUS_COLORS[status]}>
+          <span className="text-secondary-default uppercase">
+            DEADLINE {deadline}
+          </span>
+          <Badge
+            variant="default"
+            textColor="white"
+            bgColor={STATUS_COLORS[status]}
+          >
             {status}
           </Badge>
         </CardItem>

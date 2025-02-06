@@ -9,14 +9,16 @@ import React from 'react';
 // import support from "../../public/employeesLayout/Support.svg";
 // import meetings from "../../public/employeesLayout/Meetings.svg";
 import Link from 'next/link';
-import { PATHS } from '@/utils/router.helper';
+import { PATHS } from '@/utils/constants';
 // import Image from "next/image";
 
 const SideBar = () => {
   return (
-    <div className="bg-white-default rounded-r-lg shadow-[0_0_60px_-10px_#ddd] w-[273px] h-full">
+    <div className="bg-white-100 rounded-r-lg shadow-[0_0_60px_-10px_#ddd] w-[273px] h-full">
       <div className="flex flex-col items-center py-8 ">
-        <Link href={PATHS.HOME.ROOT}>{/* <Image src={logo} alt="" width={60} height={60} /> */}</Link>
+        <Link href={PATHS.HOME.ROOT}>
+          {/* <Image src={logo} alt="" width={60} height={60} /> */}
+        </Link>
       </div>
       <div className="pl-6 flex flex-col gap-10 pb-20">
         <Link href={PATHS.HOME.ROOT} className="flex gap-3">
@@ -27,7 +29,7 @@ const SideBar = () => {
           {/* <Image src={projects} alt="" /> */}
           <p className="text-sky-700">Projects</p>
         </Link>
-        <Link href={PATHS.RATINGS.ROOT} className="flex gap-3">
+        <Link href={PATHS.RATINGS} className="flex gap-3">
           {/* <Image src={ratting} alt="" /> */}
           Ratings
         </Link>
