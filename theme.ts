@@ -1,4 +1,5 @@
 'use client';
+
 import { createTheme } from '@mui/material/styles';
 
 const theme = createTheme({
@@ -189,6 +190,56 @@ const theme = createTheme({
         root: {
           width: '45px',
           height: '45px'
+        }
+      }
+    },
+    MuiAccordion: {
+      styleOverrides: {
+        root: {
+          border: '1px solid #6c757d',
+          borderRadius: '12px',
+          marginBottom: '16px',
+          padding: '18px 20px',
+          boxShadow: 'unset',
+          '&.Mui-expanded': {
+            border: '1px solid #2fb896',
+          }
+        },
+        
+      }
+    },
+    MuiAccordionSummary: {
+      styleOverrides: {
+        content: {
+          fontSize: '30px',
+          margin: 'unset',
+        }
+      }
+    },
+    MuiTable: {
+      styleOverrides: {
+        root: {
+          '& .MuiTableHead-root': {
+            backgroundColor: '#f8f9fa',
+            color: '#000000',
+
+            '& th:first-child' : {
+              borderRadius: '12px 12px 12px 12px',
+            },
+            '& th:last-child': {
+              borderRadius: '12px 12px 12px 12px',
+            },
+
+            '& .MuiTableCell-root': {
+              padding: '10.5px 0 10.5px',
+              color: '#000000',
+            }
+          },
+          '& .MuiTableCell-root': {
+            paddingTop: '28.5px',
+            borderBottom: '0',
+            textAlign: 'center',
+          }
         }
       }
     }

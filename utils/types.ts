@@ -14,7 +14,7 @@ export type Variants = 'default' | 'dark' | 'light';
 
 export type FontWeight = 'light' | 'normal' | 'medium' | 'semibold' | 'bold';
 
-export type TextSize = 'xs' | 'sm' | 'base' | 'lg' | 'xl' | '2xl';
+export type TextSize = 'xs' | 'sm' | 'base' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl';
 
 export type ButtonTypes = 'button' | 'submit' | 'reset';
 
@@ -25,3 +25,4 @@ export type projectStatus = 'completed' | 'in_progress' | 'pending';
 export type taskStatus = 'completed' | 'in_progress' | 'pending';
 
 export type borderWidth = 'none' | '1' | '2';
+

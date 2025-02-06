@@ -7,12 +7,7 @@ export interface TextProps {
   className?: string;
 }
 
-const Text: React.FC<TextProps> = ({
-  children,
-  weight = 'normal',
-  size = 'base',
-  className = '',
-}: TextProps) => (
+const Text: React.FC<TextProps> = ({ children, weight = 'normal', size = 'base', className = '' }: TextProps) => (
   <p className={`font-${weight} text-${size} ${className}`}>{children}</p>
 );
 

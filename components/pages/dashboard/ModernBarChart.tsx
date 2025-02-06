@@ -15,20 +15,7 @@ interface ModernBarChartProps {
 const ModernBarChart = ({
   title = '210 projects',
   series = [8, 10, 15, 7, 10, 11, 10, 9, 10, 12, 15, 13],
-  labels = [
-    'Jan',
-    'Feb',
-    'Mar',
-    'Apr',
-    'May',
-    'Jun',
-    'Jul',
-    'Aug',
-    'Sep',
-    'Oct',
-    'Nov',
-    'Dec',
-  ],
+  labels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
   height = 300,
   color = '#34D399', // Tailwind emerald-400 color
 }: ModernBarChartProps) => {

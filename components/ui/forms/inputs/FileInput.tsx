@@ -14,20 +14,13 @@ const FileInput: React.FC<FileInputProps> = ({ onFileChange, children }) => {
   };
 
   const handleTriggerFileInput = () => {
-    const inputElement = document.getElementById(
-      'file-input'
-    ) as HTMLInputElement;
+    const inputElement = document.getElementById('file-input') as HTMLInputElement;
     inputElement.click();
   };
 
   return (
     <div onClick={handleTriggerFileInput}>
-      <input
-        id="file-input"
-        type="file"
-        onChange={handleFileChange}
-        style={{ display: 'none' }}
-      />
+      <input id="file-input" type="file" onChange={handleFileChange} style={{ display: 'none' }} />
       {children}
     </div>
   );
