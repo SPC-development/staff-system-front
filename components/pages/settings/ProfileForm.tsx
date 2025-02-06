@@ -11,11 +11,11 @@ const ProfileForm = () => {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="w-full m-0 bg-white">
+    <form onSubmit={handleSubmit(onSubmit)}>
       <div className="flex gap-4 w-full">
         <FormRow className="w-full">
           <Label htmlFor="firstName">First Name</Label>
-          <TextInput type={'text'} id="firstName" {...register('firstName')} value="Ahmed" />
+          <TextInput type="text" id="firstName" {...register('firstName')} value="Ahmed" />
         </FormRow>
         <FormRow className="w-full">
           <Label htmlFor="lastName">Last Name</Label>
@@ -42,14 +42,7 @@ const ProfileForm = () => {
         <Label required htmlFor="mobile">
           Mobile Number
         </Label>
-        <PhoneInput
-          label={'Mobile Number'}
-          id="mobile"
-          {...register('mobile')}
-          onChange={() => {}}
-          value="+972 599 091 287"
-          required
-        />
+        <PhoneInput id="mobile" {...register('mobile')} onChange={() => {}} value="+972 599 091 287" required />
       </FormRow>
       <FormRow>
         <Label required htmlFor="idNumber">
@@ -58,9 +51,7 @@ const ProfileForm = () => {
         <TextInput type={'number'} id="idNumber" {...register('idNumber')} value="12458705" required />
       </FormRow>
       <div className="flex justify-end mt-4 mb-4">
-        <Button type="submit" bgColor="primary" textWeight="semibold">
-          Save Changes
-        </Button>
+        <Button type="submit">Save Changes</Button>
       </div>
     </form>
   );

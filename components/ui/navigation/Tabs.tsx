@@ -17,24 +17,11 @@ const DynamicTabs = ({ tabs }: DynamicTabsProps) => {
     <TabContext value={value}>
       <TabList onChange={handleChange} aria-label="Tabs">
         {tabs.map((tab, index) => (
-          <Tab
-            key={index}
-            label={tab.label}
-            value={index.toString()}
-            icon={tab.icon}
-            iconPosition="start"
-            sx={{
-              fontSize: '24px',
-              '&.Mui-selected': {
-                color: '#2fb896',
-              },
-              color: 'black',
-            }}
-          />
+          <Tab key={index} label={tab.label} value={index.toString()} icon={tab.icon} iconPosition="start" />
         ))}
       </TabList>
       {tabs.map((tab, index) => (
-        <TabPanel value={index.toString()} key={index} style={{ padding: '0px' }}>
+        <TabPanel value={index.toString()} key={index}>
           {tab.content}
         </TabPanel>
       ))}
