@@ -31,7 +31,7 @@
     "app/page.tsx",
     "components/**/*.jsx",
     "utils/**/*.jsx",
-    "interfaces/**/*.jsx",
+    "interfaces/**/*.jsx"
   ],
   "exclude": ["node_modules"]
 }

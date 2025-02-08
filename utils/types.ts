@@ -25,4 +25,3 @@ export type projectStatus = 'completed' | 'in_progress' | 'pending';
 export type taskStatus = 'completed' | 'in_progress' | 'pending';
 
 export type borderWidth = 'none' | '1' | '2';
-

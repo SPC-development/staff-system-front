@@ -18,9 +18,9 @@ export const PATHS = {
     SPLASH: '/splash',
   },
   RATINGS: {
-    ROOT: "/ratings",
-    CREATE: "/ratings/create",
-    UPDATE: "/ratings/[id]",
+    ROOT: '/ratings',
+    CREATE: '/ratings/create',
+    UPDATE: '/ratings/[id]',
   },
   SETTINGS: '/settings',
   SUPPORT: '/support',
@@ -28,7 +28,7 @@ export const PATHS = {
 
 export function generateUrl(path: string, params: Record<string, string | number> = {}): string {
   if (!path) {
-    throw new Error("Path must be provided");
+    throw new Error('Path must be provided');
   }
 
   let url = path.replace(/\[([^\]]+)\]/g, (_, key: string) => {
@@ -42,7 +42,7 @@ export function generateUrl(path: string, params: Record<string, string | number
   const queryParams = Object.entries(params)
     .filter(([key]) => !path.includes(`[${key}]`))
     .map(([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(String(value))}`)
-    .join("&");
+    .join('&');
 
   return queryParams ? `${url}?${queryParams}` : url;
 }

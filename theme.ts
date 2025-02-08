@@ -94,7 +94,7 @@ const theme = createTheme({
         },
       },
     },
-    
+
     MuiTextField: {
       defaultProps: {
         variant: 'outlined',
@@ -116,8 +116,8 @@ const theme = createTheme({
           '&:focused': {
             border: 'none',
           },
-        }
-      }
+        },
+      },
     },
     MuiFilledInput: {
       styleOverrides: {
@@ -135,7 +135,7 @@ const theme = createTheme({
             },
             '&:after': {
               border: 'none',
-            }
+            },
           },
           '&:before': {
             border: 'none',
@@ -170,7 +170,7 @@ const theme = createTheme({
             border: 'none',
           },
         },
-      }
+      },
     },
     MuiTelInput: {
       styleOverrides: {
@@ -182,16 +182,16 @@ const theme = createTheme({
           '& .MuiInputBase-input': {
             color: '#468585',
           },
-        }
-      }
+        },
+      },
     },
     MuiAvatar: {
       styleOverrides: {
         root: {
           width: '45px',
-          height: '45px'
-        }
-      }
+          height: '45px',
+        },
+      },
     },
     MuiAccordion: {
       styleOverrides: {
@@ -203,18 +203,17 @@ const theme = createTheme({
           boxShadow: 'unset',
           '&.Mui-expanded': {
             border: '1px solid #2fb896',
-          }
+          },
         },
-        
-      }
+      },
     },
     MuiAccordionSummary: {
       styleOverrides: {
         content: {
           fontSize: '30px',
           margin: 'unset',
-        }
-      }
+        },
+      },
     },
     MuiTable: {
       styleOverrides: {
@@ -223,7 +222,7 @@ const theme = createTheme({
             backgroundColor: '#f8f9fa',
             color: '#000000',
 
-            '& th:first-child' : {
+            '& th:first-child': {
               borderRadius: '12px 12px 12px 12px',
             },
             '& th:last-child': {
@@ -233,16 +232,16 @@ const theme = createTheme({
             '& .MuiTableCell-root': {
               padding: '10.5px 0 10.5px',
               color: '#000000',
-            }
+            },
           },
           '& .MuiTableCell-root': {
             paddingTop: '28.5px',
             borderBottom: '0',
             textAlign: 'center',
-          }
-        }
-      }
-    }
+          },
+        },
+      },
+    },
   },
 });
 

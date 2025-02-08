@@ -1,6 +1,6 @@
-import { taskStatus } from "@/utils/types";
-import { Moment } from "moment";
-import Employee from "./Employee";
+import { taskStatus } from '@/utils/types';
+import { Moment } from 'moment';
+import Employee from './Employee';
 
 export interface Task {
   id: string;

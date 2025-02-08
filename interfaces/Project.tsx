@@ -1,5 +1,5 @@
-import { projectStatus } from "@/utils/types";
-import Task from "./Task";
+import { projectStatus } from '@/utils/types';
+import Task from './Task';
 
 export interface Project {
   id: string;

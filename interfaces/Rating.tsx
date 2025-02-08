@@ -1,5 +1,5 @@
-import Employee from "./Employee";
-import Project from "./Project";
+import Employee from './Employee';
+import Project from './Project';
 
 export interface Rating {
   id?: string;
