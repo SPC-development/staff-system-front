@@ -28,25 +28,18 @@ const AttendanceDetails = () => {
       </div>
       <div className="mt-10">
         {attendances.map((attendance, index) => (
-          <Card
-            className="mb-5 flex flex-row justify-between px-10"
-            key={index}
-          >
+          <Card className="mb-5 flex flex-row justify-between px-10" key={index}>
             <div className="flex flex-col items-center">
               <label className="font-medium text-secondary-default">Date</label>
               <p>{attendance.date}</p>
             </div>
             <div className="flex flex-col items-center">
-              <label className="font-medium text-secondary-default">
-                Check in time
-              </label>
+              <label className="font-medium text-secondary-default">Check in time</label>
               <p>{attendance.checkInTime}</p>
               <span className="text-red-light">Late (10 Min)</span>
             </div>
             <div className="flex flex-col items-center">
-              <label className="font-medium text-secondary-default">
-                Check out time
-              </label>
+              <label className="font-medium text-secondary-default">Check out time</label>
               <p>{attendance.checkOutTime}</p>
               <span className="text-primary-default">On Time</span>
             </div>

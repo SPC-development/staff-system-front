@@ -14,7 +14,7 @@ export const RATINGS: Rating[] = [
     project: {
       id: '1',
       title: 'Project 1',
-    }
+    },
   },
   {
     id: '2',
@@ -29,6 +29,6 @@ export const RATINGS: Rating[] = [
     project: {
       id: '1',
       title: 'Project 1',
-    }
-  }
+    },
+  },
 ];

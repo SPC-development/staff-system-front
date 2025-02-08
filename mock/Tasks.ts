@@ -9,10 +9,7 @@ export const TASKS: Task[] = [
     endDate: moment('01-10-2024'),
     status: 'completed',
     color: '#7EDAAD',
-    attachments: [
-      'exemple1.png',
-      'exemple2.png',
-    ],
+    attachments: ['exemple1.png', 'exemple2.png'],
     notes: 'Nice goob ahmed you start with next task',
   },
   {
@@ -22,9 +19,7 @@ export const TASKS: Task[] = [
     endDate: moment('01-10-2024'),
     status: 'completed',
     color: '#7EDAAD',
-    attachments: [
-
-    ],
+    attachments: [],
     notes: 'Nice goob ahmed you start with next task',
   },
   {
@@ -34,9 +29,7 @@ export const TASKS: Task[] = [
     endDate: moment('01-10-2024'),
     status: 'in_progress',
     color: '#FFCB43',
-    attachments: [
-
-    ],
+    attachments: [],
     notes: '',
   },
   {
@@ -46,9 +39,7 @@ export const TASKS: Task[] = [
     endDate: moment('01-10-2024'),
     status: 'in_progress',
     color: '#E4797A',
-    attachments: [
-
-    ],
+    attachments: [],
     notes: '',
   },
 ];
