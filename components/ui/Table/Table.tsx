@@ -1,11 +1,6 @@
 'use client';
 
-import {
-  Table,
-  TableBody,
-  TableContainer,
-  TablePagination,
-} from '@mui/material';
+import { Table, TableBody, TableContainer, TablePagination } from '@mui/material';
 import TableHeadComponent from './TableHead';
 import TableRowComponent from './TableRow';
 import { ReactNode, useState } from 'react';
@@ -15,10 +10,7 @@ interface TableComponentProps {
   tableData: ReactNode[][];
 }
 
-export default function TableComponent({
-  tableHeadData,
-  tableData,
-}: TableComponentProps) {
+export default function TableComponent({ tableHeadData, tableData }: TableComponentProps) {
   const [page, setPage] = useState(0);
   const rowsPerPage = 5;
 
@@ -33,11 +25,9 @@ export default function TableComponent({
         <TableBody>
           {/* mapping through each row to dispaly it */}
 
-          {tableData
-            .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-            .map((row) => (
-              <TableRowComponent row={row} key={tableData.indexOf(row)} />
-            ))}
+          {tableData.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage).map((row) => (
+            <TableRowComponent row={row} key={tableData.indexOf(row)} />
+          ))}
         </TableBody>
       </Table>
       <TablePagination

@@ -1,10 +1,10 @@
-import React from "react";
-import MeetingDetails from "./MeetingDetails";
-import MeetingReminderHeading from "./MeetingReminderHeading";
-import { meetingsData } from "@/mock/MeetingsData";
-import AddIcon from "@mui/icons-material/Add";
-import Card from "@/components/ui/display/Card";
-import IconButton from "@/components/ui/buttons/IconButton";
+import React from 'react';
+import MeetingDetails from './MeetingDetails';
+import MeetingReminderHeading from './MeetingReminderHeading';
+import { meetingsData } from '@/mock/MeetingsData';
+import AddIcon from '@mui/icons-material/Add';
+import Card from '@/components/ui/display/Card';
+import IconButton from '@/components/ui/buttons/IconButton';
 
 const MeetingReminder: React.FC = () => {
   return (
@@ -12,20 +12,14 @@ const MeetingReminder: React.FC = () => {
       <MeetingReminderHeading />
 
       {meetingsData.map(({ meetTitle, meetWtih, reminderColor }, index) => (
-        <MeetingDetails
-          key={index}
-          title={meetTitle}
-          wtih={meetWtih}
-          color={reminderColor}
-        />
+        <MeetingDetails key={index} title={meetTitle} wtih={meetWtih} color={reminderColor} />
       ))}
 
-      <IconButton 
-        className="mt-10 w-[90%] m-auto"
-        icon={<AddIcon />}
-      >
-        Send
-      </IconButton>
+      <div className="w-[90%] mt-10  m-auto">
+        <IconButton width="full" icon={<AddIcon />}>
+          Send
+        </IconButton>
+      </div>
     </Card>
   );
 };

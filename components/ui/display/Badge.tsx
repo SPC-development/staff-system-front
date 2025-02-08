@@ -1,6 +1,6 @@
-"use client";
-import { Colors, Variants } from "@/utils/types";
-import React from "react";
+'use client';
+import { Colors, Variants } from '@/utils/types';
+import React from 'react';
 
 interface BadgeProps {
   children: React.ReactNode;
@@ -10,15 +10,17 @@ interface BadgeProps {
   className?: string;
 }
 
-const Badge: React.FC<BadgeProps> = ({ 
-  children, 
+const Badge: React.FC<BadgeProps> = ({
+  children,
   bgColor = 'primary',
   textColor = 'primary',
   variant = 'light',
-  className = '' 
+  className = '',
 }) => {
   return (
-    <span className={`${className} text-${textColor}-default bg-${bgColor}-${variant} font-semibold rounded-default py-1 px-2 text-medium flex items-center`}>
+    <span
+      className={`text-${textColor}-default bg-${bgColor}-${variant} font-semibold rounded-default py-1 px-2 text-medium flex items-center ${className}`}
+    >
       {children}
     </span>
   );

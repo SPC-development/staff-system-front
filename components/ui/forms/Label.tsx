@@ -1,21 +1,18 @@
-'use client'; 
+'use client';
 
-import React from "react";
+import React, { ReactNode } from 'react';
 
 interface LabelProps {
   htmlFor: string;
-  text: string;
+  children: ReactNode;
   required?: boolean;
+  className?: string;
 }
 
-const Label: React.FC<LabelProps> = ({
-  htmlFor,
-  text,
-  required = false,
-}) => {
+const Label: React.FC<LabelProps> = ({ htmlFor, children, required = false, className = '' }) => {
   return (
-    <label htmlFor={htmlFor} className="font-inter text-secondary-dark mb-2 ml-1">
-      {text}
+    <label htmlFor={htmlFor} className={`font-inter text-secondary-dark mb-2 ${className}`}>
+      {children}
       {required && <span className="text-red-light ml-1">*</span>}
     </label>
   );

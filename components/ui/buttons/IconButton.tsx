@@ -1,34 +1,48 @@
-"use client";
-import { ReactNode } from "react";
-import { Colors, Variants } from "@/utils/types";
-import Button from "./Button";
+'use client';
 
-interface IconButtonProps {
-  children: ReactNode;
+import { ReactNode } from 'react';
+import Button, { ButtonProps } from './Button';
+
+interface IconButtonProps extends ButtonProps {
   icon: ReactNode;
-  color?: Colors;
-  variant?: Variants;
-  className?: string;
-  onClick?: () => void;
+  iconPosition?: 'right' | 'left';
 }
 
 const IconButton: React.FC<IconButtonProps> = ({
-  children,
+  children = <></>,
   icon,
-  color = 'primary',
-  variant = 'dark',
+  iconPosition = 'left',
+  width = 'fit',
+  bgColor = 'primary',
+  bgVariant = 'default',
+  textColor = 'white',
+  textSize = 'xl',
+  textWeight = 'medium',
+  borderColor = 'secondary',
+  borderWidth = 'none',
   className = '',
-  onClick = () => {},
-}) => {
-
+  onClick,
+  disabled = false,
+}: IconButtonProps) => {
   return (
     <Button
+      width={width}
+      bgColor={bgColor}
+      bgVariant={bgVariant}
+      textColor={textColor}
+      textSize={textSize}
+      textWeight={textWeight}
+      borderColor={borderColor}
+      borderWidth={borderWidth}
       onClick={onClick}
-      color={color}
-      variant={variant}
+      disabled={disabled}
       className={className}
     >
-        {icon} { children}
+      <div
+        className={`flex flex-row items-center justify-center gap-1 ${iconPosition == 'right' ? 'flex-row-reverse' : 'flex-row'}`}
+      >
+        {icon} {children}
+      </div>
     </Button>
   );
 };

@@ -6,9 +6,7 @@ interface TableHeadComponentProps {
   tableHeadData: ReactNode[];
 }
 
-export default function TableHeadComponent({
-  tableHeadData,
-}: TableHeadComponentProps) {
+export default function TableHeadComponent({ tableHeadData }: TableHeadComponentProps) {
   return (
     <TableHead>
       {/* displaying the head as a row */}

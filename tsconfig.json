@@ -19,7 +19,7 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"],
+      "@/*": ["./*"]
     }
   },
   "include": [
@@ -29,8 +29,9 @@
     ".next/types/**/*.ts",
     "app/layout.tsx",
     "app/page.tsx",
+    "components/**/*.jsx",
+    "utils/**/*.jsx",
+    "interfaces/**/*.jsx",
   ],
-  "exclude": ["node_modules"],
+  "exclude": ["node_modules"]
 }
-
-

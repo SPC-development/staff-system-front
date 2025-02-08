@@ -6,12 +6,12 @@ import UserMenu from './UserMenu';
 import NotificationsMenu from './NotificationsMenu';
 
 const Navbar = () => {
-	return (
-		<div className=" flex px-8  py-2 items-center justify-between w-full gap-1">
-			{/* left  */}
-			<p className=" font-bold text-xl w-1/4">Dashboard</p>
-			{/* search  */}
-			{/* <div className=" relative h-10 w-1/4">
+  return (
+    <div className=" flex px-8  py-2 items-center justify-between w-full gap-1">
+      {/* left  */}
+      <p className=" font-bold text-xl w-1/4">Dashboard</p>
+      {/* search  */}
+      {/* <div className=" relative h-10 w-1/4">
         <Image
           src={search}
           alt=""
@@ -26,16 +26,16 @@ const Navbar = () => {
         />
       </div> */}
 
-			{/* icons  */}
-			<div className=" flex gap-4 items-center justify-evenly w-2/4">
-				<div className="cursor-pointer">
-					<NotificationsMenu />
-				</div>
-				<UserMenu />
-				{/* <Image src={sun} alt="" className="cursor-pointer" /> */}
-			</div>
-		</div>
-	);
+      {/* icons  */}
+      <div className=" flex gap-4 items-center justify-evenly w-2/4">
+        <div className="cursor-pointer">
+          <NotificationsMenu />
+        </div>
+        <UserMenu />
+        {/* <Image src={sun} alt="" className="cursor-pointer" /> */}
+      </div>
+    </div>
+  );
 };
 
 export default Navbar;

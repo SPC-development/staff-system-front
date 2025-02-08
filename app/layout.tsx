@@ -15,18 +15,17 @@ export const metadata: Metadata = {
 };
 
 const RootLayout = async ({ children }: Readonly<{ children: ReactNode }>) => {
-
-	return (
-		<html lang="en">
-			<body className={`antialiased`}>
-				<AppRouterCacheProvider>
-					<ThemeProvider theme={theme}>
-						<Layout>{children}</Layout>
-					</ThemeProvider>
-				</AppRouterCacheProvider>
-			</body>
-		</html>
-	);
-}
+  return (
+    <html lang="en">
+      <body className={`antialiased`}>
+        <AppRouterCacheProvider>
+          <ThemeProvider theme={theme}>
+            <Layout>{children}</Layout>
+          </ThemeProvider>
+        </AppRouterCacheProvider>
+      </body>
+    </html>
+  );
+};
 
 export default RootLayout;

@@ -6,37 +6,39 @@ import { TextField } from '@mui/material';
 
 interface InputProps {
   id: string;
-  value: string;
   type: InputTypes;
-  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  value?: string;
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   required?: boolean;
-  label: string;
   placeholder?: string;
-  variant? : 'filled' | 'outlined';
-  error?: boolean 
+  variant?: 'filled' | 'outlined';
+  error?: boolean;
+  disabled?: boolean;
 }
 
 const TextInput: React.FC<InputProps> = ({
   id,
-  value,
   type,
-  onChange,
+  value = '',
+  onChange = () => {},
   required = false,
   placeholder = '',
-  variant = 'filled', 
+  variant = 'filled',
   error = false,
+  disabled = false,
 }) => {
-
   return (
     <TextField
       id={id}
-      value={value}
       type={type}
+      defaultValue={value}
       onChange={onChange}
       placeholder={placeholder}
       required={required}
       variant={variant}
       error={error}
+      fullWidth={true}
+      disabled={disabled}
     />
   );
 };

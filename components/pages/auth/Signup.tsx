@@ -1,26 +1,21 @@
-"use client";
+'use client';
 
-import React from "react";
+import React from 'react';
 
-import mouse1 from '@/public/images/login/mouse1.svg'
-import mouse2 from '@/public/images/login/mouse2.svg'
+import mouse1 from '@/public/images/login/mouse1.svg';
+import mouse2 from '@/public/images/login/mouse2.svg';
 
-
-import Image from "next/image";
-import Link from "next/link";
-import { H1 } from "@/components/ui/typography/Heading";
-import Text from "@/components/ui/typography/Text";
-import Button from "@/components/ui/buttons/Button";
-import { PATHS } from "@/utils/constants";
-import { FormRow, Label, TextInput } from "@/components/ui/forms";
+import Image from 'next/image';
+import Link from 'next/link';
+import { H1 } from '@/components/ui/typography/Heading';
+import Text from '@/components/ui/typography/Text';
+import Button from '@/components/ui/buttons/Button';
+import { FormRow, Label, TextInput } from '@/components/ui/forms';
+import { PATHS } from '@/utils/router.helper';
 const Signup = () => {
   return (
     <div className="relative w-full mx-auto bg-white-default rounded-3xl p-8 border border-primary-default max-w-md">
-      <Text
-        weight="normal"
-        size="lg"
-        className="absolute text-secondary-default top-4 right-5"
-      >
+      <Text weight="normal" size="lg" className="absolute text-secondary-default top-4 right-5">
         Welcome back
       </Text>
 
@@ -36,20 +31,26 @@ const Signup = () => {
         <div className="flex gap-6">
           {/* First Name */}
           <FormRow className="flex flex-col w-1/2">
-            <Label htmlFor="firstname">First Name <span className="text-red-light">*</span></Label>
+            <Label htmlFor="firstname">
+              First Name <span className="text-red-light">*</span>
+            </Label>
             <TextInput type="text" id="firstname" placeholder="First Name" required={true} />
           </FormRow>
 
           {/* Last Name */}
           <FormRow className="flex flex-col w-1/2">
-            <Label htmlFor="lastname">Last Name <span className="text-red-light">*</span></Label>
+            <Label htmlFor="lastname">
+              Last Name <span className="text-red-light">*</span>
+            </Label>
             <TextInput type="text" id="lastname" placeholder="Last Name" required={true} />
           </FormRow>
         </div>
 
         {/* Email */}
         <FormRow className="flex flex-col">
-          <Label htmlFor="email">Email <span className="text-red-light">*</span></Label>
+          <Label htmlFor="email">
+            Email <span className="text-red-light">*</span>
+          </Label>
           <TextInput type="email" id="email" placeholder="example@email.com" required={true} />
         </FormRow>
 
@@ -66,7 +67,9 @@ const Signup = () => {
 
           {/* Location */}
           <div className="flex flex-col flex-1 ">
-            <label className="block text-2xl font-medium text-secondary-dark">Location <span className="text-red-light">*</span></label>
+            <label className="block text-2xl font-medium text-secondary-dark">
+              Location <span className="text-red-light">*</span>
+            </label>
             <input
               type="text"
               required
@@ -78,7 +81,9 @@ const Signup = () => {
 
         {/* Password */}
         <div className="flex flex-col">
-          <label className="block text-2xl font-medium text-secondary-dark">Mobile Number <span className="text-red-light">*</span></label>
+          <label className="block text-2xl font-medium text-secondary-dark">
+            Mobile Number <span className="text-red-light">*</span>
+          </label>
           <input
             type="tel"
             required
@@ -88,17 +93,21 @@ const Signup = () => {
         </div>
 
         {/* Sign Up Button */}
-        <Button type="submit" className="mt-10">Sign Up</Button>
+        <div className="mt-10 w-full">
+          <Button type="submit" width="full">
+            Sign Up
+          </Button>
+        </div>
       </form>
 
       <Text size="2xl" className="absolute w-full left-0 text-center leading-4 text-secondary-dark -bottom-8">
-        have an account ?{" "}
+        have an account ?{' '}
         <Link href={PATHS.AUTH.LOGIN} className="text-primary-default hover:underline">
           Sign In
         </Link>
       </Text>
     </div>
   );
-}
+};
 
 export default Signup;

@@ -52,9 +52,7 @@ const AssignTask = () => {
   return (
     <div>
       <PageHeader title="Assign Tasks" addBackButton />
-      <h3 className="text-secondary-default mt-12 mb-8 text-3xl">
-        Assign Tasks To Project Employees
-      </h3>
+      <h3 className="text-secondary-default mt-12 mb-8 text-3xl">Assign Tasks To Project Employees</h3>
       <UserTasks name="Mohammed Altaweel" postion="UIUX Designer">
         <TableComponent tableHeadData={tableHeadData} tableData={tableData} />
       </UserTasks>

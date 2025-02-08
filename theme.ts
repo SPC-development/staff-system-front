@@ -1,10 +1,11 @@
 'use client';
+
 import { createTheme } from '@mui/material/styles';
 
 const theme = createTheme({
   palette: {
     white: {
-      main: "#FFFFFF",  
+      main: '#FFFFFF',
     },
     primary: {
       main: '#2fb896',
@@ -43,25 +44,24 @@ const theme = createTheme({
     },
 
     beige: {
-      default: "#EEE7CA",
+      default: '#EEE7CA',
     },
   },
   typography: {
     fontFamily: 'var(--font-roboto)',
   },
   weight: {
-    light: "300",
-    normal: "400",
-    medium: "500",
-    semibold: "600",
-    bold: "700",
-    extrabold: "800",
+    light: '300',
+    normal: '400',
+    medium: '500',
+    semibold: '600',
+    bold: '700',
+    extrabold: '800',
   },
   components: {
     MuiTabs: {
       styleOverrides: {
-        root: {
-        },
+        root: {},
         indicator: {
           display: 'none',
         },
@@ -87,14 +87,6 @@ const theme = createTheme({
         },
       },
     },
-    MuiTabPanel: {
-      styleOverrides: {
-        root: {
-          padding: 'unset',
-          paddingTop: '52px',
-        },
-      },
-    },
     MuiInput: {
       styleOverrides: {
         input: {
@@ -102,64 +94,134 @@ const theme = createTheme({
         },
       },
     },
-    MuiSelect: {
-      styleOverrides: {
-        root: {
-          '& .MuiOutlinedInput-notchedOutline': {
-            border: 'none',
-          },
-          '& .MuiInputBase-input': {
-            color: '#468585',
-          },
-        },
-      },
-    },
-    MuiMenuItem: {
-      styleOverrides: {
-        root: {
-          '&.Mui-disabled': {
-            color: '#bdbdbd',         // Couleur pour les éléments désactivés
-          },
-        },
-      },
-    },
+    
     MuiTextField: {
       defaultProps: {
         variant: 'outlined',
       },
       styleOverrides: {
         root: {
-          border: 'none',
-          backgroundColor: 'secondary.light', // Utilise une couleur de la palette
-          color: 'red',              // Couleur du texte
-          borderRadius: '12px',               // Coins arrondis
-          height: '48px',                     // Hauteur
-          paddingLeft: '14px',                // Padding interne
-          width: '100%',   
           '&:after': {
-            borderBottom: 'none', // Remove underline after focus
-          },                 // Largeur par défaut
+            borderBottom: 'none',
+          },
         },
       },
     },
-  },
-  MuiTelInput: {
-    styleOverrides: {
-      root: {
-        '& .MuiOutlinedInput-notchedOutline': {
+    MuiInputBase: {
+      styleOverrides: {
+        root: {
+          '&:hover': {
+            border: 'none',
+          },
+          '&:focused': {
+            border: 'none',
+          },
+        }
+      }
+    },
+    MuiFilledInput: {
+      styleOverrides: {
+        root: {
+          background: 'none',
           border: 'none',
-          outline: 'none',
+          '&.Mui-focused': {
+            border: 'none',
+            background: 'none',
+          },
+          '&.Mui-disabled': {
+            background: 'none',
+            '&:before': {
+              border: 'none',
+            },
+            '&:after': {
+              border: 'none',
+            }
+          },
+          '&:before': {
+            border: 'none',
+          },
+          '&:after': {
+            border: 'none',
+          },
+          '&:hover': {
+            border: 'none',
+            background: 'none',
+            '&:not(.Mui-disabled, .Mui-error)': {
+              '&:before': {
+                border: 'none',
+              },
+            },
+            '&:before': {
+              border: 'none',
+            },
+          },
+          '&:focused': {
+            border: 'none',
+          },
         },
-        '& .MuiInputBase-input': {
-          color: '#468585',
+        input: {
+          borderRadius: '12px',
+          padding: '10px 16px',
+          backgroundColor: 'rgba(248, 249, 250, 1)',
+          '&:after': {
+            border: 'none',
+          },
+          '&:before': {
+            border: 'none',
+          },
         },
+      }
+    },
+    MuiTelInput: {
+      styleOverrides: {
+        root: {
+          '& .MuiOutlinedInput-notchedOutline': {
+            border: 'none',
+            outline: 'none',
+          },
+          '& .MuiInputBase-input': {
+            color: '#468585',
+          },
+        }
+      }
+    },
+    MuiAvatar: {
+      styleOverrides: {
+        root: {
+          width: '45px',
+          height: '45px'
+        }
+      }
+    },
+    MuiAccordion: {
+      styleOverrides: {
+        root: {
+          border: '1px solid #6c757d',
+          borderRadius: '12px',
+          marginBottom: '16px',
+          padding: '18px 20px',
+          boxShadow: 'unset',
+          '&.Mui-expanded': {
+            border: '1px solid #2fb896',
+          }
+        },
+        
+      }
+    },
+    MuiAccordionSummary: {
+      styleOverrides: {
+        content: {
+          fontSize: '30px',
+          margin: 'unset',
+        }
       }
     },
     MuiTable: {
       styleOverrides: {
         root: {
           '& .MuiTableHead-root': {
-            backgroundColor: '#f8f9fa', // fix color !palete colors don't work
+            backgroundColor: '#f8f9fa',
+            color: '#000000',
 
             '& th:first-child' : {
               borderRadius: '12px 12px 12px 12px',
@@ -170,7 +232,7 @@ const theme = createTheme({
 
             '& .MuiTableCell-root': {
               padding: '10.5px 0 10.5px',
-              color: '#6c757d', // fix color !palete colors don't work
+              color: '#000000',
             }
           },
           '& .MuiTableCell-root': {
@@ -181,7 +243,7 @@ const theme = createTheme({
         }
       }
     }
-  }
+  },
 });
 
 export default theme;
