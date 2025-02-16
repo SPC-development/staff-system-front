@@ -39,6 +39,10 @@ const SideBar = () => {
           {/* <Image src={meetings} alt="" /> */}
           Meetings
         </Link>
+        <Link href={PATHS.PROJECT_ESTIMATE} className="flex gap-3">
+          {/* <Image src={projects} alt="" /> */}
+          Project Estimate
+        </Link>
       </div>
       <div className="flex items-center justify-center">
         <hr className="border-2 border-sky-200 shadow-lg rounded w-[80%]  " />

@@ -14,6 +14,7 @@ interface InputProps {
   variant?: 'filled' | 'outlined';
   error?: boolean;
   disabled?: boolean;
+  className?: string;
 }
 
 const TextInput: React.FC<InputProps> = ({
@@ -26,6 +27,7 @@ const TextInput: React.FC<InputProps> = ({
   variant = 'filled',
   error = false,
   disabled = false,
+  className,
 }) => {
   return (
     <TextField
@@ -39,6 +41,7 @@ const TextInput: React.FC<InputProps> = ({
       error={error}
       fullWidth={true}
       disabled={disabled}
+      className={className}
     />
   );
 };
