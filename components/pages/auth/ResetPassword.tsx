@@ -1,8 +1,8 @@
 'use client';
-import React from 'react';
-
+import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { useResetPasswordMutation } from '@/redux/services/authApi';
 import rpass from '@/public/images/password/rpass.svg';
-
 import Image from 'next/image';
 import Link from 'next/link';
 import { H1 } from '@/components/ui/typography/Heading';
@@ -12,6 +12,33 @@ import { FormRow, Label, TextInput } from '@/components/ui/forms';
 import { PATHS } from '@/utils/router.helper';
 
 const ResetPassword = () => {
+  const [formData, setFormData] = useState({
+    password: '',
+    confirmPassword: '',
+  });
+  const [error, setError] = useState('');
+  const router = useRouter();
+
+  const [resetPassword, { isLoading }] = useResetPasswordMutation();
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+
+    if (formData.password !== formData.confirmPassword) {
+      setError('Passwords do not match!');
+      return;
+    }
+
+    try {
+      const response = await resetPassword({
+        password: formData.password,
+      }).unwrap();
+      alert(response.message);
+      router.push('/login');
+    } catch {
+      setError('Failed to reset password. Please try again.');
+    }
+  };
   return (
     <div className="relative w-full mx-auto bg-white-default rounded-3xl p-8 border border-primary-default max-w-4xl">
       {/* Back */}
@@ -34,22 +61,39 @@ const ResetPassword = () => {
           </Text>
         </div>
 
-        <form className="w-full max-w-md">
+        <form className="w-full max-w-md" onSubmit={handleSubmit}>
           <FormRow className="flex flex-col">
             <Label htmlFor="reset-password">
               Reset password <span className="text-red-light">*</span>
             </Label>
-            <TextInput type="password" id="reset-password" placeholder="Password" required={true} />
+            <TextInput
+              type="password"
+              id="reset-password"
+              name="password"
+              value={formData.password}
+              onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+              placeholder="Password"
+              required={true}
+            />
           </FormRow>
           <FormRow className="flex flex-col">
             <Label htmlFor="confirm-password">
               Confirm password <span className="text-red-light">*</span>
             </Label>
-            <TextInput type="password" id="confirm-password" placeholder="Confirm Password" required={true} />
+            <TextInput
+              type="password"
+              id="confirm-password"
+              name="confirmPassword"
+              value={formData.confirmPassword}
+              onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
+              placeholder="Confirm Password"
+              required={true}
+            />
           </FormRow>
+          {error && <p className="text-red-light mt-2">{error}</p>}
           <div className="mt-10">
-            <Button type="submit" width="full">
-              LOG IN
+            <Button type="submit" width="full" disabled={isLoading}>
+              {isLoading ? 'Processing...' : 'LOG IN'}
             </Button>
           </div>
         </form>
