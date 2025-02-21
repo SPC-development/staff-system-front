@@ -1,31 +1,64 @@
 'use client';
-import React, { ReactNode } from 'react';
-import { Avatar } from '@mui/material';
+import React, { useMemo } from 'react';
 import IconButton from '@/components/ui/buttons/IconButton';
+import AddIcon from '@mui/icons-material/Add';
+import EditIcon from '@mui/icons-material/Edit';
+import DeleteIcon from '@mui/icons-material/Delete';
+import CardUser from '@/components/ui/display/CardUser';
+import Card from '@/components/ui/display/Card';
+import Table from '@/components/ui/display/Table';
+import { TASKS } from '@/mock/Tasks';
+import Task from '@/interfaces/Task';
 
-interface UserTaskProps {
-  children?: ReactNode;
-  name: string;
-  postion: string;
-}
-
-const UserTasks: React.FC<UserTaskProps> = ({ children, name, postion }) => {
-  return (
-    <div className="border-1 border-solid border-primary-default rounded-lg p-6 mb-9">
-      <div className="flex justify-between">
-        <div className="flex">
-          <Avatar src="/images/users/avatar.jpeg" />
-          <div className="ml-3">
-            <div>{postion}</div>
-            <div className="text-secondary-default">{name}</div>
+const UserTasks = () => {
+  const columns = useMemo(
+    () => [
+      {
+        header: 'NO. Task',
+        accessorKey: 'numero',
+      },
+      {
+        header: 'Task Name',
+        accessorKey: 'name',
+      },
+      {
+        header: 'Start Date',
+        accessorFn: (row: Task) => row.startDate.format('DD/MM/YYYY'),
+      },
+      {
+        header: 'End Date',
+        accessorFn: (row: Task) => row.endDate?.format('DD/MM/YYYY') ?? '',
+      },
+      {
+        id: 'actions',
+        size: 100,
+        header: '',
+        cell: (_: Task) => (
+          <div className="float-right">
+            <IconButton icon={<EditIcon />} bgColor="white" textColor="orange"></IconButton>
+            <IconButton icon={<DeleteIcon />} bgColor="white" textColor="red"></IconButton>
           </div>
-        </div>
-        <IconButton icon className="max-w-fit">
-          Add Task +
+        ),
+      },
+    ],
+    []
+  );
+
+  return (
+    <Card borderColor="primary" color="wight" className="py-6 px-6 mb-8 flex flex-col gap-12">
+      <div className="w-full flex justify-between">
+        <CardUser
+          avatar="/images/users/avatar.jpeg"
+          firstname="Mohammed"
+          lastname="Altaweel"
+          position="UIUX Designer"
+        />
+        <IconButton icon={<AddIcon />} className="max-w-fit">
+          Add Task
         </IconButton>
       </div>
-      {children}
-    </div>
+      <Table columns={columns} data={TASKS} />
+    </Card>
   );
 };
 

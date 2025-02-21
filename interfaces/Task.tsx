@@ -5,6 +5,7 @@ import Employee from './Employee';
 export interface Task {
   id: string;
   name: string;
+  numero: number;
   color?: string;
   startDate: Moment;
   endDate?: Moment;

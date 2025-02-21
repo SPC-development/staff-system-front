@@ -29,7 +29,7 @@ const TaskCard = ({
           </div>
           <div className="w-full flex items-center justify-between">
             <span className="text-secondary-default font-normal text-lg">End Date</span>
-            <span className="text-secondary-dark font-medium text-lg">{endDate.format('D MMMM')}</span>
+            <span className="text-secondary-dark font-medium text-lg">{endDate?.format('D MMMM')}</span>
           </div>
           <div className="w-full flex items-center justify-between">
             <span className="text-secondary-default font-normal text-lg">Completed</span>
