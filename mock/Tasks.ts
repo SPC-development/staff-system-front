@@ -5,8 +5,8 @@ export const TASKS: Task[] = [
   {
     id: '1',
     name: 'Sketch',
+    numero: 1,
     startDate: moment('01-01-2024'),
-    endDate: moment('01-10-2024'),
     status: 'completed',
     color: '#7EDAAD',
     attachments: ['exemple1.png', 'exemple2.png'],
@@ -15,6 +15,7 @@ export const TASKS: Task[] = [
   {
     id: '2',
     name: 'Wire Frame',
+    numero: 2,
     startDate: moment('01-01-2024'),
     endDate: moment('01-10-2024'),
     status: 'completed',
@@ -25,6 +26,7 @@ export const TASKS: Task[] = [
   {
     id: '3',
     name: 'UI Design',
+    numero: 3,
     startDate: moment('01-01-2024'),
     endDate: moment('01-10-2024'),
     status: 'in_progress',
@@ -35,6 +37,7 @@ export const TASKS: Task[] = [
   {
     id: '4',
     name: 'Prototype',
+    numero: 4,
     startDate: moment('01-01-2024'),
     endDate: moment('01-10-2024'),
     status: 'in_progress',

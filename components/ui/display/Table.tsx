@@ -1,4 +1,4 @@
-import { Table as TableMui, TableBody, TableContainer, TableHead, TableCell, TableRow } from '@mui/material';
+import { classNames } from '@/utils/utils';
 import { useReactTable, getCoreRowModel, flexRender, ColumnDef } from '@tanstack/react-table';
 
 interface TableProps {
@@ -14,30 +14,45 @@ const Table: React.FC<TableProps> = ({ columns, data }) => {
   });
 
   return (
-    <TableContainer>
-      <TableMui>
-        <TableHead>
-          {table.getHeaderGroups().map((headerGroup) => (
-            <TableRow key={headerGroup.id}>
-              {headerGroup.headers.map((header) => (
-                <TableCell colSpan={header.colSpan} key={header.column.id}>
-                  {flexRender(header.column.columnDef.header, header.getContext())}
-                </TableCell>
-              ))}
-            </TableRow>
-          ))}
-        </TableHead>
-        <TableBody>
-          {table.getRowModel().rows.map((row) => (
-            <TableRow key={row.id}>
-              {row.getVisibleCells().map((cell) => (
-                <TableCell key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</TableCell>
-              ))}
-            </TableRow>
-          ))}
-        </TableBody>
-      </TableMui>
-    </TableContainer>
+    <table>
+      <thead>
+        {table.getHeaderGroups().map((headerGroup) => (
+          <tr key={headerGroup.id}>
+            {headerGroup.headers.map((header, index) => (
+              <th
+                className={classNames(
+                  'bg-secondary-light py-4 px-6 text-start text-xl font-normal',
+                  index === 0 ? 'first:rounded-tl-lg' : '',
+                  index === headerGroup.headers.length - 1 ? 'last:rounded-tr-lg' : ''
+                )}
+                colSpan={header.colSpan}
+                key={header.column.id}
+              >
+                {flexRender(header.column.columnDef.header, header.getContext())}
+              </th>
+            ))}
+          </tr>
+        ))}
+      </thead>
+      <tbody>
+        {table.getRowModel().rows.map((row) => (
+          <tr key={row.id}>
+            {row.getVisibleCells().map((cell) => {
+              console.log(cell);
+
+              return (
+                <td
+                  key={cell.id}
+                  className="py-4 px-6 text-start text-xl font-normal border-b-1 border-x-secondary-light"
+                >
+                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                </td>
+              );
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 };
 
