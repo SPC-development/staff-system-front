@@ -1,12 +1,12 @@
 'use client';
-import Image from 'next/image';
 import { useState } from 'react';
 import Link from 'next/link';
 import { notifications } from '@/utils/constants';
+import NotificationCard from '../display/NotificationCard';
 
 const NotificationsMenu = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
-  const invite = 'invite';
+
   return (
     <div className="relative">
       <button onClick={() => setIsOpen(!isOpen)}>{/* <Image src={bell} alt="" width={40} height={40} /> */}</button>
@@ -25,28 +25,18 @@ const NotificationsMenu = () => {
             </Link>
           </div>
           <div>
-            <span className="p-4 my-2 text-secondary-100 ">Today</span>
+            <span className="p-4 my-2 text-secondary-100">Today</span>
             {notifications.map((notification) => (
-              <div
+              <NotificationCard
                 key={notification.id}
-                style={notification.isNew ? { backgroundColor: '#EAF6FF' } : { backgroundColor: '#F8F9FA' }}
-              >
-                <div className="flex items-start justify-evenly w-full p-4 gap-2">
-                  <Image src={'/employeesLayout/profile.svg'} alt="" width={32} height={32} />
-
-                  <p className="text-xs text-secondary-100 leading-3">
-                    <span className="text-black text-sm font-semibold">{notification.userName}</span> invited you to the
-                    project <span className="text-black text-sm font-semibold">{notification.companyName}</span>
-                  </p>
-                  <span className="text-[9px] text-sub-sub-gray-100">{notification.time}</span>
-                </div>
-                {notification.type === invite && (
-                  <div className=" mx-2 flex space-x-2 flex-row-reverse pb-2">
-                    <button className="text-white bg-blue-lighter  py-1 px-3 rounded-lg mx-8">Accept</button>
-                    <button className="text-red-base mx-8">Reject</button>
-                  </div>
-                )}
-              </div>
+                id={notification.id}
+                userName={notification.userName}
+                companyName={notification.companyName}
+                time={notification.time}
+                image={notification.image}
+                isNew={notification.isNew}
+                type={notification.type}
+              />
             ))}
           </div>
         </div>
