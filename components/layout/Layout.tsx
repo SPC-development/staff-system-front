@@ -20,7 +20,7 @@ export default function Layout({ children }: Readonly<{ children: ReactNode }>) 
   }
 
   return (
-    <div className="flex h-screen bg-secondary-light">
+    <div className="flex min-h-screen bg-secondary-light">
       <aside>
         <SideBar />
       </aside>
