@@ -1,6 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
+import { useForgetPassword } from './useForgetPassword';
+
 import fpass from '@/public/images/password/fpass.svg';
 import { H1 } from '@/components/ui/typography/Heading';
 import Text from '@/components/ui/typography/Text';
@@ -9,26 +11,10 @@ import Link from 'next/link';
 import Button from '@/components/ui/buttons/Button';
 import { Label, TextInput, FormRow } from '@/components/ui/forms';
 import { PATHS } from '@/utils/router.helper';
-import { useSendCodeMutation } from '@/redux/services/authApi';
-import { useRouter } from 'next/navigation';
 
 const ForgetPassword = () => {
-  const [email, setEmail] = useState('');
-  const [error, setError] = useState('');
-  const [sendCode, { isLoading }] = useSendCodeMutation();
-  const router = useRouter();
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError('');
+  const { email, setEmail, handleSubmit, isLoading, error } = useForgetPassword();
 
-    try {
-      await sendCode({ email }).unwrap();
-      alert('Check your email for reset code.');
-      router.push(PATHS.AUTH.RESET_PASS);
-    } catch {
-      setError('Failed to send reset code. Please try again.');
-    }
-  };
   return (
     <div className="relative w-full mx-auto bg-white-default rounded-3xl p-8 border border-primary-default max-w-4xl">
       {/* Back */}

@@ -1,10 +1,7 @@
 'use client';
 
 import React from 'react';
-import { useState } from 'react';
-import { useSignupMutation } from '@/redux/services/authApi';
-import { useDispatch } from 'react-redux';
-import { setUser } from '@/redux/slices/authSlice';
+import { useSignup } from './useSignup';
 
 import mouse1 from '@/public/images/login/mouse1.svg';
 import mouse2 from '@/public/images/login/mouse2.svg';
@@ -17,31 +14,8 @@ import Button from '@/components/ui/buttons/Button';
 import { FormRow, Label, TextInput } from '@/components/ui/forms';
 import { PATHS } from '@/utils/router.helper';
 const Signup = () => {
-  const dispatch = useDispatch();
-  const [signup, { isLoading, error }] = useSignupMutation();
+  const { formData, handleChange, handleSubmit, isLoading, error } = useSignup();
 
-  const [formData, setFormData] = useState({
-    firstName: '',
-    lastName: '',
-    email: '',
-    birthDate: '',
-    location: '',
-    mobileNumber: '',
-  });
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    try {
-      const response = await signup(formData).unwrap();
-      dispatch(setUser(response.user));
-      console.log('User signed up successfully:', response.user);
-    } catch (err) {
-      console.error('Signup failed:', err);
-    }
-  };
   return (
     <div className="relative w-full mx-auto bg-white-default rounded-3xl p-8 border border-primary-default max-w-md">
       <Text weight="normal" size="lg" className="absolute text-secondary-default top-4 right-5">
@@ -156,6 +130,7 @@ const Signup = () => {
         {error && (
           <Text className="text-red-500">{(error as any).data?.message || 'Signup failed. Please try again.'}</Text>
         )}
+       {/* { console.log(error)} */}
 
         {/* Sign Up Button */}
         <div className="mt-10 w-full">

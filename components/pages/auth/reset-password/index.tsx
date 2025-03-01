@@ -1,7 +1,8 @@
 'use client';
-import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { useResetPasswordMutation } from '@/redux/services/authApi';
+
+import React from 'react';
+import { useResetPassword } from './useResetPassword';
+
 import rpass from '@/public/images/password/rpass.svg';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -12,33 +13,8 @@ import { FormRow, Label, TextInput } from '@/components/ui/forms';
 import { PATHS } from '@/utils/router.helper';
 
 const ResetPassword = () => {
-  const [formData, setFormData] = useState({
-    password: '',
-    confirmPassword: '',
-  });
-  const [error, setError] = useState('');
-  const router = useRouter();
+  const { formData, setFormData, handleSubmit, isLoading, error } = useResetPassword();
 
-  const [resetPassword, { isLoading }] = useResetPasswordMutation();
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError('');
-
-    if (formData.password !== formData.confirmPassword) {
-      setError('Passwords do not match!');
-      return;
-    }
-
-    try {
-      const response = await resetPassword({
-        password: formData.password,
-      }).unwrap();
-      alert(response.message);
-      router.push('/login');
-    } catch {
-      setError('Failed to reset password. Please try again.');
-    }
-  };
   return (
     <div className="relative w-full mx-auto bg-white-default rounded-3xl p-8 border border-primary-default max-w-4xl">
       {/* Back */}

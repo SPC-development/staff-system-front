@@ -2,11 +2,12 @@
 
 import React, { ReactNode } from 'react';
 import { Provider } from 'react-redux';
-import { store } from '@/redux/store';
+import { makeStore} from '@/redux/store';
 import SideBar from '@/components/ui/navigation/Sidebar';
 import Navbar from '@/components/ui/navigation/Navbar';
 import { usePathname } from 'next/navigation';
 import { PATHS } from '@/utils/router.helper';
+import StoreProvider from '@/app/StoreProvider';
 
 export default function Layout({ children }: Readonly<{ children: ReactNode }>) {
   const pathname = usePathname();
@@ -18,20 +19,22 @@ export default function Layout({ children }: Readonly<{ children: ReactNode }>) 
   };
 
   if (isAuthPath()) {
-    return <Provider store={store}>{children}</Provider>;
+    return <StoreProvider>{children}</StoreProvider>;
   }
 
   return (
-    <Provider store={store}>
+    <StoreProvider >
       <div className="flex min-h-screen bg-secondary-light">
         <aside>
           <SideBar />
         </aside>
         <main className="flex-1 px-gap-17 pt-gap-13 pb-gap-72 w-full min-h-screen">
           <Navbar />
-          <div className="flex flex-col bg-white-default rounded-xl mt-7 px-8 pb-20">{children}</div>
+          <div className="flex flex-col bg-white-default rounded-xl mt-7 px-8 pb-20">
+            {children}
+          </div>
         </main>
       </div>
-    </Provider>
+    </StoreProvider>
   );
 }

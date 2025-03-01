@@ -5,6 +5,7 @@ import Layout from '@/components/layout/Layout';
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v13-appRouter';
 import { ThemeProvider } from '@mui/material';
 import theme from '@/theme';
+import StoreProvider from './StoreProvider';
 
 export const metadata: Metadata = {
   title: 'SPC',
@@ -20,7 +21,9 @@ const RootLayout = async ({ children }: Readonly<{ children: ReactNode }>) => {
       <body className={`antialiased`}>
         <AppRouterCacheProvider>
           <ThemeProvider theme={theme}>
-            <Layout>{children}</Layout>
+            <StoreProvider>
+              <Layout>{children}</Layout>
+            </StoreProvider>
           </ThemeProvider>
         </AppRouterCacheProvider>
       </body>

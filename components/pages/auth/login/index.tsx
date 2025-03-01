@@ -1,10 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { useDispatch } from 'react-redux';
-import { setUser } from '@/redux/slices/authSlice';
-import { useLoginMutation } from '@/redux/services/authApi';
+import React from 'react';
+import { useLogin } from './useLogin';
 
 import mouse1 from '@/public/images/login/mouse1.svg';
 import mouse2 from '@/public/images/login/mouse2.svg';
@@ -18,27 +15,7 @@ import { Label, TextInput, FormRow } from '@/components/ui/forms';
 import { PATHS } from '@/utils/router.helper';
 
 const Login = () => {
-  const dispatch = useDispatch();
-  const router = useRouter();
-  const [login, { isLoading, error }] = useLoginMutation();
-  const [formData, setFormData] = useState({
-    email: '',
-    password: '',
-  });
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData({ ...formData, [e.target.id]: e.target.value });
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    try {
-      const response = await login(formData).unwrap();
-      dispatch(setUser(response.user));
-      router.push('/dashboard');
-    } catch (err) {
-      console.error('Login failed:', err);
-    }
-  };
+  const { formData, setFormData, handleChange, handleSubmit, isLoading, error } = useLogin();
 
   return (
     <div className="relative w-full mx-auto bg-white-default rounded-3xl p-8 border border-primary-default max-w-md">
@@ -58,6 +35,8 @@ const Login = () => {
           <TextInput
             type="email"
             id="email"
+            name="email"
+            value={formData.email}
             placeholder="Enter Your Email Address"
             required={true}
             onChange={handleChange}
@@ -68,6 +47,8 @@ const Login = () => {
           <TextInput
             type="password"
             id="password"
+            name="password"
+            value={formData.password}
             placeholder="Enter Your Password"
             required={true}
             onChange={handleChange}
