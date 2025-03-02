@@ -1,9 +1,9 @@
-export interface Login {
+export interface Credentials {
   email: string;
   password: string;
 };
 
-export const initialLoginState: Login = {
+export const initialLoginState: Credentials = {
   email: '',
   password: '',
 };

@@ -1,8 +1,6 @@
 'use client';
 
 import React, { ReactNode } from 'react';
-import { Provider } from 'react-redux';
-import { makeStore} from '@/redux/store';
 import SideBar from '@/components/ui/navigation/Sidebar';
 import Navbar from '@/components/ui/navigation/Navbar';
 import { usePathname } from 'next/navigation';

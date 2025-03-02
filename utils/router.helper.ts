@@ -25,6 +25,9 @@ export const PATHS = {
   SETTINGS: '/settings',
   SUPPORT: '/support',
 };
+export const isAuthPage = (pathname: string): boolean => {
+  return pathname.startsWith(PATHS.AUTH.LOGIN) || pathname.startsWith(PATHS.AUTH.SIGNUP);
+};
 
 export function generateUrl(path: string, params: Record<string, string | number> = {}): string {
   if (!path) {

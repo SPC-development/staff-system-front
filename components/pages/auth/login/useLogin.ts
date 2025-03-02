@@ -2,14 +2,15 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { setUser } from '@/redux/features/auth/authSlice';
 import { useLoginMutation } from '@/redux/services/endPoints/userApi';
-import { Login, initialLoginState } from '@/interfaces/request/auth/Login';
+import { Credentials, initialLoginState } from '@/interfaces/request/auth/Login';
 import { useAppDispatch } from '@/redux/hooks';
 
 export const useLogin = () => {
   const dispatch = useAppDispatch();
   const router = useRouter();
   const [login, { isLoading, error }] = useLoginMutation();
-  const [formData, setFormData] = useState<Login>(initialLoginState);
+  const [formData, setFormData] = useState<Credentials>(initialLoginState);
+  const [errorMessage, setErrorMessage] = useState<string>('');
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.id]: e.target.value });
@@ -19,11 +20,12 @@ export const useLogin = () => {
     e.preventDefault();
     try {
       const response = await login(formData).unwrap();
-      dispatch(setUser(response.token));
+      dispatch(setUser(response.accessToken));
       router.push('/dashboard');
-    } catch (err) {
+    } catch (err: any) {
       console.error('Login failed:', err);
+      setErrorMessage(err?.data?.message || 'Login failed. Please try again.');
     }
   };
-  return { formData, setFormData, handleChange, handleSubmit, isLoading, error };
+  return { formData, setFormData, handleChange, handleSubmit, isLoading, error, errorMessage };
 };

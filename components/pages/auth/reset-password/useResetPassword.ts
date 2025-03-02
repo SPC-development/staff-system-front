@@ -8,6 +8,7 @@ export const useResetPassword = () => {
     confirmPassword: '',
   });
   const [error, setError] = useState('');
+  const [successMessage, setSuccessMessage] = useState<string>('');
   const router = useRouter();
 
   const [resetPassword, { isLoading }] = useResetPasswordMutation();
@@ -25,12 +26,17 @@ export const useResetPassword = () => {
       const response = await resetPassword({
         password: formData.password,
       }).unwrap();
-      alert(response.message);
+      setSuccessMessage(response.message);
+      setTimeout(() => {
       router.push('/login');
+      }, 5000)
+
+      alert("You will be automatically redirected to the login page in 5 seconds.");
+
     } catch {
       setError('Failed to reset password. Please try again.');
     }
   };
 
-  return { formData, setFormData, handleSubmit, isLoading, error };
+  return { formData, setFormData, handleSubmit, isLoading, error, successMessage};
 };

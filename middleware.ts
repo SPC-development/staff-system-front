@@ -1,18 +1,17 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { isAuthPage } from './utils/router.helper';
 
 export function middleware(req: NextRequest) {
-  const token = req.cookies.get('token')?.value;
+  const token = req.cookies.get('token')?.value.trim();
 
-  const isAuthPage =
-    req.nextUrl.pathname.startsWith('/login') ||
-    req.nextUrl.pathname.startsWith('/signup');
+  const authPage = isAuthPage(req.nextUrl.pathname);
 
-  if (!token && !isAuthPage) {
+  if (!token && !authPage) {
     return NextResponse.redirect(new URL('/login', req.url));
   }
 
-  if (token && isAuthPage) {
+  if (token && authPage) {
     return NextResponse.redirect(new URL('/dashboard', req.url));
   }
 

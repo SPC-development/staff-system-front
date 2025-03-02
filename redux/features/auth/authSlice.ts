@@ -3,12 +3,12 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { Auth } from '@/interfaces/response/auth/Auth';
 
 interface AuthState {
-  token: string | null;
+  accessToken: string | null;
   refreshToken: string | null;
 }
 
 const initialState: AuthState = {
-  token: null,
+  accessToken: null,
   refreshToken: null,
 };
 
@@ -17,14 +17,14 @@ const authSlice = createSlice({
   initialState,
   reducers: {
     setUser: (state, action: PayloadAction<Auth>) => {
-      state.token = action.payload.token;
+      state.accessToken = action.payload.accessToken;
       state.refreshToken = action.payload.refreshToken;
-      sessionStorage.setItem('token', action.payload.token);
+      sessionStorage.setItem('accessToken', action.payload.accessToken);
       sessionStorage.setItem('refreshToken', action.payload.refreshToken);
 
     },
     logout: (state) => {
-      state.token = null;
+      state.accessToken = null;
       state.refreshToken = null;
       sessionStorage.removeItem('token');
       sessionStorage.removeItem('refreshToken');

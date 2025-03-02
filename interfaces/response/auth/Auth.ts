@@ -1,5 +1,5 @@
 
 export interface Auth {
-  token: string;
+  accessToken: string;
   refreshToken: string;
 }
