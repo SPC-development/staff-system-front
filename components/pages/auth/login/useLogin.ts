@@ -20,7 +20,10 @@ export const useLogin = () => {
     e.preventDefault();
     try {
       const response = await login(formData).unwrap();
-      dispatch(setUser(response.accessToken));
+      dispatch(setUser({
+        accessToken: response.accessToken,
+        refreshToken: response.refreshToken
+      }));
       router.push('/dashboard');
     } catch (err: any) {
       console.error('Login failed:', err);

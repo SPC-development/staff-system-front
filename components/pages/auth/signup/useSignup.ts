@@ -20,8 +20,11 @@ export const useSignup = () => {
     e.preventDefault();
     try {
       const response = await signup(formData).unwrap();
-      dispatch(setUser(response.refreshToken));
-      console.log('User signed up successfully:', response.token);
+      dispatch(setUser({
+        accessToken: response.accessToken,
+        refreshToken: response.refreshToken
+      }));
+      console.log('User signed up successfully:', response.accessToken);
       setSuccessMessage('Signup successful! Welcome.');
     } catch (err) {
       console.log('signup failed:', err);
