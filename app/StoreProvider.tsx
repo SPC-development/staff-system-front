@@ -1,11 +1,15 @@
 'use client';
-import { useMemo } from 'react';
+
+import { persistor, store } from '@/redux/store';
 import { Provider } from 'react-redux';
-import { makeStore, AppStore } from '../redux/store';
+import { PersistGate } from 'redux-persist/integration/react';
 
 export default function StoreProvider({ children }: { children: React.ReactNode }) {
-  const store = useMemo<AppStore>(() => makeStore(), []);
-
-
-  return <Provider store={store}>{children}</Provider>;
+  return (
+    <Provider store={store}>
+      <PersistGate loading={null} persistor={persistor}>
+        {children}
+      </PersistGate>
+    </Provider>
+  );
 }

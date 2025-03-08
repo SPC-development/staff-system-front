@@ -1,14 +1,20 @@
 import { configureStore } from '@reduxjs/toolkit';
+import { backApi } from '@/redux/services/backApi';
+import { authMiddleware } from './middleware/authMiddleware';
 import rootReducer from './rootReducer';
-import { apiSlice } from './services/apiSlice';
+import { authApi } from './services/authApi';
+import { persistStore } from 'redux-persist';
 
-export const makeStore = () => {
-  return configureStore({
-    reducer: rootReducer,
-    middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(apiSlice.middleware),
-  });
-};
+export const store = configureStore({
+  reducer: rootReducer,
+  middleware: (getDefaultMiddleware) => getDefaultMiddleware({
+    serializableCheck: {
+      ignoredActions: ["persist/PERSIST", "persist/REHYDRATE"],
+    },
+  }).concat(backApi.middleware, authApi.middleware, authMiddleware),
+  devTools: process.env.NODE_ENV !== 'production',
+});
 
-export type AppStore = ReturnType<typeof makeStore>;
-export type RootState = ReturnType<AppStore['getState']>;
-export type AppDispatch = AppStore['dispatch'];
+export type RootState = ReturnType<typeof store.getState>;
+export type AppDispatch = typeof store.dispatch;
+export const persistor = persistStore(store);

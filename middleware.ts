@@ -1,23 +1,30 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { isAuthPage } from './utils/router.helper';
+import { isAuthPath, PATHS } from './utils/router.helper';
 
 export function middleware(req: NextRequest) {
-  const token = req.cookies.get('token')?.value.trim();
-
-  const authPage = isAuthPage(req.nextUrl.pathname);
-
-  if (!token && !authPage) {
-    return NextResponse.redirect(new URL('/login', req.url));
+  if (isAuthPath(req.nextUrl.pathname)) {
+    return NextResponse.next(); 
   }
+  const refreshToken = req.cookies.get("refreshToken")?.value.trim();
 
-  if (token && authPage) {
-    return NextResponse.redirect(new URL('/dashboard', req.url));
+  if (!refreshToken) {
+    const response = NextResponse.redirect(new URL(PATHS.AUTH.LOGIN, req.url));
+
+    response.cookies.set("targetPath", req.nextUrl.pathname, {
+      path: "/",
+      httpOnly: false,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "strict",
+    });
+
+    return response;
   }
 
   return NextResponse.next(); 
 }
 
 export const config = {
-  matcher: ['/dashboard/:path*', '/profile/:path*', '/settings/:path*', '/login', '/signup'],
+  matcher: ['/((?!_next/static|_next/image|api|images|favicon.ico).*)'],
 };
+

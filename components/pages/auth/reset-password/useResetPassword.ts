@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useResetPasswordMutation } from '@/redux/services/endPoints/userApi';
+import { useResetPasswordMutation } from '@/redux/services/endPoints/userEndPoints';
 
 export const useResetPassword = () => {
   const [formData, setFormData] = useState({
@@ -28,15 +28,14 @@ export const useResetPassword = () => {
       }).unwrap();
       setSuccessMessage(response.message);
       setTimeout(() => {
-      router.push('/login');
-      }, 5000)
+        router.push('/login');
+      }, 5000);
 
-      alert("You will be automatically redirected to the login page in 5 seconds.");
-
+      alert('You will be automatically redirected to the login page in 5 seconds.');
     } catch {
       setError('Failed to reset password. Please try again.');
     }
   };
 
-  return { formData, setFormData, handleSubmit, isLoading, error, successMessage};
+  return { formData, setFormData, handleSubmit, isLoading, error, successMessage };
 };

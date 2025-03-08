@@ -15,7 +15,7 @@ import { Label, TextInput, FormRow } from '@/components/ui/forms';
 import { PATHS } from '@/utils/router.helper';
 
 const Login = () => {
-  const { formData, setFormData, handleChange, handleSubmit, isLoading, error } = useLogin();
+  const { formData, handleChange, handleSubmit, isLoading, error } = useLogin();
 
   return (
     <div className="relative w-full mx-auto bg-white-default rounded-3xl p-8 border border-primary-default max-w-md">

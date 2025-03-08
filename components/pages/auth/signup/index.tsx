@@ -130,7 +130,7 @@ const Signup = () => {
         {error && (
           <Text className="text-red-500">{(error as any).data?.message || 'Signup failed. Please try again.'}</Text>
         )}
-       {/* { console.log(error)} */}
+        {/* { console.log(error)} */}
 
         {/* Sign Up Button */}
         <div className="mt-10 w-full">

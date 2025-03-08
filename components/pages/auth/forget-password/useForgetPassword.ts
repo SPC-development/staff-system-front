@@ -1,13 +1,12 @@
-import { useState } from "react";
-import { useSendCodeMutation } from '@/redux/services/endPoints/userApi';
-
+import { useState } from 'react';
+import { useSendCodeMutation } from '@/redux/services/endPoints/userEndPoints';
 
 export const useForgetPassword = () => {
   const [email, setEmail] = useState<string>('');
   const [error, setError] = useState<string>('');
   const [message, setMessage] = useState<string>('');
   const [sendCode, { isLoading }] = useSendCodeMutation();
-  
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
@@ -21,5 +20,4 @@ export const useForgetPassword = () => {
     }
   };
   return { email, setEmail, handleSubmit, isLoading, error, message };
-  
-}
+};
