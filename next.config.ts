@@ -8,6 +8,13 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  env: {
+    BACKEND_URL: process.env.BACKEND_URL,
+  },
+  reactStrictMode: true,
+  compiler: {
+    reactRemoveProperties: true,
+  }
 };
 
 export default nextConfig;

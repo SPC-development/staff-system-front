@@ -1,5 +1,8 @@
 'use client';
 
+import React from 'react';
+import { useForgetPassword } from './useForgetPassword';
+
 import fpass from '@/public/images/password/fpass.svg';
 import { H1 } from '@/components/ui/typography/Heading';
 import Text from '@/components/ui/typography/Text';
@@ -10,6 +13,8 @@ import { Label, TextInput, FormRow } from '@/components/ui/forms';
 import { PATHS } from '@/utils/router.helper';
 
 const ForgetPassword = () => {
+  const { email, setEmail, handleSubmit, isLoading, error } = useForgetPassword();
+
   return (
     <div className="relative w-full mx-auto bg-white-default rounded-3xl p-8 border border-primary-default max-w-4xl">
       {/* Back */}
@@ -31,14 +36,22 @@ const ForgetPassword = () => {
           </Text>
         </div>
 
-        <form className="w-full max-w-md">
+        <form className="w-full max-w-md" onSubmit={handleSubmit}>
           <FormRow className="mt-4">
             <Label htmlFor="email">Email</Label>
-            <TextInput type="email" id="email" placeholder="Enter Your Email Address" required={true} />
+            <TextInput
+              type="email"
+              id="email"
+              placeholder="Enter Your Email Address"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required={true}
+            />
           </FormRow>
+          {error && <p className="text-red-500">{error}</p>}
           <div className="mt-10">
-            <Button type="submit" width="full">
-              SEND CODE
+            <Button type="submit" width="full" disabled={isLoading}>
+              {isLoading ? 'Processing...' : 'SEND CODE'}
             </Button>
           </div>
         </form>
