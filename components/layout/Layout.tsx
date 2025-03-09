@@ -4,18 +4,12 @@ import React, { ReactNode } from 'react';
 import SideBar from '@/components/ui/navigation/Sidebar';
 import Navbar from '@/components/ui/navigation/Navbar';
 import { usePathname } from 'next/navigation';
-import { PATHS } from '@/utils/router.helper';
+import { isAuthPath } from '@/utils/router.helper';
 
 export default function Layout({ children }: Readonly<{ children: ReactNode }>) {
   const pathname = usePathname();
 
-  const isAuthPath = (): boolean => {
-    const authPaths = Object.values(PATHS.AUTH);
-
-    return authPaths.includes(pathname);
-  };
-
-  if (isAuthPath()) {
+  if (isAuthPath(pathname)) {
     return <>{children}</>;
   }
 
