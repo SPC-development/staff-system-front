@@ -5,7 +5,6 @@ import { Calendar as MyCalendar, momentLocalizer, Views } from 'react-big-calend
 import moment from 'moment';
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 import CalendarToolbar from './CalendarToulBar';
-import Meeting from '@/interfaces/Meeting';
 import MeetingModal from './MeetingModal';
 
 const localizer = momentLocalizer(moment); // or globalizeLocalizer
@@ -42,7 +41,7 @@ const MonthHeader = ({ label }: { label: string }) => {
   // Display uppercase day names in headers
   return <div className="font-light uppercase">{label}</div>;
 };
-const handleSave = (updatedMeeting: Meeting) => {
+const handleSave = () => {
   // const updatedMeetings = events.map((event) => (event.id === updatedEvent.id ? updatedEvent : event));
   // setEvents(updatedEvents);
 };

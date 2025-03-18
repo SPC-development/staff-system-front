@@ -32,7 +32,7 @@ const CardAlert: React.FC<CardAlertProps> = ({
   return (
     <div className="p-6">
       <div className="absolute right-4 top-4 cursor-pointer">
-        <ClearIcon className="text-red-default hover:text-green-500" onClick={onClose} />
+        <ClearIcon className="text-red-default hover:text-green-500cd" onClick={onClose} />
       </div>
       <Card
         borderColor={borderColor}
