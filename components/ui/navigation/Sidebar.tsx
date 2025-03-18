@@ -35,7 +35,7 @@ const SideBar = () => {
           {/* <Image src={support} alt="" /> */}
           Support
         </Link>
-        <Link href={PATHS.MEETINGS} className="flex gap-3">
+        <Link href={PATHS.MEETINGS.ROOT} className="flex gap-3">
           {/* <Image src={meetings} alt="" /> */}
           Meetings
         </Link>

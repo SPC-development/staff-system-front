@@ -3,7 +3,11 @@ export const PATHS = {
     ROOT: '/',
     NOTIFICATIONS: '/notifications',
   },
-  MEETINGS: '/meetings',
+  MEETINGS: {
+    ROOT: '/meetings',
+    CREATE: '/meetings/create',
+    DETAILS: '/meetings/[id]',
+  },
   NOTIFICATIONS: '/notifications',
   PROJECTS: {
     ROOT: '/projects',

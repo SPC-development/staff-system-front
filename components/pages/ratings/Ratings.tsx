@@ -9,7 +9,7 @@ import Accordion from '@/components/ui/display/Accordion';
 import Project from '@/interfaces/Project';
 import { PROJECTS } from '@/mock/Projects';
 import { Rating as RatingObject } from '@/interfaces/Rating';
-import Employee from '@/interfaces/Employee';
+import Employee from '@/interfaces/User';
 import { getEmployees } from '@/utils/project.helpers';
 import { RATINGS } from '@/mock/Ratings';
 import RatingItem from './RatingItem';

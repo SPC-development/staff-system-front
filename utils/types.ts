@@ -18,7 +18,7 @@ export type TextSize = 'xs' | 'sm' | 'base' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl
 
 export type ButtonTypes = 'button' | 'submit' | 'reset';
 
-export type InputTypes = 'text' | 'password' | 'email' | 'number' | 'date';
+export type InputTypes = 'text' | 'password' | 'email' | 'number' | 'date' | 'textarea' | 'url' | 'time';
 
 export type projectStatus = 'completed' | 'in_progress' | 'pending';
 

@@ -4,7 +4,7 @@ import { Avatar } from '@mui/material';
 import PageHeader from '@/components/ui/navigation/PageHeader';
 import { useEffect, useState } from 'react';
 import Project from '@/interfaces/Project';
-import Employee from '@/interfaces/Employee';
+import Employee from '@/interfaces/User';
 import { Rating } from '@/interfaces/Rating';
 import { PROJECTS } from '@/mock/Projects';
 import { EMPLOYEES } from '@/mock/EmployeeData';

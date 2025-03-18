@@ -1,24 +1,22 @@
 import React from 'react';
 import CalendarTodayOutlinedIcon from '@mui/icons-material/CalendarTodayOutlined';
-import { Colors } from '@/utils/types';
 import { Divider } from '@/components/ui/typography/Divider';
 
 type MeetingReminderProps = {
   title: string;
   wtih: string;
-  color: Colors;
 };
 
-const MeetingDetails: React.FC<MeetingReminderProps> = ({ title, wtih, color }) => {
+const MeetingDetails: React.FC<MeetingReminderProps> = ({ title, wtih }) => {
   return (
     <>
       <div className="w-full flex flex-row gap-2 pl-6 py-1">
-        <div className={`w-gap-12 h-gap-12 rounded-md flex justify-center items-center bg-${color}-light`}>
-          <CalendarTodayOutlinedIcon fontSize="inherit" className={`w-5 h-5 text-${color}-default`} />
+        <div className={`w-gap-12 h-gap-12 rounded-md flex justify-center items-center `}>
+          <CalendarTodayOutlinedIcon fontSize="inherit" className={`w-5 h-5 `} />
         </div>
         <div>
           <p className="font-inter text-medium text-secondary-dark">{`You have a meeting ${title}`}</p>
-          <p className={`text-base text-${color}-default`}>{wtih}</p>
+          <p className={`text-base `}>{wtih}</p>
         </div>
       </div>
       <Divider className="ml-3" />

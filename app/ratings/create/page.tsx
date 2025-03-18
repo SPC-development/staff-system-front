@@ -1,6 +1,6 @@
+import React, { Suspense }  from 'react';
 import RatingDetails from '@/components/pages/ratings/RatingDetails';
-import React from 'react';
 
-const RatingCreatePage = () => <RatingDetails mode="create" />;
+const RatingCreatePage = () => <Suspense ><RatingDetails mode="create" /></Suspense>;
 
 export default RatingCreatePage;

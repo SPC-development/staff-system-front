@@ -11,6 +11,10 @@ interface SelectInputProps {
   defaultValue?: string;
   value?: string;
   options: Array<{ value: string; label: string }>;
+  placeholderText?: string;
+  className?: string;
+  input?: React.ReactElement<any, any>;
+  disabled?: boolean;
 }
 
 const SelectInput: React.FC<SelectInputProps> = ({
@@ -21,6 +25,10 @@ const SelectInput: React.FC<SelectInputProps> = ({
   defaultValue = '',
   value = '',
   options,
+  placeholderText = '',
+  className = '',
+  input,
+  disabled = false,
 }) => {
   return (
     <Select
@@ -31,7 +39,18 @@ const SelectInput: React.FC<SelectInputProps> = ({
       fullWidth={fullWidth}
       defaultValue={defaultValue}
       value={value}
+      displayEmpty
+      className={className}
+      input={input}
+      disabled={disabled}
     >
+      {' '}
+      {/* Placeholder option */}
+      {value === '' && (
+        <MenuItem value="" disabled>
+          {placeholderText}
+        </MenuItem>
+      )}
       {options.map((option, index) => (
         <MenuItem key={index} value={option.value}>
           {option.label}
