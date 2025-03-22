@@ -73,7 +73,7 @@ const RatingDetails: React.FC<RatingFormProps> = ({ mode }) => {
         <Loader />
       ) : (
         <>
-          <PageHeader title={employee?.role} addBackButton={true} />
+          <PageHeader title={employee.role} addBackButton={true} />
 
           <div className="flex justify-between mt-7">
             <div className="flex gap-3 items-center w-1/4 mb-7">

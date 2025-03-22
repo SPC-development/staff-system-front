@@ -6,6 +6,7 @@ import { InputAdornment, TextField } from '@mui/material';
 
 interface InputProps {
   id: string;
+  name?: string;
   type: InputTypes;
   value?: string;
   className?: string;
@@ -24,6 +25,7 @@ interface InputProps {
 const TextInput: React.FC<InputProps> = ({
   id,
   type,
+  name,
   value = '',
   className = '',
   onChange = () => {},
@@ -41,7 +43,8 @@ const TextInput: React.FC<InputProps> = ({
   return (
     <TextField
       id={id}
-      type={!isMultiline ? type : undefined} // ✅ Prevents MUI error for textarea
+      name={name}
+      type={type}
       defaultValue={value}
       onChange={onChange}
       placeholder={placeholder}

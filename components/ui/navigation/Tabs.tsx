@@ -3,7 +3,7 @@ import { TabContext, TabList, TabPanel } from '@mui/lab';
 import { ReactNode, useState, ReactElement } from 'react';
 
 interface DynamicTabsProps {
-  tabs: { label: string; content: ReactNode; icon: ReactElement }[];
+  tabs: { label: string; content: ReactNode; icon?: ReactElement }[];
 }
 
 const DynamicTabs = ({ tabs }: DynamicTabsProps) => {
