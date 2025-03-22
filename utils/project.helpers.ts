@@ -1,4 +1,4 @@
-import Employee from '@/interfaces/Employee';
+import Employee from '@/interfaces/User';
 import Project from '@/interfaces/Project';
 
 export function getEmployees(project: Project): Employee[] {

@@ -1,0 +1,124 @@
+.rbc-time-view .rbc-allday-cell {
+  display: none !important;
+}
+.rbc-time-slot {
+  height: 50px; /* Adjust the height of each time slot */
+  overflow-y: visible !important; /* Prevent scroll in the slot */
+}
+/* Ensure the week view header and day cells have consistent width */
+.rbc-header {
+  display: flex;
+  justify-content: space-between; /* Ensure even space between the day headers */
+  width: 100%;
+}
+
+.rbc-header-cell {
+  flex: 1;
+  text-align: center;
+  padding: 10px 0; /* Adjust padding to make the header look better */
+}
+
+/* Ensuring the day columns are the same width as the header */
+.rbc-time-view .rbc-day-slot {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.rbc-day-bg {
+  flex: 1; /* Each day should take equal width */
+}
+
+.rbc-day {
+  padding: 10px; /* Adjust padding to align the days */
+}
+.rbc-calendar {
+  width: 100%;
+}
+
+.rbc-time-view {
+  width: 100%;
+  display: flex;
+}
+
+.rbc-time-slot {
+  flex: 1;
+}
+
+.rbc-day-slot {
+  flex: 1;
+  display: flex;
+}
+.rbc-header {
+  height: 50px; /* You can increase or decrease this value */
+}
+
+.rbc-day-bg {
+  height: 100%; /* Ensure day cells stretch to full height */
+}
+/* Remove any unwanted scrollbar */
+.rbc-time-view {
+  overflow-x: hidden;
+}
+
+/* Prevent horizontal scroll */
+.rbc-day-slot {
+  overflow-x: hidden;
+}
+/* .rbc-event-container > .rbc-event {
+      width: 120% !important;
+      position: absolute;
+      top: 0;
+      left: 8%;
+    } */
+.rbc-today {
+  background-color: transparent !important;
+}
+/* .rbc-header {
+      font-weight: lighter;
+    } */
+.rbc-timeslot-group {
+  font-weight: lighter;
+}
+/* Consistent background for all days */
+.rbc-day-bg {
+  background-color: #f0f8ff; /* Light background color */
+}
+/* Ensure off-range days have the same style as regular dates */
+.rbc-off-range-bg {
+  background: #f0f8ff !important;
+}
+.rbc-date-cell.rbc-now {
+  background: #f0f8ff !important;
+}
+.rbc-row-segment {
+  background: #f0f8ff !important;
+}
+.rbc-date-cell.rbc-now > .rbc-button-link {
+  font-weight: lighter !important;
+  background: #2fb896 !important;
+  border-radius: 50% !important; /* Makes the background circular */
+  padding: 2px 6px;
+}
+.rbc-button-link {
+  font-weight: lighter !important;
+}
+.rbc-month-view .rbc-month-row {
+  height: 120px !important; /* Make the day cells taller */
+}
+.rbc-current-time-indicator {
+  background-color: transparent !important;
+}
+.rbc-day-view .rbc-event {
+  width: 80px !important; /* Change the width of the event */
+}
+.rbc-month-view .rbc-day {
+  height: 120px; /* Adjust this value to make the day cells taller */
+}
+/* .rbc-month-view .rbc-calendar {
+      height: 100% !important;
+    } */
+
+.mui-18atm6w-MuiInputBase-root-MuiFilledInput-root {
+  padding: 0px !important;
+}

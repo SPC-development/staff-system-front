@@ -1,4 +1,4 @@
-import Employee from './Employee';
+import Employee from './User';
 import Project from './Project';
 
 export interface Rating {

@@ -6,7 +6,7 @@ WORKDIR /www
 
 # Copy package.json and install dependencies
 COPY package.json package-lock.json ./
-RUN npm install
+RUN npm install 
 
 # Copy the rest of the app
 COPY . .
