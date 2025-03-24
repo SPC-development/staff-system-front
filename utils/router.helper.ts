@@ -24,7 +24,7 @@ export const PATHS = {
   },
   SETTINGS: '/settings',
   SUPPORT: '/support',
-  PROJECT_ESTIMATE: '/project-estimate',
+  PROJECT_ESTIMATE: 'projects/estimate',
 };
 
 export function generateUrl(path: string, params: Record<string, string | number> = {}): string {
