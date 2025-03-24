@@ -5,7 +5,9 @@ import FormRow from '@/components/ui/forms/containers/FormRow';
 import FormLabel from '@/components/ui/forms/Label';
 import { SelectInput, TextInput } from '@/components/ui/forms';
 import { Divider } from '@/components/ui/typography/Divider';
+import Text from '@/components/ui/typography/Text';
 import useEstimate from './useEstimate';
+import Button from '@/components/ui/buttons/Button';
 
 const EstimateForm = () => {
   const {
@@ -73,28 +75,31 @@ const EstimateForm = () => {
           </div>
         </FormRow>
         <FormRow>
-          <button
+          <Button
+            width="full"
             onClick={calculateProfit}
             disabled={!totalPrice || !uaePrice || !localPrice}
-            className="w-full bg-primary-default disabled:bg-[#ADB5BD] text-white-default py-2 rounded cursor-pointer"
+            className=" disabled:bg-[#ADB5BD]"
           >
             CALCULATE
-          </button>
+          </Button>
         </FormRow>
       </div>
       <Divider className="my-4 min-w-full" />
       <FormRow className="mt-4 flex-row justify-between items-center flex w-3/4">
         <FormLabel htmlFor="net-profit">
-          <p className="text-dark-default text-xl font-bold">Net Profit:</p>
-          <p className="text-gray-500 text-lg">
+          <Text className="text-dark-default" size="xl" weight="bold">
+            Net Profit:
+          </Text>
+          <Text className="text-gray-500" size="lg">
             Net Profit After Deducting <span className="text-blue-dark font-bold">15%</span> And Dividing By{' '}
             <span className="text-blue-dark font-bold">2</span>
-          </p>
+          </Text>
         </FormLabel>
-        <p className="text-white-default text-center bg-primary-default p-2 rounded text-xl flex items-center">
+        <Text className="text-white-default text-center bg-primary-default p-2 rounded flex items-center" size="xl">
           <span>{netProfit.toFixed(2)}</span>
           {currency + '  '}
-        </p>
+        </Text>
       </FormRow>
     </div>
   );
