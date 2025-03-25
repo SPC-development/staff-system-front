@@ -22,6 +22,7 @@
     "@mui/material-nextjs": "^6.3.1",
     "@mui/x-charts": "^7.24.0",
     "@mui/x-date-pickers": "^7.25.0",
+    "@react-spring/web": "^9.7.5",
     "@reduxjs/toolkit": "^2.5.1",
     "@swc/core": "^1.10.8",
     "@tanstack/react-table": "^8.20.6",
@@ -41,6 +42,7 @@
     "yup": "^1.6.1"
   },
   "devDependencies": {
+    "@types/js-cookie": "^3.0.6",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
