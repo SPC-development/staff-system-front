@@ -12,7 +12,7 @@ export const authApi = createApi({
         url: '/api/auth/login',
         method: 'POST',
         body: credentials,
-        }),
+      }),
     }),
 
     refreshToken: builder.mutation<{ accessToken: string }, void>({
@@ -22,7 +22,15 @@ export const authApi = createApi({
         credentials: 'include',
       }),
     }),
+
+    logout: builder.mutation<void, void>({
+      query: () => ({
+        url: '/api/auth/logout',
+        method: 'POST',
+        credentials: 'include',
+      }),
+    }),
   }),
 });
 
-export const { useLoginMutation, useRefreshTokenMutation } = authApi;
+export const { useLoginMutation, useRefreshTokenMutation, useLogoutMutation } = authApi;
