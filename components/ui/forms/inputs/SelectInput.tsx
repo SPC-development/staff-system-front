@@ -10,7 +10,8 @@ interface SelectInputProps {
   fullWidth?: boolean;
   defaultValue?: string;
   value?: string;
-  options: Array<{ value: string; label: string }>;
+  options: Array<{ value: string; label: string; icon?: React.ReactNode }>;
+  className?: string;
 }
 
 const SelectInput: React.FC<SelectInputProps> = ({
@@ -21,6 +22,7 @@ const SelectInput: React.FC<SelectInputProps> = ({
   defaultValue = '',
   value = '',
   options,
+  className,
 }) => {
   return (
     <Select
@@ -31,10 +33,14 @@ const SelectInput: React.FC<SelectInputProps> = ({
       fullWidth={fullWidth}
       defaultValue={defaultValue}
       value={value}
+      className={className}
     >
       {options.map((option, index) => (
         <MenuItem key={index} value={option.value}>
-          {option.label}
+          <div className="flex items-center gap-2">
+            {option.icon}
+            {option.label}
+          </div>
         </MenuItem>
       ))}
     </Select>
