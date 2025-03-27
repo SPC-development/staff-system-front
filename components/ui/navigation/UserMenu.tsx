@@ -1,15 +1,15 @@
 'use client';
 import Image from 'next/image';
-import React, { useState } from 'react';
+import { useState } from 'react';
 // import admin from "@/public/employeesLayout/greenAdmin.svg";
 // import chevrondown from "@/public/chevron-down.png";
 // import setting from "@/public/employeesLayout/Setting.svg";
 // import logout from "@/public/employeesLayout/Logout.svg";
 import Ellipse from '@/public/images/users/avatar.jpeg';
-import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
-import SettingsIcon from '@mui/icons-material/Settings';
-import LogoutIcon from '@mui/icons-material/Logout';
 import { PATHS } from '@/utils/router.helper';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import LogoutIcon from '@mui/icons-material/Logout';
+import SettingsIcon from '@mui/icons-material/Settings';
 import { useRouter } from 'next/navigation';
 import { useLogout } from '@/components/pages/auth/logout/useLogout';
 

@@ -13,6 +13,7 @@ export interface Task {
   attachments?: Array<string>;
   notes?: string;
   employee?: Employee;
+  assignedTo?: string;
 }
 
 export default Task;
