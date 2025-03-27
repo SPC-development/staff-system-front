@@ -8,6 +8,8 @@ export const PATHS = {
     ROOT: '/projects',
     CREATE: '/projects/create',
     DETAILS: '/projects/[id]',
+    MEMBER_TASKS: '/projects/[id]/members/[memberId]',
+    ASSIGN_TASK: '/projects/[id]/members/[memberId]/assign',
   },
   AUTH: {
     LOGIN: '/login',
@@ -27,8 +29,7 @@ export const PATHS = {
 
 export function isAuthPath(pathname: string): boolean {
   return Object.values(PATHS.AUTH).includes(pathname);
-};
-
+}
 export function generateUrl(path: string, params: Record<string, string | number> = {}): string {
   if (!path) {
     throw new Error('Path must be provided');

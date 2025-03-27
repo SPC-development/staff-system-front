@@ -1,17 +1,16 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
-import React from 'react';
-import PageHeader from '@/components/ui/navigation/PageHeader';
 import CardMd from '@/components/ui/display/CardMd';
-import { STATUS_COLORS } from '@/utils/constants';
-import { H2 } from '@/components/ui/typography/Heading';
-import ProjectCard from '@/components/ui/display/ProjectCard';
 import ProgressBar from '@/components/ui/display/ProgressBar';
-import Link from 'next/link';
+import ProjectCard from '@/components/ui/display/ProjectCard';
+import PageHeader from '@/components/ui/navigation/PageHeader';
+import { H2 } from '@/components/ui/typography/Heading';
 import { PROJECTS } from '@/mock/Projects';
+import { STATUS_COLORS } from '@/utils/constants';
 import { getEmployees } from '@/utils/project.helpers';
 import { PATHS, generateUrl } from '@/utils/router.helper';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 const Projects = () => {
   const router = useRouter();

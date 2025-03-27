@@ -1,10 +1,10 @@
-import type { Metadata } from 'next';
-import React, { ReactNode } from 'react';
-import './globals.css';
 import Layout from '@/components/layout/Layout';
-import { AppRouterCacheProvider } from '@mui/material-nextjs/v13-appRouter';
-import { ThemeProvider } from '@mui/material';
 import theme from '@/theme';
+import { ThemeProvider } from '@mui/material';
+import { AppRouterCacheProvider } from '@mui/material-nextjs/v13-appRouter';
+import type { Metadata } from 'next';
+import { ReactNode } from 'react';
+import './globals.css';
 import StoreProvider from './StoreProvider';
 
 export const metadata: Metadata = {
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 const RootLayout = async ({ children }: Readonly<{ children: ReactNode }>) => {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className={`antialiased`}>
         <AppRouterCacheProvider>
           <ThemeProvider theme={theme}>
