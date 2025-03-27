@@ -25,6 +25,7 @@ export const PATHS = {
   },
   SETTINGS: '/settings',
   SUPPORT: '/support',
+  PROJECT_ESTIMATE: 'projects/estimate',
 };
 
 export function isAuthPath(pathname: string): boolean {

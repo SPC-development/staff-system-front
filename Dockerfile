@@ -6,6 +6,8 @@ WORKDIR /www
 
 # Copy package.json and install dependencies
 COPY package.json package-lock.json ./
+
+RUN npm install --arch=arm64 --platform=linuxmusl sharp
 RUN npm install
 
 # Copy the rest of the app
