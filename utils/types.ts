@@ -10,6 +10,8 @@ export type Colors =
   | 'beige'
   | 'yellow';
 
+export type ColorKey = 'purple' | 'blue' | 'green' | 'orange' | 'red';
+
 export type Variants = 'default' | 'dark' | 'light';
 
 export type FontWeight = 'light' | 'normal' | 'medium' | 'semibold' | 'bold';
