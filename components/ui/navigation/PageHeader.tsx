@@ -24,7 +24,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({ title, addBackButton = false, b
   const handleBack = () => {
     router.back();
   };
-  
+
   return (
     <div className="flex items-center justify-between gap-2 mt-10">
       <div className="flex items-center justify-between gap-4">

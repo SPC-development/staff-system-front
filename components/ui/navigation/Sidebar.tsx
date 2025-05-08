@@ -7,7 +7,7 @@ const SideBar = () => {
   return (
     <div className="bg-white-default rounded-r-lg shadow-[0_0_60px_-10px_#ddd] w-[273px] h-full">
       <div className="flex flex-col items-center py-8 ">
-        <Link href={PATHS.HOME.ROOT}/>
+        <Link href={PATHS.HOME.ROOT} />
       </div>
       <div className="pl-6 flex flex-col gap-10 pb-20">
         <Link href={PATHS.HOME.ROOT} className="flex gap-3">

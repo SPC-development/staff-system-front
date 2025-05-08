@@ -6,7 +6,7 @@ export const PATHS = {
   },
   MEETINGS: {
     TITLE: 'Meetings',
-    ROOT: '/meetings'
+    ROOT: '/meetings',
   },
   PROJECTS: {
     TITLE: 'Projects',
@@ -35,22 +35,22 @@ export const PATHS = {
     UPDATE: '/ratings/[id]',
   },
   SETTINGS: {
-    TITLE : 'Settings', 
-    ROOT:'/settings'
+    TITLE: 'Settings',
+    ROOT: '/settings',
   },
-  SUPPORT: {    
+  SUPPORT: {
     TITLE: 'Support',
-    ROOT:'/support'
+    ROOT: '/support',
   },
-  LOG_OUT: {    
+  LOG_OUT: {
     TITLE: 'Log Out',
-    ROOT:'/logout'
+    ROOT: '/logout',
   },
 };
 
 export function isAuthPath(pathname: string): boolean {
   return Object.values(PATHS.AUTH).includes(pathname);
-};
+}
 
 export function generateUrl(path: string, params: Record<string, string | number> = {}): string {
   if (!path) {

@@ -11,8 +11,8 @@ export const authApi = createApi({
       query: (credentials) => ({
         url: 'api/auth/login',
         method: 'POST',
-        body:credentials,
-        }),
+        body: credentials,
+      }),
     }),
 
     refreshToken: builder.mutation<{ accessToken: string }, void>({

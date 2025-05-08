@@ -1,10 +1,6 @@
 'use client';
 import Image from 'next/image';
 import React, { useState } from 'react';
-// import admin from "@/public/employeesLayout/greenAdmin.svg";
-// import chevrondown from "@/public/chevron-down.png";
-// import setting from "@/public/employeesLayout/Setting.svg";
-// import logout from "@/public/employeesLayout/Logout.svg";
 import Ellipse from '@/public/images/users/avatar.jpeg';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import SettingsIcon from '@mui/icons-material/Settings';
@@ -14,7 +10,7 @@ import { useRouter } from 'next/navigation';
 
 const UserMenu = () => {
   const router = useRouter();
-  const [isOpen, setIsOpen] = useState<Boolean>(false);
+  const [isOpen, setIsOpen] = useState<boolean>(false);
 
   return (
     <div className="relative">
@@ -44,7 +40,7 @@ const UserMenu = () => {
           <div className="py-2">
             <button
               className="flex items-center gap-3 my-2 text-secondary-dark"
-              onClick={() => router.push(PATHS.SETTINGS)}
+              onClick={() => router.push(PATHS.SETTINGS.ROOT)}
             >
               {/* <Image src={Ellipse} alt="" width={15} height={15} /> */}
               <SettingsIcon fontSize="small" />

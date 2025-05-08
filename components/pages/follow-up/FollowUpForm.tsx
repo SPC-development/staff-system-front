@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import React from 'react';
 import { TextInput, FormRow, Label, SelectInput, FileInput } from '@/components/ui/forms';
@@ -9,7 +9,8 @@ import { useFollowUpForm } from './useFollowUpForm';
 import { projectList } from '@/utils/constants';
 
 const FollowUpForm = () => {
-  const { register, handleSubmit, setValue, onSubmit, projectName, employeeName, subject, setFileName, fileName } = useFollowUpForm();
+  const { register, handleSubmit, setValue, onSubmit, projectName, employeeName, subject, setFileName, fileName } =
+    useFollowUpForm();
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
@@ -17,46 +18,46 @@ const FollowUpForm = () => {
         <FormRow className="w-full">
           <Label htmlFor="projectName">Project</Label>
           <SelectInput
-              id="rating"
-              options={projectList.map((project : string) => ({ label: project, value: project }))}
-              value={projectName}
-              onChange={(event: SelectChangeEvent) => {
-                const value = event.target.value as unknown as string;
-                setValue('projectName', value);
-              }}
-              />
+            id="rating"
+            options={projectList.map((project: string) => ({ label: project, value: project }))}
+            value={projectName}
+            onChange={(event: SelectChangeEvent) => {
+              const value = event.target.value as unknown as string;
+              setValue('projectName', value);
+            }}
+          />
         </FormRow>
         <FormRow className="w-full">
           <Label htmlFor="employeeName">Employee</Label>
           <SelectInput
-              id="rating"
-              options={projectList.map((name) => ({ label: name, value: name }))}
-              value={employeeName}
-              onChange={(event: SelectChangeEvent) => {
-                const value = event.target.value as unknown as string;
-                setValue('employeeName', value);
-              }}
-              />
+            id="rating"
+            options={projectList.map((name) => ({ label: name, value: name }))}
+            value={employeeName}
+            onChange={(event: SelectChangeEvent) => {
+              const value = event.target.value as unknown as string;
+              setValue('employeeName', value);
+            }}
+          />
         </FormRow>
       </div>
 
       <div className="flex w-full">
         <FormRow className="w-full">
           <Label htmlFor="email">The Subject</Label>
-          <TextInput 
+          <TextInput
             id="no-padding-input"
-            type="text"    
+            type="text"
             sx={{
-              "& .MuiInputBase-root": { p: 0 },
-            }}   
-            {...register('subject')} 
+              '& .MuiInputBase-root': { p: 0 },
+            }}
+            {...register('subject')}
             value={subject}
-            onChange={(event) => {  
+            onChange={(event) => {
               const value = event.target.value as string;
               setValue('subject', value);
             }}
-            multiline= {true}
-            placeholder='The Subject'
+            multiline={true}
+            placeholder="The Subject"
             rows={4}
           />
         </FormRow>

@@ -1,7 +1,7 @@
 import { BaseQueryFn, createApi, FetchArgs, fetchBaseQuery, FetchBaseQueryError } from '@reduxjs/toolkit/query/react';
 import { RootState } from '@/redux/store';
 import { authApi } from './authApi';
-import { Mutex } from "async-mutex";
+import { Mutex } from 'async-mutex';
 
 const mutex = new Mutex();
 
@@ -16,7 +16,11 @@ const baseQuery = fetchBaseQuery({
   },
 });
 
-const baseQueryWithReauth: BaseQueryFn<string | FetchArgs, unknown, FetchBaseQueryError> = async (args, api, extraOptions) => {
+const baseQueryWithReauth: BaseQueryFn<string | FetchArgs, unknown, FetchBaseQueryError> = async (
+  args,
+  api,
+  extraOptions
+) => {
   await mutex.waitForUnlock();
   let result = await baseQuery(args, api, extraOptions);
 
@@ -32,9 +36,8 @@ const baseQueryWithReauth: BaseQueryFn<string | FetchArgs, unknown, FetchBaseQue
       } finally {
         release();
       }
-      
     } else {
-      await mutex.waitForUnlock(); 
+      await mutex.waitForUnlock();
       result = await baseQuery(args, api, extraOptions);
     }
   }
