@@ -15,5 +15,9 @@ export const authMiddleware: Middleware = (store) => (next) => async (action) =>
     store.dispatch(logout());
   }
 
+  if (authApi.endpoints.logout.matchFulfilled(action)) {
+    store.dispatch(logout());
+  }
+
   return next(action);
 };

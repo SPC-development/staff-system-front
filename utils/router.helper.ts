@@ -46,6 +46,10 @@ export const PATHS = {
     TITLE: 'Log Out',
     ROOT: '/logout',
   },
+  PROJECT_ESTIMATE: {
+    TITLE: 'Project Estimate',
+    ROOT: 'projects/estimate',
+  },
 };
 
 export function isAuthPath(pathname: string): boolean {

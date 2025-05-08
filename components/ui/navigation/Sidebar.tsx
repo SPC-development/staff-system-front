@@ -1,44 +1,90 @@
 'use client';
 import React from 'react';
+import HomeIcon from '@mui/icons-material/Home';
+import ReviewsIcon from '@mui/icons-material/Reviews';
+import SupportAgentSharpIcon from '@mui/icons-material/SupportAgentSharp';
+import PeopleOutlineSharpIcon from '@mui/icons-material/PeopleOutlineSharp';
+import SettingsIcon from '@mui/icons-material/Settings';
 import Link from 'next/link';
 import { PATHS } from '@/utils/router.helper';
+import { useLogout } from '@/components/pages/auth/logout/useLogout';
+import LogoutIcon from '@mui/icons-material/Logout';
+import TopicSharpIcon from '@mui/icons-material/TopicSharp';
+import { usePathname } from 'next/navigation';
+import Image from 'next/image';
+import logo from '/public/images/logo.svg';
 
 const SideBar = () => {
+  const { logout } = useLogout();
+  const pathname = usePathname();
+
+  const handleLogout = () => {
+    logout();
+  };
+
   return (
-    <div className="bg-white-default rounded-r-lg shadow-[0_0_60px_-10px_#ddd] w-[273px] h-full">
-      <div className="flex flex-col items-center py-8 ">
-        <Link href={PATHS.HOME.ROOT} />
-      </div>
-      <div className="pl-6 flex flex-col gap-10 pb-20">
-        <Link href={PATHS.HOME.ROOT} className="flex gap-3">
+    <div className="relative bg-white-default rounded-r-lg shadow-[0_0_60px_-10px_#ddd] w-[273px] h-full">
+      <Link href={PATHS.HOME.ROOT} className="">
+        <span className="overflow-hidden w-20 h-20 rounded-full ">
+          <Image src={logo} alt="logo" width={0} height={0} className="w-full h-auto absolute " />
+        </span>
+      </Link>
+      <div className="pl-6 flex flex-col gap-10 -mt-10 pt-[215px] pb-20">
+        <Link
+          href={PATHS.HOME.ROOT}
+          className={`flex gap-3 items-center  ${pathname === PATHS.HOME.ROOT ? 'text-primary-default' : 'text-secondary-default'}`}
+        >
+          <HomeIcon fontSize="medium" />
           {PATHS.HOME.TITLE}
         </Link>
-        <Link href={PATHS.PROJECTS.ROOT} className="flex gap-3">
+        <Link
+          href={PATHS.PROJECTS.ROOT}
+          className={`flex gap-3 items-center  ${pathname.startsWith(PATHS.PROJECTS.ROOT) ? 'text-primary-default' : 'text-secondary-default'}`}
+        >
+          <TopicSharpIcon fontSize="medium" />
           {PATHS.PROJECTS.TITLE}
         </Link>
-        <Link href={PATHS.FOLLOW_UP.ROOT} className="flex gap-3">
-          {PATHS.FOLLOW_UP.TITLE}
-        </Link>
-        <Link href={PATHS.RATINGS.ROOT} className="flex gap-3">
+        <Link
+          href={PATHS.RATINGS.ROOT}
+          className={`flex gap-3 items-center  ${pathname.startsWith(PATHS.RATINGS.ROOT) ? 'text-primary-default' : 'text-secondary-default'}`}
+        >
+          <ReviewsIcon fontSize="medium" />
           {PATHS.RATINGS.TITLE}
         </Link>
-        <Link href={PATHS.SUPPORT.ROOT} className="flex gap-3">
+        <Link
+          href={PATHS.SUPPORT.ROOT}
+          className={`flex gap-3 items-center  ${pathname === PATHS.SUPPORT.ROOT ? 'text-primary-default' : 'text-secondary-default'}`}
+        >
+          <SupportAgentSharpIcon fontSize="medium" />
           {PATHS.SUPPORT.TITLE}
         </Link>
-        <Link href={PATHS.MEETINGS.ROOT} className="flex gap-3">
+        <Link
+          href={PATHS.MEETINGS.ROOT}
+          className={`flex gap-3 items-center  ${pathname === PATHS.MEETINGS.ROOT ? 'text-primary-default' : 'text-secondary-default'}`}
+        >
+          <PeopleOutlineSharpIcon fontSize="medium" />
           {PATHS.MEETINGS.TITLE}
+        </Link>
+        <Link href={PATHS.PROJECT_ESTIMATE.ROOT} className="flex gap-3">
+          {/* <Image src={projects} alt="" /> */}
+          {PATHS.PROJECT_ESTIMATE.TITLE}
         </Link>
       </div>
       <div className="flex items-center justify-center">
         <hr className="border-2 border-sky-200 shadow-lg rounded w-[80%]  " />
       </div>
       <div className="pl-6 flex flex-col gap-6 pt-6">
-        <Link href={PATHS.SETTINGS.ROOT} className="flex gap-3">
+        <Link
+          href={PATHS.SETTINGS.ROOT}
+          className={`flex gap-3 items-center  ${pathname === PATHS.SETTINGS.ROOT ? 'text-primary-default' : 'text-secondary-default'}`}
+        >
+          <SettingsIcon fontSize="medium" />
           {PATHS.SETTINGS.TITLE}
         </Link>
-        <Link href={PATHS.LOG_OUT.ROOT} className="flex gap-3">
-          <p className="text-red-700">{PATHS.LOG_OUT.TITLE}</p>
-        </Link>
+        <div className="flex gap-3 items-center text-red-700 cursor-pointer" onClick={handleLogout}>
+          <LogoutIcon fontSize="medium" />
+          <p>{PATHS.LOG_OUT.TITLE}</p>
+        </div>
       </div>
     </div>
   );

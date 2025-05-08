@@ -7,10 +7,12 @@ import SettingsIcon from '@mui/icons-material/Settings';
 import LogoutIcon from '@mui/icons-material/Logout';
 import { PATHS } from '@/utils/router.helper';
 import { useRouter } from 'next/navigation';
+import { useLogout } from '@/components/pages/auth/logout/useLogout';
 
 const UserMenu = () => {
   const router = useRouter();
   const [isOpen, setIsOpen] = useState<boolean>(false);
+  const { logout } = useLogout();
 
   return (
     <div className="relative">
@@ -46,7 +48,7 @@ const UserMenu = () => {
               <SettingsIcon fontSize="small" />
               <h1 className="text-14 font-medium">Settings</h1>
             </button>
-            <button className="flex items-center gap-3 text-red-light">
+            <button className="flex items-center gap-3 text-red-light" onClick={() => logout()}>
               {/* <Image src={Ellipse} alt="" width={15} height={15} /> */}
               <LogoutIcon fontSize="small" />
               <h1 className="text-14 font-medium">Logout</h1>

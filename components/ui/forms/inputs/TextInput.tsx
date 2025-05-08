@@ -18,6 +18,7 @@ interface InputProps {
   multiline?: boolean;
   rows?: number;
   sx?: any;
+  className?: string;
 }
 
 const TextInput: React.FC<InputProps> = ({
@@ -34,6 +35,7 @@ const TextInput: React.FC<InputProps> = ({
   multiline = false,
   rows = 1,
   sx = {},
+  className,
 }) => {
   return (
     <TextField
@@ -51,6 +53,7 @@ const TextInput: React.FC<InputProps> = ({
       multiline={multiline}
       rows={multiline ? rows : undefined}
       sx={sx}
+      className={className}
     />
   );
 };
