@@ -37,7 +37,7 @@ export async function POST(request: NextRequest) {
     });
 
     return response;
-  } catch {
+  } catch(error) {
     return Response.json({ message: 'Erreur serveur' }, { status: 500 });
   }
 }

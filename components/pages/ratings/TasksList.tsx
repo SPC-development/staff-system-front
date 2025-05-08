@@ -27,7 +27,9 @@ const TasksList = () => {
   );
 
   useEffect(() => {
-    setTasks(TASKS);
+    if (typeof window !== 'undefined') {
+      setTasks(TASKS);
+    }
   }, []);
 
   return <Table columns={columns} data={tasks} />;

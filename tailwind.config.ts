@@ -118,7 +118,7 @@ const config: Config = {
 
         purple: {
           default: '#9747FF',
-          light: '6F58E940',
+          light: '#6F58E940',
         },
 
         orange: {

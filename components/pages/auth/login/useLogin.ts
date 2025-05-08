@@ -12,7 +12,6 @@ export const useLogin = () => {
   const [formData, setFormData] = useState<Credentials>(initialLoginState);
   const [errorMessage, setErrorMessage] = useState<string>('');
   const [target, setTarget] = useState<string>('');
-
   useEffect(() => {
     const storedTarget = Cookies.get('targetPath');
     if (storedTarget) {

@@ -16,11 +16,11 @@ import { PATHS } from '@/utils/router.helper';
 
 const Login = () => {
   const { formData, handleChange, handleSubmit, isLoading, error } = useLogin();
-
+console.log('test',formData)
   return (
     <div className="relative w-full mx-auto bg-white-default rounded-3xl p-8 border border-primary-default max-w-md">
       <Text weight="normal" size="lg" className="absolute text-secondary-default top-4 right-5">
-        Welcome back
+        Welcome backdd
       </Text>
       <Image src={mouse1} width={110} height={100} alt="login Icons" className="absolute -top-11 -left-16" />
       <Image src={mouse2} width={110} height={100} alt="login Icons" className="absolute -bottom-7 -right-14" />

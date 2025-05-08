@@ -31,38 +31,39 @@ const RatingDetails: React.FC<RatingFormProps> = ({ mode }) => {
   const [rating, setRating] = useState<Rating | null>(null);
 
   useEffect(() => {
-    try {
-      if (mode === 'create') {
-        const project = PROJECTS.find((project) => searchParams.get('projectId') === project.id) ?? null;
-        const employee = EMPLOYEES.find((employee) => searchParams.get('employeeId') === employee.id) ?? null;
+    if (typeof window !== 'undefined') {
+      try {
+        if (mode === 'create') {
+          const project = PROJECTS.find((project) => searchParams.get('projectId') === project.id) ?? null;
+          const employee = EMPLOYEES.find((employee) => searchParams.get('employeeId') === employee.id) ?? null;
 
-        if (project === null || employee === null) {
-          router.replace(PATHS.RATINGS.ROOT);
-          return;
+          if (project === null || employee === null) {
+            router.replace(PATHS.RATINGS.ROOT);
+            return;
+          }
+
+          setProject(project);
+          setEmployee(employee);
+          setRating({
+            employee: employee,
+            project: project,
+          });
+        } else {
+          const rating = RATINGS.find((rating) => params.id === rating.id) ?? null;
+          if (rating === null) {
+            router.replace(PATHS.RATINGS.ROOT);
+            return;
+          }
+
+          setRating(rating);
+          setProject(rating.project);
+          setEmployee(rating.employee);
         }
-
-        setProject(project);
-        setEmployee(employee);
-        setRating({
-          employee: employee,
-          project: project,
-        });
-      } else {
-        const rating = RATINGS.find((rating) => params.id === rating.id) ?? null;
-        if (rating === null) {
-          router.replace(PATHS.RATINGS.ROOT);
-          return;
-        }
-
-        setRating(rating);
-        setProject(rating.project);
-        setEmployee(rating.employee);
+      } catch (error) {
+        console.log(error);
       }
-    } catch (error) {
-      console.log(error);
     }
   }, [mode, params, searchParams, router]);
-
   const handleSaveRating = (value: number) => {
     console.log('Saving rating:', value);
   };
