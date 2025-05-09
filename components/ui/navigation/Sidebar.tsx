@@ -45,7 +45,7 @@ const SideBar = () => {
           <TopicSharpIcon fontSize="medium" />
           {PATHS.PROJECTS.TITLE}
         </Link>
-          <Link
+        <Link
           href={PATHS.FOLLOW_UP.ROOT}
           className={`flex gap-3 items-center  ${pathname.startsWith(PATHS.FOLLOW_UP.ROOT) ? 'text-primary-default' : 'text-secondary-default'}`}
         >
