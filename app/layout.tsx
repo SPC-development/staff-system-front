@@ -16,7 +16,6 @@ export const metadata: Metadata = {
 };
 
 const RootLayout = async ({ children }: Readonly<{ children: ReactNode }>) => {
-  console.log('RootLayout');
   return (
     <html lang="en">
       <body className={`antialiased`}>

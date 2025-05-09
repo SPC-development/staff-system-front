@@ -19,7 +19,7 @@ const Signup = () => {
   return (
     <div className="relative w-full mx-auto bg-white-default rounded-3xl p-8 border border-primary-default max-w-md">
       <Text weight="normal" size="lg" className="absolute text-secondary-default top-4 right-5">
-        Welcome backss
+        Welcome back
       </Text>
 
       <Image src={mouse1} width={125} height={100} alt="login Icons" className="absolute -top-[3.25rem] -left-16" />

@@ -16,7 +16,6 @@ import { PATHS } from '@/utils/router.helper';
 
 const Login = () => {
   const { formData, handleChange, handleSubmit, isLoading, error } = useLogin();
-  console.log('test', formData);
   return (
     <div className="relative w-full mx-auto bg-white-default rounded-3xl p-8 border border-primary-default max-w-md">
       <Text weight="normal" size="lg" className="absolute text-secondary-default top-4 right-5">

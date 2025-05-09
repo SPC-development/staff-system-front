@@ -10,6 +10,7 @@ import { PATHS } from '@/utils/router.helper';
 import { useLogout } from '@/components/pages/auth/logout/useLogout';
 import LogoutIcon from '@mui/icons-material/Logout';
 import TopicSharpIcon from '@mui/icons-material/TopicSharp';
+import ConnectWithoutContactIcon from '@mui/icons-material/ConnectWithoutContact';
 import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import logo from '/public/images/logo.svg';
@@ -43,6 +44,13 @@ const SideBar = () => {
         >
           <TopicSharpIcon fontSize="medium" />
           {PATHS.PROJECTS.TITLE}
+        </Link>
+          <Link
+          href={PATHS.FOLLOW_UP.ROOT}
+          className={`flex gap-3 items-center  ${pathname.startsWith(PATHS.FOLLOW_UP.ROOT) ? 'text-primary-default' : 'text-secondary-default'}`}
+        >
+          <ConnectWithoutContactIcon fontSize="medium" />
+          {PATHS.FOLLOW_UP.TITLE}
         </Link>
         <Link
           href={PATHS.RATINGS.ROOT}
