@@ -7,11 +7,12 @@ import { persistStore } from 'redux-persist';
 
 export const store = configureStore({
   reducer: rootReducer,
-  middleware: (getDefaultMiddleware) => getDefaultMiddleware({
-    serializableCheck: {
-      ignoredActions: ["persist/PERSIST", "persist/REHYDRATE"],
-    },
-  }).concat(backApi.middleware, authApi.middleware, authMiddleware),
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware({
+      serializableCheck: {
+        ignoredActions: ['persist/PERSIST', 'persist/REHYDRATE'],
+      },
+    }).concat(backApi.middleware, authApi.middleware, authMiddleware),
   devTools: process.env.NODE_ENV !== 'production',
 });
 

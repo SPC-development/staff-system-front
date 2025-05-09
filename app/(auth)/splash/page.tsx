@@ -51,20 +51,22 @@ const SplashPage: React.FC = () => {
   };
 
   useEffect(() => {
-    setTimeout(() => setOpacity(1), 200);
+    if (typeof window !== 'undefined') {
+      setTimeout(() => setOpacity(1), 200);
 
-    const interval = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(interval);
-          setTimeout(scrollToContent, 200);
-          return 100;
-        }
-        return prev + 2;
-      });
-    }, 20);
+      const interval = setInterval(() => {
+        setProgress((prev) => {
+          if (prev >= 100) {
+            clearInterval(interval);
+            setTimeout(scrollToContent, 200);
+            return 100;
+          }
+          return prev + 2;
+        });
+      }, 20);
 
-    return () => clearInterval(interval);
+      return () => clearInterval(interval);
+    }
   }, []);
 
   return (

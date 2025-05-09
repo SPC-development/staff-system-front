@@ -7,14 +7,17 @@ import { TextField } from '@mui/material';
 interface InputProps {
   id: string;
   name?: string;
-  type: InputTypes;
+  type?: InputTypes;
   value?: string;
-  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  onChange?: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
   required?: boolean;
   placeholder?: string;
   variant?: 'filled' | 'outlined';
   error?: boolean;
   disabled?: boolean;
+  multiline?: boolean;
+  rows?: number;
+  sx?: any;
   className?: string;
 }
 
@@ -29,21 +32,27 @@ const TextInput: React.FC<InputProps> = ({
   variant = 'filled',
   error = false,
   disabled = false,
+  multiline = false,
+  rows = 1,
+  sx = {},
   className,
 }) => {
   return (
     <TextField
       id={id}
       name={name}
-      type={type}
-      defaultValue={value}
+      {...(!multiline && { type })}
+      value={value}
       onChange={onChange}
       placeholder={placeholder}
       required={required}
       variant={variant}
       error={error}
-      fullWidth={true}
+      fullWidth
       disabled={disabled}
+      multiline={multiline}
+      rows={multiline ? rows : undefined}
+      sx={sx}
       className={className}
     />
   );

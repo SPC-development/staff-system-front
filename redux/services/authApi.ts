@@ -9,7 +9,7 @@ export const authApi = createApi({
   endpoints: (builder) => ({
     login: builder.mutation<{ accessToken: string }, Credentials>({
       query: (credentials) => ({
-        url: '/api/auth/login',
+        url: 'api/auth/login',
         method: 'POST',
         body: credentials,
       }),

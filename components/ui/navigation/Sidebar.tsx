@@ -10,6 +10,7 @@ import { PATHS } from '@/utils/router.helper';
 import { useLogout } from '@/components/pages/auth/logout/useLogout';
 import LogoutIcon from '@mui/icons-material/Logout';
 import TopicSharpIcon from '@mui/icons-material/TopicSharp';
+import ConnectWithoutContactIcon from '@mui/icons-material/ConnectWithoutContact';
 import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import logo from '/public/images/logo.svg';
@@ -35,39 +36,46 @@ const SideBar = () => {
           className={`flex gap-3 items-center  ${pathname === PATHS.HOME.ROOT ? 'text-primary-default' : 'text-secondary-default'}`}
         >
           <HomeIcon fontSize="medium" />
-          Home
+          {PATHS.HOME.TITLE}
         </Link>
         <Link
           href={PATHS.PROJECTS.ROOT}
           className={`flex gap-3 items-center  ${pathname.startsWith(PATHS.PROJECTS.ROOT) ? 'text-primary-default' : 'text-secondary-default'}`}
         >
           <TopicSharpIcon fontSize="medium" />
-          <p>Projects</p>
+          {PATHS.PROJECTS.TITLE}
+        </Link>
+        <Link
+          href={PATHS.FOLLOW_UP.ROOT}
+          className={`flex gap-3 items-center  ${pathname.startsWith(PATHS.FOLLOW_UP.ROOT) ? 'text-primary-default' : 'text-secondary-default'}`}
+        >
+          <ConnectWithoutContactIcon fontSize="medium" />
+          {PATHS.FOLLOW_UP.TITLE}
         </Link>
         <Link
           href={PATHS.RATINGS.ROOT}
           className={`flex gap-3 items-center  ${pathname.startsWith(PATHS.RATINGS.ROOT) ? 'text-primary-default' : 'text-secondary-default'}`}
         >
           <ReviewsIcon fontSize="medium" />
-          Ratings
+          {PATHS.RATINGS.TITLE}
         </Link>
         <Link
-          href={PATHS.SUPPORT}
-          className={`flex gap-3 items-center  ${pathname === PATHS.SUPPORT ? 'text-primary-default' : 'text-secondary-default'}`}
+          href={PATHS.SUPPORT.ROOT}
+          className={`flex gap-3 items-center  ${pathname === PATHS.SUPPORT.ROOT ? 'text-primary-default' : 'text-secondary-default'}`}
         >
           <SupportAgentSharpIcon fontSize="medium" />
-          Support
+          {PATHS.SUPPORT.TITLE}
         </Link>
         <Link
-          href={PATHS.MEETINGS}
-          className={`flex gap-3 items-center  ${pathname === PATHS.MEETINGS ? 'text-primary-default' : 'text-secondary-default'}`}
+          href={PATHS.MEETINGS.ROOT}
+          className={`flex gap-3 items-center  ${pathname === PATHS.MEETINGS.ROOT ? 'text-primary-default' : 'text-secondary-default'}`}
         >
           <PeopleOutlineSharpIcon fontSize="medium" />
-          Meetings
+          {PATHS.MEETINGS.TITLE}
         </Link>
-        <Link href={PATHS.PROJECT_ESTIMATE} className="flex gap-3">
+        <Link href={PATHS.PROJECT_ESTIMATE.ROOT} className="flex gap-3">
           {/* <Image src={projects} alt="" /> */}
-          Project Estimate
+          {PATHS.PROJECT_ESTIMATE.TITLE}
         </Link>
       </div>
       <div className="flex items-center justify-center">
@@ -75,15 +83,15 @@ const SideBar = () => {
       </div>
       <div className="pl-6 flex flex-col gap-6 pt-6">
         <Link
-          href={'/settings'}
-          className={`flex gap-3 items-center  ${pathname === PATHS.SETTINGS ? 'text-primary-default' : 'text-secondary-default'}`}
+          href={PATHS.SETTINGS.ROOT}
+          className={`flex gap-3 items-center  ${pathname === PATHS.SETTINGS.ROOT ? 'text-primary-default' : 'text-secondary-default'}`}
         >
           <SettingsIcon fontSize="medium" />
-          Settings
+          {PATHS.SETTINGS.TITLE}
         </Link>
         <div className="flex gap-3 items-center text-red-700 cursor-pointer" onClick={handleLogout}>
           <LogoutIcon fontSize="medium" />
-          <p>Log Out</p>
+          <p>{PATHS.LOG_OUT.TITLE}</p>
         </div>
       </div>
     </div>

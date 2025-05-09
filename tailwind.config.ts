@@ -99,7 +99,7 @@ const config: Config = {
         secondary: {
           default: '#6c757d',
           dark: '#495057',
-          light: 'rgba(248, 249, 250, 1)', 
+          light: 'rgba(248, 249, 250, 1)',
         },
         dark: {
           default: '#111111',
@@ -118,7 +118,7 @@ const config: Config = {
 
         purple: {
           default: '#9747FF',
-          light: '6F58E940',
+          light: '#6F58E940',
         },
 
         orange: {

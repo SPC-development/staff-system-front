@@ -48,7 +48,6 @@ const Ratings = () => {
   return (
     <>
       <PageHeader title="Ratings" addBackButton={false} />
-
       <div className="flex justify-between bg-secondary-light mt-7 p-3 rounded-sm">
         <Text weight="medium" size="2xl">
           Owner Rating

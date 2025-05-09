@@ -8,7 +8,7 @@ import AddIcon from '@mui/icons-material/Add';
 import { H2 } from '../typography/Heading';
 import IconButton from '../buttons/IconButton';
 interface PageHeaderProps {
-  title: string;
+  title: string | undefined;
   addBackButton?: boolean;
   button?: {
     children: ReactNode;
@@ -40,8 +40,8 @@ const PageHeader: React.FC<PageHeaderProps> = ({ title, addBackButton = false, b
           onClick={handleClick}
           className="w-auto"
           icon={<AddIcon fontSize="large" />}
-          color="primary"
-          variant="default"
+          bgColor="primary"
+          bgVariant="default"
         >
           {children}
         </IconButton>

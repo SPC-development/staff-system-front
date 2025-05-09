@@ -13,6 +13,5 @@ export const initialSignupState: Signup = {
   lastName: '',
   birthDate: '',
   location: '',
-  mobileNumber: ''
+  mobileNumber: '',
 };
-
