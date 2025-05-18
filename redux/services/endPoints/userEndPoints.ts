@@ -10,7 +10,7 @@ export const userEndPoints = backApi.injectEndpoints({
         body: userData,
       }),
     }),
-    
+
     resetPassword: builder.mutation<{ message: string }, { password: string }>({
       query: (data) => ({
         url: '/reset-password',
