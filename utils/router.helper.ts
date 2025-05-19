@@ -4,6 +4,7 @@ export const PATHS = {
     NOTIFICATIONS: '/notifications',
   },
   MEETINGS: '/meetings',
+  EMPLOYEES: '/employees',
   PROJECTS: {
     ROOT: '/projects',
     CREATE: '/projects/create',
@@ -28,7 +29,7 @@ export const PATHS = {
 
 export function isAuthPath(pathname: string): boolean {
   return Object.values(PATHS.AUTH).includes(pathname);
-};
+}
 
 export function generateUrl(path: string, params: Record<string, string | number> = {}): string {
   if (!path) {
