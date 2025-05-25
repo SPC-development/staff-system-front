@@ -1,6 +1,6 @@
-import TotalEmployees from '@/components/pages/employees/TotalEmployees';
+import Employees from '@/components/pages/employees/Employees';
 import React from 'react';
 
-const EmplyeesPage = () => <TotalEmployees />;
+const EmplyeesPage = () => <Employees />;
 
 export default EmplyeesPage;

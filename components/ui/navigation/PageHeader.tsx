@@ -40,8 +40,8 @@ const PageHeader: React.FC<PageHeaderProps> = ({ title, addBackButton = false, b
           onClick={handleClick}
           className="w-auto"
           icon={<AddIcon fontSize="large" />}
-          color="primary"
-          variant="default"
+          bgColor="primary"
+          bgVariant="default"
         >
           {children}
         </IconButton>
