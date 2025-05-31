@@ -8,38 +8,34 @@ import Button from '@/components/ui/buttons/Button';
 import { useState, ReactNode } from 'react';
 import Image from 'next/image';
 import Client from '@/interfaces/Client';
+import { COUNTRIES, CLASSIFICATIONS, EVALUATIONS, PRE_COOPERATIONS, TOTAL_PROJECTS } from '@/utils/constants';
 
 interface ClientFormProps {
   client?: Client;
 }
 
-/* Static arrays for select fields (Delete them later) */
-const countries = [
-  { value: 'ps', label: 'Palestine' },
-  { value: 'eg', label: 'Egypt' },
-];
-
-const classifications = [
-  { value: 'vip', label: 'VIP' },
-  { value: 'regular', label: 'Regular' },
-];
-
-const evaluations = [
-  { value: 'excellent', label: 'Excellent' },
-  { value: 'good', label: 'Good' },
-  { value: 'average', label: 'Average' },
-];
-
-const preCooperations = [
-  { value: 'yes', label: 'Yes' },
-  { value: 'no', label: 'No' },
-];
-
-const totalProjects = [
-  { value: '1', label: '1' },
-  { value: '2', label: '2' },
-  { value: '3', label: '3' },
-];
+const selectFields = [
+  {
+    id: 'classification',
+    label: 'Classification',
+    options: CLASSIFICATIONS,
+  },
+  {
+    id: 'evaluation',
+    label: 'Evaluation',
+    options: EVALUATIONS,
+  },
+  {
+    id: 'preCoop',
+    label: 'Pre-Cooperation',
+    options: PRE_COOPERATIONS,
+  },
+  {
+    id: 'totalProjects',
+    label: 'Total Projects',
+    options: TOTAL_PROJECTS,
+  },
+] as const;
 
 const ClientForm = ({ client }: ClientFormProps) => {
   const [isHovering, setIsHovering] = useState(false);
@@ -54,6 +50,13 @@ const ClientForm = ({ client }: ClientFormProps) => {
     preCoop: client?.preCoop || '',
     totalProjects: client?.totalProjects || '',
   });
+
+  const handleChange = <K extends keyof typeof formData>(key: K, value: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      [key]: value,
+    }));
+  };
 
   const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault();
@@ -149,7 +152,7 @@ const ClientForm = ({ client }: ClientFormProps) => {
               type="text"
               placeholder="Client First Name"
               value={formData.firstName}
-              onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
+              onChange={(e) => handleChange('firstName', e.target.value)}
             />
           </FormRow>
           <FormRow className="w-1/2 ml-4">
@@ -159,7 +162,7 @@ const ClientForm = ({ client }: ClientFormProps) => {
               type="text"
               placeholder="Client Last Name"
               value={formData.lastName}
-              onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
+              onChange={(e) => handleChange('lastName', e.target.value)}
             />
           </FormRow>
         </div>
@@ -168,9 +171,9 @@ const ClientForm = ({ client }: ClientFormProps) => {
           <Label htmlFor="country">Country</Label>
           <SelectInput
             id="country"
-            options={countries}
+            options={COUNTRIES}
             value={formData.country}
-            onChange={(e) => setFormData({ ...formData, country: e.target.value })}
+            onChange={(e) => handleChange('country', e.target.value)}
           />
         </FormRow>
 
@@ -181,7 +184,7 @@ const ClientForm = ({ client }: ClientFormProps) => {
             type="number"
             placeholder="Ex: 41581252"
             value={formData.noId}
-            onChange={(e) => setFormData({ ...formData, noId: e.target.value })}
+            onChange={(e) => handleChange('noId', e.target.value)}
           />
         </FormRow>
       </div>
@@ -192,45 +195,17 @@ const ClientForm = ({ client }: ClientFormProps) => {
           <Divider className="ml-2 my-4 flex-1" color="primary" />
         </div>
 
-        <FormRow>
-          <Label htmlFor="classification">Classification</Label>
-          <SelectInput
-            id="classification"
-            options={classifications}
-            value={formData.classification}
-            onChange={(e) => setFormData({ ...formData, classification: e.target.value })}
-          />
-        </FormRow>
-
-        <FormRow>
-          <Label htmlFor="evaluation">Evaluation</Label>
-          <SelectInput
-            id="evaluation"
-            options={evaluations}
-            value={formData.evaluation}
-            onChange={(e) => setFormData({ ...formData, evaluation: e.target.value })}
-          />
-        </FormRow>
-
-        <FormRow>
-          <Label htmlFor="pre-coop">Pre-Cooperation</Label>
-          <SelectInput
-            id="pre-coop"
-            options={preCooperations}
-            value={formData.preCoop}
-            onChange={(e) => setFormData({ ...formData, preCoop: e.target.value })}
-          />
-        </FormRow>
-
-        <FormRow>
-          <Label htmlFor="total-projects">Total Projects</Label>
-          <SelectInput
-            id="total-projects"
-            options={totalProjects}
-            value={formData.totalProjects}
-            onChange={(e) => setFormData({ ...formData, totalProjects: e.target.value })}
-          />
-        </FormRow>
+        {selectFields.map(({ id, label, options }) => (
+          <FormRow key={id}>
+            <Label htmlFor={id}>{label}</Label>
+            <SelectInput
+              id={id}
+              options={options}
+              value={formData[id]}
+              onChange={(e) => handleChange(id, e.target.value)}
+            />
+          </FormRow>
+        ))}
       </div>
 
       <div className="flex justify-end pt-20">
