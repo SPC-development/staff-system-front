@@ -4,6 +4,9 @@ export interface Employee {
   lastname?: string;
   position?: string;
   avatar?: string;
+  email?: String;
+  phoneNumber?: String;
+  employeeType?: String;
 }
 
 export default Employee;

@@ -1,6 +1,7 @@
 'use client';
 import React from 'react';
 import HomeIcon from '@mui/icons-material/Home';
+import EmployeeIcon from '@mui/icons-material/Group';
 import ReviewsIcon from '@mui/icons-material/Reviews';
 import SupportAgentSharpIcon from '@mui/icons-material/SupportAgentSharp';
 import PeopleOutlineSharpIcon from '@mui/icons-material/PeopleOutlineSharp';
@@ -36,6 +37,13 @@ const SideBar = () => {
         >
           <HomeIcon fontSize="medium" />
           Home
+        </Link>
+        <Link
+          href={PATHS.EMPLOYEES}
+          className={`flex gap-3 items-center  ${pathname === PATHS.EMPLOYEES ? 'text-primary-default' : 'text-secondary-default'}`}
+        >
+          <EmployeeIcon fontSize="medium" />
+          Employees
         </Link>
         <Link
           href={PATHS.PROJECTS.ROOT}

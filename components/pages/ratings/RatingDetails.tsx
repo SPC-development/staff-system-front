@@ -7,7 +7,7 @@ import Project from '@/interfaces/Project';
 import Employee from '@/interfaces/Employee';
 import { Rating } from '@/interfaces/Rating';
 import { PROJECTS } from '@/mock/Projects';
-import { EMPLOYEES } from '@/mock/EmployeeData';
+import { EMPLOYEES } from '@/mock/Employees';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import { RATINGS } from '@/mock/Ratings';
 import { generateUrl, PATHS } from '@/utils/router.helper';

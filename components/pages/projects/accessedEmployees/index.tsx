@@ -4,7 +4,6 @@ import Image from 'next/image';
 import userImage from '@/public/images/users/avatar.jpeg';
 
 export default function AccessedEmployees() {
-  
   const employees = [
     { id: 1, name: 'Mohammed Elzawi', position: 'UI/UX Designer' },
     { id: 2, name: 'Mohammed Elzawi', position: 'Front-End Developer' },
