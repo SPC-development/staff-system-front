@@ -1,4 +1,5 @@
 export interface Client {
+  image: string;
   firstName: string;
   lastName: string;
   country: string;
@@ -7,7 +8,6 @@ export interface Client {
   evaluation: string;
   preCoop: string;
   totalProjects: string;
-  image?: string;
 }
 
 export default Client;

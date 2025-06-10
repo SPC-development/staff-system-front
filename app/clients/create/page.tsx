@@ -1,6 +1,12 @@
-import AddClient from '@/components/pages/clients/add-client/AddClient';
+import ClientForm from '@/components/pages/clients/ClientForm';
+import PageHeader from '@/components/ui/navigation/PageHeader';
 import React from 'react';
 
-const AddClientPage = () => <AddClient />;
+const ClientCreatePage = () => (
+  <>
+    <PageHeader title="Add Client" addBackButton={true} />
+    <ClientForm />
+  </>
+);
 
-export default AddClientPage;
+export default ClientCreatePage;
