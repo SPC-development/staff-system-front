@@ -5,6 +5,11 @@ export const PATHS = {
   },
   MEETINGS: '/meetings',
   EMPLOYEES: '/employees',
+  CLIENTS: {
+    ROOT: '/clients',
+    CREATE: '/clients/create',
+    DETAILS: '/clients/[id]', // لو عندك صفحة تفاصيل
+  },
   PROJECTS: {
     ROOT: '/projects',
     CREATE: '/projects/create',

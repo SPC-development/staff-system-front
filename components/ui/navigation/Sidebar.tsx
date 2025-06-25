@@ -6,6 +6,7 @@ import ReviewsIcon from '@mui/icons-material/Reviews';
 import SupportAgentSharpIcon from '@mui/icons-material/SupportAgentSharp';
 import PeopleOutlineSharpIcon from '@mui/icons-material/PeopleOutlineSharp';
 import SettingsIcon from '@mui/icons-material/Settings';
+import SupervisedUserCircleIcon from '@mui/icons-material/SupervisedUserCircle';
 import Link from 'next/link';
 import { PATHS } from '@/utils/router.helper';
 import { useLogout } from '@/components/pages/auth/logout/useLogout';
@@ -44,6 +45,13 @@ const SideBar = () => {
         >
           <EmployeeIcon fontSize="medium" />
           Employees
+        </Link>
+        <Link
+          href={PATHS.CLIENTS.ROOT}
+          className={`flex gap-3 items-center  ${pathname.startsWith(PATHS.CLIENTS.ROOT) ? 'text-primary-default' : 'text-secondary-default'}`}
+        >
+          <SupervisedUserCircleIcon fontSize="medium" />
+          <p>Clients</p>
         </Link>
         <Link
           href={PATHS.PROJECTS.ROOT}
