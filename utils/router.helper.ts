@@ -8,7 +8,7 @@ export const PATHS = {
   CLIENTS: {
     ROOT: '/clients',
     CREATE: '/clients/create',
-    DETAILS: '/clients/[id]', // لو عندك صفحة تفاصيل
+    DETAILS: '/clients/[id]', 
   },
   PROJECTS: {
     ROOT: '/projects',
