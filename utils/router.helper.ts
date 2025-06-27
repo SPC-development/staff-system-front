@@ -7,8 +7,8 @@ export const PATHS = {
   EMPLOYEES: '/employees',
   CLIENTS: {
     ROOT: '/clients',
-    CREATE: '/clients/create',
-    DETAILS: '/clients/[id]', 
+    CREATE: '/clients/new',
+    DETAILS: '/clients/[id]',
   },
   PROJECTS: {
     ROOT: '/projects',

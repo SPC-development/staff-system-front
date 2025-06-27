@@ -8,43 +8,35 @@ import CardUser from '@/components/ui/display/CardUser';
 import { CLIENTS } from '@/mock/Clients';
 import { TextInput } from '@/components/ui/forms';
 import PageHeader from '@/components/ui/navigation/PageHeader';
-import {
-  Avatar,
-  Button,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogContentText,
-  DialogTitle,
-  Drawer,
-  MenuItem,
-  Select,
-  Typography,
-} from '@mui/material';
+import { Avatar, Button, MenuItem, Select, Typography } from '@mui/material';
 import Client from '@/interfaces/Client';
 import DrawerWrapper from './DrawerWrapper';
 import ConfirmDialog from './ConfirmDialog';
+import { useRouter } from 'next/navigation';
 
 const PAGE_SIZE = 10;
+
 const ClientPage = () => {
+  const router = useRouter();
   const [selectedItem, setSelectedItem] = useState<any>(null);
   const [open, setOpen] = useState(false);
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [value, setValue] = useState('all');
+  const [nameFilter, setNameFilter] = useState('');
+  const [pagination, setPagination] = useState({
+    pageIndex: 0,
+    pageSize: PAGE_SIZE,
+  });
+
   const toggleDrawer = (value: boolean) => () => {
     setOpen(value);
   };
-  const [confirmOpen, setConfirmOpen] = useState(false);
+
   const handleDelete = () => {
     console.log('Employee deleted:', selectedItem);
     setConfirmOpen(false);
     setOpen(false);
   };
-  const [value, setValue] = useState('all');
-
-  const [pagination, setPagination] = useState({
-    pageIndex: 0,
-    pageSize: PAGE_SIZE,
-  });
-  const [nameFilter, setNameFilter] = useState('');
 
   const filteredData = useMemo(() => {
     return CLIENTS.filter((emp) => {
@@ -64,6 +56,7 @@ const ClientPage = () => {
   }, [filteredData, pagination]);
 
   const pageCount = Math.ceil(filteredData.length / pagination.pageSize);
+
   const columns = useMemo(
     () => [
       {
@@ -117,39 +110,32 @@ const ClientPage = () => {
 
   return (
     <Card color="white" className="mt-8 mb-8 flex flex-col gap-12">
-      <div className="flex justify-between">
-        <PageHeader title="Total clients" />
-        <div className="mt-10 flex gap-4">
-          <Select
-            labelId="example-select-label"
-            value={value}
-            onChange={(e) => setValue(e.target.value)}
-            variant="outlined"
-            displayEmpty
-            sx={{
-              height: 40,
-              minWidth: 150,
-              backgroundColor: 'white',
-            }}
-          >
-            <MenuItem value="all">All</MenuItem>
-            <MenuItem value="individual">Individual</MenuItem>
-            <MenuItem value="company">Company</MenuItem>
-            <MenuItem value="VIP">VIP</MenuItem>
-          </Select>
+      <PageHeader
+        title="Total clients"
+        button={{
+          children: 'New Client',
+          handleClick: () => router.push('/clients/new'),
+        }}
+      />
 
-          <Button
-            color="primary"
-            variant="contained"
-            sx={{
-              height: 40,
-              minWidth: 150,
-              color: 'white !important',
-            }}
-          >
-            New Client
-          </Button>
-        </div>
+      <div className="flex gap-4">
+        <Select
+          labelId="example-select-label"
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          variant="outlined"
+          displayEmpty
+          sx={{
+            height: 40,
+            minWidth: 150,
+            backgroundColor: 'white',
+          }}
+        >
+          <MenuItem value="all">All</MenuItem>
+          <MenuItem value="individual">Individual</MenuItem>
+          <MenuItem value="company">Company</MenuItem>
+          <MenuItem value="VIP">VIP</MenuItem>
+        </Select>
       </div>
 
       <Table
@@ -251,4 +237,5 @@ const ClientPage = () => {
     </Card>
   );
 };
+
 export default ClientPage;
