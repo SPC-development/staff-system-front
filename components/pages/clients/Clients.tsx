@@ -1,112 +1,41 @@
 'use client';
-import React, { useMemo, useState, useEffect } from 'react';
+
+import React from 'react';
+import { useRouter } from 'next/navigation';
+import { Avatar, Button, Typography } from '@mui/material';
+
 import Card from '@/components/ui/display/Card';
-import IconButton from '@/components/ui/buttons/IconButton';
 import Table from '@/components/ui/display/Table';
-import NextIcon from '@mui/icons-material/ArrowForwardIos';
-import CardUser from '@/components/ui/display/CardUser';
-import { CLIENTS } from '@/mock/Clients';
-import { TextInput } from '@/components/ui/forms';
 import PageHeader from '@/components/ui/navigation/PageHeader';
-import { Avatar, Button, MenuItem, Select, Typography } from '@mui/material';
-import Client from '@/interfaces/Client';
+import Filter from '@/components/ui/buttons/Filter';
+
 import DrawerWrapper from './DrawerWrapper';
 import ConfirmDialog from './ConfirmDialog';
-import { useRouter } from 'next/navigation';
 
-const PAGE_SIZE = 10;
+import useClient from '@/components/hooks/useClient';
 
 const ClientPage = () => {
   const router = useRouter();
-  const [selectedItem, setSelectedItem] = useState<any>(null);
-  const [open, setOpen] = useState(false);
-  const [confirmOpen, setConfirmOpen] = useState(false);
-  const [value, setValue] = useState('all');
-  const [nameFilter, setNameFilter] = useState('');
-  const [pagination, setPagination] = useState({
-    pageIndex: 0,
-    pageSize: PAGE_SIZE,
-  });
 
-  const toggleDrawer = (value: boolean) => () => {
-    setOpen(value);
-  };
-
-  const handleDelete = () => {
-    console.log('Employee deleted:', selectedItem);
-    setConfirmOpen(false);
-    setOpen(false);
-  };
-
-  const filteredData = useMemo(() => {
-    return CLIENTS.filter((emp) => {
-      const fullName = `${emp.firstName} ${emp.lastName}`.toLowerCase();
-      return fullName.includes(nameFilter.toLowerCase());
-    });
-  }, [nameFilter]);
-
-  useEffect(() => {
-    setPagination((prev) => ({ ...prev, pageIndex: 0 }));
-  }, [nameFilter]);
-
-  const paginatedData = useMemo(() => {
-    const start = pagination.pageIndex * pagination.pageSize;
-    const end = start + pagination.pageSize;
-    return filteredData.slice(start, end);
-  }, [filteredData, pagination]);
-
-  const pageCount = Math.ceil(filteredData.length / pagination.pageSize);
-
-  const columns = useMemo(
-    () => [
-      {
-        header: 'Name',
-        accessorKey: 'firstName',
-        cell: ({ row }: { row: { original: Client } }) => {
-          const { firstName, lastName, image } = row.original;
-          return <CardUser firstname={firstName ?? ''} lastname={lastName ?? ''} avatar={image ?? ''} position="" />;
-        },
-      },
-      {
-        header: 'Classification',
-        accessorKey: 'classification',
-      },
-      {
-        header: 'Total Projects',
-        accessorKey: 'totalProjects',
-      },
-      {
-        header: 'No.Identity',
-        accessorKey: 'idNumber',
-      },
-      {
-        header: 'Pre-Cooperation',
-        accessorKey: 'preCoop',
-        cell: ({ row }: { row: { original: Client } }) => {
-          const preCoopValue = row.original.preCoop;
-          return <span style={{ color: 'green', fontWeight: 'bold' }}>{preCoopValue}</span>;
-        },
-      },
-      {
-        id: 'actions',
-        size: 100,
-        header: '',
-        accessorKey: 'actions',
-        cell: ({ row }: { row: { original: any } }) => (
-          <div
-            className="float-right cursor-pointer"
-            onClick={() => {
-              setSelectedItem(row.original);
-              setOpen(true);
-            }}
-          >
-            <IconButton icon={<NextIcon />} bgColor="secondary" />
-          </div>
-        ),
-      },
-    ],
-    []
-  );
+  const {
+    selectedItem,
+    setSelectedItem,
+    open,
+    setOpen,
+    confirmOpen,
+    setConfirmOpen,
+    value,
+    setValue,
+    nameFilter,
+    setNameFilter,
+    pagination,
+    setPagination,
+    pageCount,
+    paginatedData,
+    columns,
+    handleDelete,
+    toggleDrawer,
+  } = useClient();
 
   return (
     <Card color="white" className="mt-8 mb-8 flex flex-col gap-12">
@@ -116,27 +45,19 @@ const ClientPage = () => {
           children: 'New Client',
           handleClick: () => router.push('/clients/new'),
         }}
+        filter={
+          <Filter
+            value={value}
+            onChange={setValue}
+            options={[
+              { value: 'all', label: 'All' },
+              { value: 'individual', label: 'Individual' },
+              { value: 'company', label: 'Company' },
+              { value: 'VIP', label: 'VIP' },
+            ]}
+          />
+        }
       />
-
-      <div className="flex gap-4">
-        <Select
-          labelId="example-select-label"
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
-          variant="outlined"
-          displayEmpty
-          sx={{
-            height: 40,
-            minWidth: 150,
-            backgroundColor: 'white',
-          }}
-        >
-          <MenuItem value="all">All</MenuItem>
-          <MenuItem value="individual">Individual</MenuItem>
-          <MenuItem value="company">Company</MenuItem>
-          <MenuItem value="VIP">VIP</MenuItem>
-        </Select>
-      </div>
 
       <Table
         columns={columns}
