@@ -242,6 +242,64 @@ const theme = createTheme({
         },
       },
     },
+
+    MuiTableContainer: {
+      styleOverrides: {
+        root: {
+          borderRadius: '12px',
+          overflow: 'hidden',
+          boxShadow: 'none',
+          backgroundColor: '#fff',
+        },
+      },
+    },
+
+    MuiTableHead: {
+      styleOverrides: {
+        root: {
+          backgroundColor: '#f8f9fa',
+        },
+      },
+    },
+
+    MuiTableRow: {
+      styleOverrides: {
+        root: {
+          '&:hover': {
+            backgroundColor: '#f9fafb',
+          },
+          cursor: 'pointer',
+        },
+      },
+    },
+
+    MuiTableCell: {
+      styleOverrides: {
+        root: {
+          '&.MuiTableCell-root': {
+            padding: '16px 24px !important',
+            textAlign: 'left !important',
+          },
+        },
+        head: {
+          fontSize: '1.125rem',
+          fontWeight: 600,
+          color: '#0891b2',
+          backgroundColor: '#f9fafb',
+          '&.MuiTableCell-head': {
+            padding: '16px 24px !important',
+          },
+        },
+        body: {
+          fontSize: '1rem',
+          fontWeight: 500,
+          color: '#374151',
+          '&.MuiTableCell-body': {
+            padding: '16px 24px !important',
+          },
+        },
+      },
+    },
   },
 });
 

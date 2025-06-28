@@ -6,26 +6,31 @@ import Image from 'next/image';
 import userImage from '@/public/images/users/avatar.jpeg';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import IconButton from '@/components/ui/buttons/IconButton';
-import { employees} from "@/mock/AttendanceEmployee"
+import { employees } from '@/mock/AttendanceEmployee';
 import { SelectInput } from '@/components/ui/forms/inputs';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Paper,
-} from '@mui/material';
+import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper } from '@mui/material';
+import PageHeader from '@/components/ui/navigation/PageHeader';
 
 const months = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December',
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
 ];
+
+const tableHeaders = ['Employee', 'Attendance', 'Absence', 'Action'];
 
 const Attendance = () => {
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
-  const [currentMonth, setCurrentMonth] = useState(`${months[new Date().getMonth()]}`);
+  const [currentMonth, setCurrentMonth] = useState(months[new Date().getMonth()]);
   const [currentYear, setCurrentYear] = useState(new Date().getFullYear());
 
   const toggleSortOrder = () => {
@@ -48,13 +53,11 @@ const Attendance = () => {
 
   const filteredEmployees = [...employees]
     .filter((e) => e.month === `${currentMonth} ${currentYear}`)
-    .sort((a, b) =>
-      sortOrder === 'asc' ? a.attendance - b.attendance : b.attendance - a.attendance
-    );
+    .sort((a, b) => (sortOrder === 'asc' ? a.attendance - b.attendance : b.attendance - a.attendance));
 
   return (
     <div className="max-w-full p-6">
-      <h1 className="text-full font-semibold text-2xl mb-6">Attendance Report</h1>
+      <PageHeader title="Attendance Report" />
 
       <div className="flex justify-between items-center mb-6">
         <div className="flex items-center space-x-2">
@@ -66,9 +69,7 @@ const Attendance = () => {
             bgVariant="dark"
           />
 
-          <span className="font-medium text-primary-default">
-            {`${currentMonth} ${currentYear}`}
-          </span>
+          <span className="font-medium text-primary-default">{`${currentMonth} ${currentYear}`}</span>
 
           <IconButton
             icon={<ChevronRight className="w-5 h-5" />}
@@ -78,6 +79,7 @@ const Attendance = () => {
             bgVariant="dark"
           />
         </div>
+
         <SelectInput
           id="sortOrder"
           value={sortOrder}
@@ -87,59 +89,23 @@ const Attendance = () => {
             { value: 'desc', label: 'Most To Least' },
           ]}
           className="max-w-[180px] bg-white"
-          />
+        />
       </div>
 
-      <TableContainer component={Paper} className="rounded-lg overflow-hidden" sx={{ boxShadow: 'none' }}>
-        <Table sx={{ minWidth: 650 }}>
+      <TableContainer component={Paper}>
+        <Table>
           <TableHead>
-            <TableRow sx={{ backgroundColor: '#f9fafb' }}>
-              <TableCell sx={{ 
-                fontSize: '1.25rem', 
-                fontWeight: 500, 
-                color: '#0891b2',
-                textAlign: 'left !important'
-              }}>
-                Employee
-              </TableCell>
-              <TableCell sx={{ 
-                fontSize: '1.25rem', 
-                fontWeight: 500, 
-                color: '#0891b2',
-                textAlign: 'left !important'
-              }}>
-                Attendance
-              </TableCell>
-              <TableCell sx={{ 
-                fontSize: '1.25rem', 
-                fontWeight: 500, 
-                color: '#0891b2',
-                textAlign: 'left !important'
-              }}>
-                Absence
-              </TableCell>
-              <TableCell sx={{ 
-                fontSize: '1.25rem', 
-                fontWeight: 500, 
-                color: '#0891b2',
-                textAlign: 'left !important'
-              }}>
-                Action
-              </TableCell>
+            <TableRow>
+              {tableHeaders.map((header) => (
+                <TableCell key={header}>{header}</TableCell>
+              ))}
             </TableRow>
           </TableHead>
+
           <TableBody>
             {filteredEmployees.map((employee) => (
-              <TableRow
-                key={employee.id}
-                sx={{ 
-                  '&:hover': { 
-                    backgroundColor: '#f9fafb' 
-                  },
-                  cursor: 'pointer'
-                }}
-              >
-                <TableCell sx={{ padding: '24px' }}>
+              <TableRow key={employee.id}>
+                <TableCell>
                   <div className="flex items-center space-x-3">
                     <Image
                       src={userImage}
@@ -151,13 +117,11 @@ const Attendance = () => {
                     </span>
                   </div>
                 </TableCell>
-                <TableCell sx={{ padding: '24px', color: '#374151' }}>
-                  {employee.attendance} Days
-                </TableCell>
-                <TableCell sx={{ padding: '24px', color: '#374151' }}>
-                  {employee.absence} Days
-                </TableCell>
-                <TableCell sx={{ padding: '24px' }}>
+
+                <TableCell>{employee.attendance} Days</TableCell>
+                <TableCell>{employee.absence} Days</TableCell>
+
+                <TableCell>
                   <Link href={`/attendance/${employee.id}`}>
                     <ChevronRight className="w-6 h-6 text-gray-500 cursor-pointer hover:text-primary-dark rounded-full" />
                   </Link>
