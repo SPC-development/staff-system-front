@@ -39,7 +39,7 @@ const Details = () => {
       {/* Tasks grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {tasks.map((task) => (
-          <CardDetails key={task.id} className="p-5 bg-white border-gray-200">
+          <CardDetails key={task.id}>
             <div className="flex justify-between items-center mb-2">
               <H3>{task.title}</H3>
               <div className="text-lg">
