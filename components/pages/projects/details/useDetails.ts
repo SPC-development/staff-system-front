@@ -27,6 +27,8 @@ const useDetails = () => {
     endDate: '15 May 2024',
   });
 
+  const [taskType, setTaskType] = useState('Front-End');
+
   // Sample tasks data based on the image
   const [tasks, setTasks] = useState<Task[]>([
     {
@@ -81,6 +83,7 @@ const useDetails = () => {
     dateRange,
     tasks,
     updateTaskNote,
+    taskType,
   };
 };
 

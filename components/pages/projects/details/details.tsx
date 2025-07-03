@@ -6,39 +6,42 @@ import Image from 'next/image';
 
 import userImage from '@/public/images/users/avatar.jpeg';
 
+import ProgressBar from '@/components/ui/display/ProgressBar';
+import CardDetails from '@/components/ui/display/CardDetails';
+import { H3 } from '@/components/ui/typography/Heading';
+
 const Details = () => {
-  const { progress, userInfo, dateRange, tasks, updateTaskNote } = useDetails();
+  const { progress, userInfo, dateRange, tasks, updateTaskNote, taskType } = useDetails();
 
   return (
     <div className="w-full mx-auto p-4">
-      <PageHeader title="Front-End" addBackButton />
+      <PageHeader title={taskType} addBackButton />
 
       {/* User info and date range */}
       <div className="flex items-center mt-8 mb-10">
         <Image src={userImage} alt={userInfo.name} className="w-12 h-12 mr-5 rounded-full bg-gray-200" />
         <span className="text-gray-700 font-medium mr-auto">{userInfo.name}</span>
         <span className="">
-          {dateRange.startDate} — {dateRange.endDate}
+          <span className="bg-gray-50 rounded-md p-2">{dateRange.startDate}</span> -{' '}
+          <span className="bg-gray-50 rounded-md p-2">{dateRange.endDate}</span>
         </span>
       </div>
 
       {/* Progress bar */}
       <div className="mb-14">
-        <div className="flex justify-between mb-2">
+        <div className="flex justify-between mb-3">
           <span className="text-2xl font-medium">Progress</span>
           <span className="text-2xl font-medium">{progress}%</span>
         </div>
-        <div className="h-2 w-full bg-gray-100 rounded-full overflow-hidden">
-          <div className="h-full bg-purple-500" style={{ width: `${progress}%` }}></div>
-        </div>
+        <ProgressBar color="primary" value={progress} />
       </div>
 
       {/* Tasks grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {tasks.map((task) => (
-          <div key={task.id} className="border border-gray-200 rounded-lg p-5 bg-white">
+          <CardDetails key={task.id} className="p-5 bg-white border-gray-200">
             <div className="flex justify-between items-center mb-2">
-              <h3 className="font-medium">{task.title}</h3>
+              <H3>{task.title}</H3>
               <div className="text-lg">
                 {task.startDate} — {task.endDate}
               </div>
@@ -97,7 +100,7 @@ const Details = () => {
                 )}
               </div>
             </div>
-          </div>
+          </CardDetails>
         ))}
       </div>
     </div>
