@@ -3,12 +3,15 @@ import React from 'react';
 import PageHeader from '@/components/ui/navigation/PageHeader';
 import useDetails from './useDetails';
 import Image from 'next/image';
+import Link from 'next/link';
 
 import userImage from '@/public/images/users/avatar.jpeg';
 
 import ProgressBar from '@/components/ui/display/ProgressBar';
-import CardDetails from '@/components/ui/display/CardDetails';
+import Card from '@/components/ui/display/Card';
 import { H3 } from '@/components/ui/typography/Heading';
+import Text from '@/components/ui/typography/Text';
+import DateRange from '@/components/ui/display/DateRange';
 
 const Details = () => {
   const { progress, userInfo, dateRange, tasks, updateTaskNote, taskType } = useDetails();
@@ -22,16 +25,19 @@ const Details = () => {
         <Image src={userImage} alt={userInfo.name} className="w-12 h-12 mr-5 rounded-full bg-gray-200" />
         <span className="text-gray-700 font-medium mr-auto">{userInfo.name}</span>
         <span className="">
-          <span className="bg-gray-50 rounded-md p-2">{dateRange.startDate}</span> -{' '}
-          <span className="bg-gray-50 rounded-md p-2">{dateRange.endDate}</span>
+          <DateRange startDate={dateRange.startDate} endDate={dateRange.endDate} />
         </span>
       </div>
 
       {/* Progress bar */}
       <div className="mb-14">
         <div className="flex justify-between mb-3">
-          <span className="text-2xl font-medium">Progress</span>
-          <span className="text-2xl font-medium">{progress}%</span>
+          <Text size="2xl" weight="medium">
+            Progress
+          </Text>
+          <Text size="2xl" weight="medium">
+            {progress}%
+          </Text>
         </div>
         <ProgressBar color="primary" value={progress} />
       </div>
@@ -39,19 +45,20 @@ const Details = () => {
       {/* Tasks grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {tasks.map((task) => (
-          <CardDetails key={task.id}>
+          <Card key={task.id} className="border border-gray-200 rounded-lg p-5 bg-white shadow-md w-full">
             <div className="flex justify-between items-center mb-2">
               <H3>{task.title}</H3>
-              <div className="text-lg">
+              <Text size="lg">
                 {task.startDate} — {task.endDate}
-              </div>
+              </Text>
             </div>
 
             <div className="py-2">
               <div className="flex justify-between items-center">
-                <span className="text-xl">State</span>
-                <span
-                  className={`text-lg ${
+                <Text size="lg">State</Text>
+                <Text
+                  size="lg"
+                  className={`${
                     task.state === 'COMPLETED'
                       ? 'text-green-500'
                       : task.state === 'IN PROGRESS'
@@ -60,25 +67,33 @@ const Details = () => {
                   }`}
                 >
                   {task.state.replace('_', ' ')}
-                </span>
+                </Text>
               </div>
             </div>
 
             <div className="py-2">
               <div className="flex justify-between items-center">
-                <span className="text-xl ">Delivery Date</span>
-                <span className="text-lg ">{task.deliveryDate || '-'}</span>
+                <Text size="lg">Delivery Date</Text>
+                <Text size="lg">{task.deliveryDate || '-'}</Text>
               </div>
             </div>
 
             <div className="py-2">
               <div className="flex flex-col">
-                <span className="text-xl mb-2">Attachments</span>
+                <Text size="lg" className="mb-2">
+                  Attachments
+                </Text>
                 <div className="flex flex-col gap-1">
                   {task.attachments.map((attachment, index) => (
-                    <span key={index} className="text-lg p-2 rounded-md text-primary-default bg-gray-50">
+                    <Link
+                      key={index}
+                      href={`/attachment/${attachment}`}
+                      className="text-lg p-2 rounded-md text-primary-default bg-gray-50 underline"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       {attachment}
-                    </span>
+                    </Link>
                   ))}
                 </div>
               </div>
@@ -86,9 +101,13 @@ const Details = () => {
 
             <div className="pt-2">
               <div className="flex flex-col">
-                <span className="text-lg text-gray-400 mb-1">Your Notes</span>
+                <Text size="lg" className="mb-2 text-red-500">
+                  Your Notes
+                </Text>
                 {task.notes ? (
-                  <p className="text-lg p-2 bg-yellow-50 rounded">{task.notes}</p>
+                  <Text size="lg" className="p-2 text-black bg-yellow-50 rounded">
+                    {task.notes}
+                  </Text>
                 ) : (
                   <input
                     type="text"
@@ -100,7 +119,7 @@ const Details = () => {
                 )}
               </div>
             </div>
-          </CardDetails>
+          </Card>
         ))}
       </div>
     </div>
