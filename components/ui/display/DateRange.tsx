@@ -3,6 +3,7 @@
 import React from 'react';
 
 import Text from '../typography/Text';
+import Badge from './Badge';
 
 interface DateRangeProps {
   startDate: string;
@@ -11,10 +12,10 @@ interface DateRangeProps {
 
 const DateRange: React.FC<DateRangeProps> = ({ startDate, endDate }) => {
   return (
-    <Text size="xl">
-      <span className="bg-gray-50 rounded-md p-2">{startDate}</span>
+    <Text size="xl" className='flex gap-2'>
+      <Badge textColor="dark">{startDate}</Badge>
       {' - '}
-      <span className="bg-gray-50 rounded-md p-2">{endDate}</span>
+      <Badge textColor="dark">{endDate}</Badge>
     </Text>
   );
 };

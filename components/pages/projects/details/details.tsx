@@ -23,10 +23,8 @@ const Details = () => {
       {/* User info and date range */}
       <div className="flex items-center mt-8 mb-10">
         <Image src={userImage} alt={userInfo.name} className="w-12 h-12 mr-5 rounded-full bg-gray-200" />
-        <span className="text-gray-700 font-medium mr-auto">{userInfo.name}</span>
-        <span className="">
-          <DateRange startDate={dateRange.startDate} endDate={dateRange.endDate} />
-        </span>
+        <H3 className="text-gray-700 font-medium mr-auto">{userInfo.name}</H3>
+        <DateRange startDate={dateRange.startDate} endDate={dateRange.endDate} />
       </div>
 
       {/* Progress bar */}
@@ -45,7 +43,7 @@ const Details = () => {
       {/* Tasks grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {tasks.map((task) => (
-          <Card key={task.id} className="border border-gray-200 rounded-lg p-5 bg-white shadow-md w-full">
+          <Card key={task.id} color="white" borderColor="gray" className="shadow-md">
             <div className="flex justify-between items-center mb-2">
               <H3>{task.title}</H3>
               <Text size="lg">
@@ -85,14 +83,10 @@ const Details = () => {
                 </Text>
                 <div className="flex flex-col gap-1">
                   {task.attachments.map((attachment, index) => (
-                    <Link
-                      key={index}
-                      href={`/attachment/${attachment}`}
-                      className="text-lg p-2 rounded-md text-primary-default bg-gray-50 underline"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {attachment}
+                    <Link key={index} href={`/attachment/${attachment}`} target="_blank" rel="noopener noreferrer">
+                      <Text size="lg" className="bg-gray-50 text-primary-default p-1 rounded-md">
+                        {attachment}
+                      </Text>
                     </Link>
                   ))}
                 </div>
