@@ -9,6 +9,24 @@ import NextIcon from '@mui/icons-material/ArrowForwardIos';
 
 const PAGE_SIZE = 10;
 
+const employmentOptions = [
+  { value: 'All', label: 'All' },
+  { value: 'Individual', label: 'Individual' },
+  { value: 'Company', label: 'Company' },
+  { value: 'VIP', label: 'VIP' },
+];
+
+const getClientDetails = (client: Client | null) =>
+  client
+    ? [
+        { label: 'Country', value: client.country },
+        { label: 'Evaluation', value: client.evaluation },
+        { label: 'No. Identity', value: client.idNumber },
+        { label: 'Pre-Cooperation', value: client.preCoop },
+        { label: 'Total Projects', value: client.totalProjects },
+      ]
+    : [];
+
 const useClient = () => {
   const [selectedItem, setSelectedItem] = useState<Client | null>(null);
   const [open, setOpen] = useState(false);
@@ -76,7 +94,7 @@ const useClient = () => {
         accessorKey: 'preCoop',
         cell: ({ row }: { row: { original: Client } }) => {
           const preCoopValue = row.original.preCoop;
-          return <span style={{ color: 'green', fontWeight: 'bold' }}>{preCoopValue}</span>;
+          return <span className="text-green-600 font-bold">{preCoopValue}</span>;
         },
       },
       {
@@ -118,6 +136,8 @@ const useClient = () => {
     columns,
     handleDelete,
     toggleDrawer,
+    employmentOptions,
+    getClientDetails,
   };
 };
 

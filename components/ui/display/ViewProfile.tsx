@@ -31,17 +31,8 @@ const ViewProfile: React.FC<ViewProfileProps> = ({
 }) => {
   return (
     <Drawer anchor="right" open={open} onClose={onClose}>
-      <div
-        style={{
-          width,
-          padding: 24,
-          display: 'flex',
-          flexDirection: 'column',
-          height: '100%',
-          justifyContent: 'space-between',
-        }}
-      >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div className="flex flex-col justify-between h-full p-6" style={{ width }}>
+        <div className="flex justify-between items-center">
           <Typography variant="h6" fontWeight="bold" fontSize={22}>
             {title}
           </Typography>
@@ -52,39 +43,42 @@ const ViewProfile: React.FC<ViewProfileProps> = ({
 
         <Divider style={{ margin: '16px 0' }} />
 
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-            <Typography style={{ fontSize: '18px', fontWeight: 'bold' }}>{name}</Typography>
-            <Typography style={{ fontSize: '14px', color: '#666' }}>{subtitle}</Typography>
-
+        <div className="flex justify-between items-center mb-5">
+          <div className="flex flex-col gap-[6px]">
+            <Typography variant="body1" className="!text-[18px] !font-bold !leading-normal">
+              {name}
+            </Typography>
+            <Typography variant="body2" className="!text-[14px] !text-[#666]">
+              {subtitle}
+            </Typography>
             {onEdit && (
               <Button
                 variant="contained"
+                color="primary"
                 size="small"
-                sx={{
-                  width: 'fit-content',
-                  fontSize: '12px',
-                  mt: 1,
-                  paddingX: 2,
-                  color: 'white !important',
-                }}
                 onClick={onEdit}
+                sx={{ color: '#fff' }}
+                className="w-fit text-[12px] mt-1 px-4 normal-case"
               >
                 Edit Account
               </Button>
             )}
           </div>
 
-          <Avatar alt={name} src={image} sx={{ width: 70, height: 70 }} />
+          <Avatar alt={name} src={image} className="w-[70px] h-[70px]" />
         </div>
 
         <Divider />
 
-        <div style={{ marginTop: 20, display: 'flex', flexDirection: 'column', gap: 16, flex: 1 }}>
+        <div className="mt-5 flex flex-col gap-4 flex-1">
           {data.map(({ label, value }, i) => (
-            <div key={i} style={{ display: 'flex', justifyContent: 'space-between' }}>
-              <span style={{ fontWeight: 500 }}>{label}</span>
-              <span style={{ color: '#333' }}>{value || '—'}</span>
+            <div key={i} className="flex justify-between">
+              <Typography variant="body2" className="font-medium">
+                {label}
+              </Typography>
+              <Typography variant="body2" className="text-[#333]">
+                {value || '—'}
+              </Typography>
             </div>
           ))}
         </div>
@@ -94,7 +88,7 @@ const ViewProfile: React.FC<ViewProfileProps> = ({
             variant="outlined"
             color="error"
             fullWidth
-            sx={{ marginTop: 4, fontWeight: 'bold', fontSize: '14px' }}
+            className="mt-4 font-bold text-[14px] normal-case"
             onClick={onDelete}
           >
             Delete Employee

@@ -27,7 +27,8 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
       <DialogContent>
         <DialogContentText>{description}</DialogContentText>
       </DialogContent>
-      <DialogActions sx={{ display: 'flex', gap: 2 }}>
+
+      <DialogActions className="flex gap-2 px-6 pb-4">
         <Button onClick={onClose} color="primary">
           {cancelText}
         </Button>

@@ -35,30 +35,18 @@ const ClientPage = () => {
     columns,
     handleDelete,
     toggleDrawer,
+    employmentOptions,
+    getClientDetails,
   } = useClient();
-  const clientDetails = selectedItem
-    ? [
-        { label: 'Country', value: selectedItem.country },
-        { label: 'Evaluation', value: selectedItem.evaluation },
-        { label: 'No. Identity', value: selectedItem.idNumber },
-        { label: 'Pre-Cooperation', value: selectedItem.preCoop },
-        { label: 'Total Projects', value: selectedItem.totalProjects },
-      ]
-    : [];
 
-  const employmentOptions = [
-    { value: 'All', label: 'All' },
-    { value: 'Individual', label: 'Individual' },
-    { value: 'Company', label: 'Company' },
-    { value: 'VIP', label: 'VIP' },
-  ];
+  const clientDetails = getClientDetails(selectedItem);
 
   const employmentFilterComponent = (
     <Filter value={employmentFilter} onChange={setEmploymentFilter} options={employmentOptions} />
   );
 
   return (
-    <Card color="white" className="mt-8 mb-8 flex flex-col gap-12">
+    <Card color="white" className="mt-8 mb-8 flex flex-col gap-12 p-6 rounded-xl shadow bg-white">
       <PageHeader
         title="Total clients"
         button={{
