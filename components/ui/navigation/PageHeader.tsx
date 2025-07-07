@@ -38,7 +38,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({ title, addBackButton = false, b
       </div>
 
       <div className="flex items-center gap-4">
-        {filter && <div>{filter}</div>}
+        {filter && <>{filter}</>}
         {children && handleClick && (
           <IconButton
             onClick={handleClick}
