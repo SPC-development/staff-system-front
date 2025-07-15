@@ -4,12 +4,12 @@ import React, { ReactNode } from 'react';
 import Badge from './Badge';
 import Card from './Card';
 import { STATUS_COLORS } from '@/utils/constants';
-import { projectStatus } from '@/utils/types';
+import { ProjectStatus } from '@/utils/types';
 
 interface RecentProgressCardProps {
   children: ReactNode;
   deadline: string;
-  status: projectStatus;
+  status: ProjectStatus;
   title: string;
   startedAt: string;
   membersCount: number;

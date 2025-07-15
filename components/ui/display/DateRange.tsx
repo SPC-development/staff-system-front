@@ -12,7 +12,7 @@ interface DateRangeProps {
 
 const DateRange: React.FC<DateRangeProps> = ({ startDate, endDate }) => {
   return (
-    <Text size="xl" className='flex gap-2'>
+    <Text size="xl" className="flex gap-2">
       <Badge textColor="dark">{startDate}</Badge>
       {' - '}
       <Badge textColor="dark">{endDate}</Badge>

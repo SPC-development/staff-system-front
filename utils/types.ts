@@ -22,8 +22,8 @@ export type ButtonTypes = 'button' | 'submit' | 'reset';
 
 export type InputTypes = 'text' | 'password' | 'email' | 'number' | 'date';
 
-export type projectStatus = 'completed' | 'in_progress' | 'pending';
+export type ProjectStatus = 'completed' | 'in_progress' | 'pending';
 
-export type taskStatus = 'completed' | 'in_progress' | 'pending';
+export type TaskStatus = 'completed' | 'in_progress' | 'pending';
 
 export type borderWidth = 'none' | '1' | '2';

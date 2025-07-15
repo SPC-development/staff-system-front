@@ -1,72 +1,55 @@
 // useDetails.ts
+import Task from '@/interfaces/Task';
 import { useState } from 'react';
 
-export interface Task {
-  id: string;
-  title: string;
-  startDate: string;
-  endDate: string;
-  state: 'COMPLETED' | 'IN PROGRESS' | 'NOT STARTED';
-  deliveryDate: string | null;
-  attachments: string[];
-  notes?: string;
-}
+const useProjectEmployee = () => {
+  const progress = 50;
 
-export interface UserInfo {
-  name: string;
-  avatar?: string;
-}
-
-const useDetails = () => {
-  const [progress, setProgress] = useState(50);
-  const [userInfo, setUserInfo] = useState<UserInfo>({
-    name: 'Mohammed Eltawil',
-  });
-  const [dateRange, setDateRange] = useState({
+  const dateRange = {
     startDate: '1 May 2024',
     endDate: '15 May 2024',
-  });
+  };
 
-  const [taskType, setTaskType] = useState('Front-End');
+  const taskType = 'Front-End';
 
   // Sample tasks data based on the image
   const [tasks, setTasks] = useState<Task[]>([
     {
       id: '1',
-      title: 'Sketch',
+      name: 'Sketch',
       startDate: '1 May',
       endDate: '5 May',
-      state: 'COMPLETED',
+      status: 'completed',
       deliveryDate: '4 MAY',
       attachments: ['pdfifvslu394458', 'pdfifvslu394458'],
       notes: 'Nice Slash Ahead You Start With Next Task',
     },
     {
       id: '2',
-      title: 'Sketch',
+      name: 'Sketch',
       startDate: '1 May',
       endDate: '5 May',
-      state: 'IN PROGRESS',
+      status: 'in_progress',
       deliveryDate: null,
       attachments: ['pdfifvslu394456'],
       notes: '',
     },
     {
       id: '3',
-      title: 'Sketch',
+      name: 'Sketch',
       startDate: '1 May',
       endDate: '5 May',
-      state: 'NOT STARTED',
+      status: 'pending',
       deliveryDate: null,
       attachments: [],
       notes: '',
     },
     {
       id: '4',
-      title: 'Sketch',
+      name: 'Sketch',
       startDate: '1 May',
       endDate: '5 May',
-      state: 'NOT STARTED',
+      status: 'completed',
       deliveryDate: null,
       attachments: [],
       notes: '',
@@ -79,7 +62,6 @@ const useDetails = () => {
 
   return {
     progress,
-    userInfo,
     dateRange,
     tasks,
     updateTaskNote,
@@ -87,4 +69,4 @@ const useDetails = () => {
   };
 };
 
-export default useDetails;
+export default useProjectEmployee;

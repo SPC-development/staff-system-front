@@ -1,29 +1,28 @@
 'use client';
+
 import React from 'react';
 import PageHeader from '@/components/ui/navigation/PageHeader';
-import useDetails from './useDetails';
-import Image from 'next/image';
+import useProjectEmployee from './useProjectEmployee';
 import Link from 'next/link';
-
-import userImage from '@/public/images/users/avatar.jpeg';
 
 import ProgressBar from '@/components/ui/display/ProgressBar';
 import Card from '@/components/ui/display/Card';
 import { H3 } from '@/components/ui/typography/Heading';
 import Text from '@/components/ui/typography/Text';
 import DateRange from '@/components/ui/display/DateRange';
+import CardUser from '@/components/ui/display/CardUser';
+import { STATUS_COLORS } from '@/utils/constants';
 
-const Details = () => {
-  const { progress, userInfo, dateRange, tasks, updateTaskNote, taskType } = useDetails();
+const ProjectEmployee = () => {
+  const { progress, dateRange, tasks, updateTaskNote, taskType } = useProjectEmployee();
 
   return (
-    <div className="w-full mx-auto p-4">
+    <>
       <PageHeader title={taskType} addBackButton />
 
       {/* User info and date range */}
-      <div className="flex items-center mt-8 mb-10">
-        <Image src={userImage} alt={userInfo.name} className="w-12 h-12 mr-5 rounded-full bg-gray-200" />
-        <H3 className="text-gray-700 font-medium mr-auto">{userInfo.name}</H3>
+      <div className="flex justify-between items-center mt-8 mb-10">
+        <CardUser avatar="/images/users/avatar.jpeg" firstname="Mohammed" lastname="Altaweel" />
         <DateRange startDate={dateRange.startDate} endDate={dateRange.endDate} />
       </div>
 
@@ -45,7 +44,7 @@ const Details = () => {
         {tasks.map((task) => (
           <Card key={task.id} color="white" borderColor="gray" className="shadow-md">
             <div className="flex justify-between items-center mb-2">
-              <H3>{task.title}</H3>
+              <H3>{task.name}</H3>
               <Text size="lg">
                 {task.startDate} — {task.endDate}
               </Text>
@@ -54,17 +53,8 @@ const Details = () => {
             <div className="py-2">
               <div className="flex justify-between items-center">
                 <Text size="lg">State</Text>
-                <Text
-                  size="lg"
-                  className={`${
-                    task.state === 'COMPLETED'
-                      ? 'text-green-500'
-                      : task.state === 'IN PROGRESS'
-                        ? 'text-orange-500'
-                        : 'text-gray-400'
-                  }`}
-                >
-                  {task.state.replace('_', ' ')}
+                <Text size="lg" className={`text-${STATUS_COLORS[task.status]}-default`}>
+                  {task.status}
                 </Text>
               </div>
             </div>
@@ -82,13 +72,14 @@ const Details = () => {
                   Attachments
                 </Text>
                 <div className="flex flex-col gap-1">
-                  {task.attachments.map((attachment, index) => (
-                    <Link key={index} href={`/attachment/${attachment}`} target="_blank" rel="noopener noreferrer">
-                      <Text size="lg" className="bg-gray-50 text-primary-default p-1 rounded-md">
-                        {attachment}
-                      </Text>
-                    </Link>
-                  ))}
+                  {task.attachments &&
+                    task.attachments.map((attachment, index) => (
+                      <Link key={index} href={`/attachment/${attachment}`} target="_blank" rel="noopener noreferrer">
+                        <Text size="lg" className="bg-gray-50 text-primary-default p-1 rounded-md">
+                          {attachment}
+                        </Text>
+                      </Link>
+                    ))}
                 </div>
               </div>
             </div>
@@ -116,8 +107,8 @@ const Details = () => {
           </Card>
         ))}
       </div>
-    </div>
+    </>
   );
 };
 
-export default Details;
+export default ProjectEmployee;
