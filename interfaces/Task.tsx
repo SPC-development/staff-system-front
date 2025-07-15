@@ -1,15 +1,15 @@
-import { taskStatus } from '@/utils/types';
-import { Moment } from 'moment';
+import { TaskStatus } from '@/utils/types';
 import Employee from './Employee';
 
 export interface Task {
   id: string;
   name: string;
-  numero: number;
+  numero?: number;
   color?: string;
-  startDate: Moment;
-  endDate?: Moment;
-  status?: taskStatus;
+  startDate: string;
+  endDate?: string;
+  deliveryDate: string|null,
+  status: TaskStatus;
   attachments?: Array<string>;
   notes?: string;
   employee?: Employee;
