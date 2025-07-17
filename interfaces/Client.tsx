@@ -3,7 +3,7 @@ export interface Client {
   firstName: string;
   lastName: string;
   country: string;
-  noId: string;
+  idNumber: string;
   classification: string;
   evaluation: string;
   preCoop: string;
