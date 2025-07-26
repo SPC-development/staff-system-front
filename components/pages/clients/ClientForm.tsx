@@ -12,6 +12,8 @@ import Client from '@/interfaces/Client';
 import { COUNTRIES, CLASSIFICATIONS, EVALUATIONS, PRE_COOPERATIONS, TOTAL_PROJECTS } from '@/utils/constants';
 import * as yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
+import { useCreateClientMutation } from '@/redux/services/endPoints/clientEndPoint';
+import { useRouter } from 'next/navigation';
 
 interface ClientFormProps {
   id?: string;
@@ -53,10 +55,11 @@ const validationSchema = yup.object().shape({
     .min(2, 'Last name must be at least 2 characters')
     .max(50, 'Last name must not exceed 50 characters'),
   country: yup.string().required('Country is required'),
-  noId: yup
+  identityNumber: yup
     .string()
     .required('Identity number is required')
-    .matches(/^[0-9]+$/, 'Identity number must be numeric'),
+    .matches(/^[0-9]+$/, 'Identity number must be numeric')
+    .max(9, 'Identity number must be shorter than or equal 9 digits'),
   classification: yup.string().required('Classification is required'),
   evaluation: yup.string().required('Evaluation is required'),
   preCoop: yup.string().required('Pre-cooperation is required'),
@@ -65,9 +68,9 @@ const validationSchema = yup.object().shape({
 
 const ClientForm = ({ id }: ClientFormProps) => {
   const [isHovering, setIsHovering] = useState(false);
-
-  // Get client by Id from Redux Store:
-  // const client = useSelector();
+  const [createClient, { isLoading }] = useCreateClientMutation();
+  const [errorMessage, setErrorMessage] = useState<string>('');
+  const router = useRouter();
 
   const {
     control,
@@ -83,7 +86,7 @@ const ClientForm = ({ id }: ClientFormProps) => {
       firstName: '',
       lastName: '',
       country: '',
-      noId: '',
+      identityNumber: '',
       classification: '',
       evaluation: '',
       preCoop: '',
@@ -158,9 +161,14 @@ const ClientForm = ({ id }: ClientFormProps) => {
     </div>
   );
 
-  const onSubmit = (data: Client) => {
-    console.log('Submitting form:', data);
-    // Dispatch Redux
+  const onSubmit = async (data: Client) => {
+    setErrorMessage('');
+    try {
+      await createClient(data).unwrap();
+      router.push('/clients');
+    } catch (err: any) {
+      setErrorMessage(err?.data?.message || 'Failed to create client. Please try again.');
+    }
   };
 
   return (
@@ -223,17 +231,17 @@ const ClientForm = ({ id }: ClientFormProps) => {
         </FormRow>
 
         <FormRow>
-          <Label htmlFor="no-id">No. Identity</Label>
+          <Label htmlFor="identityNumber">No. Identity</Label>
           <Controller
-            name="noId"
+            name="identityNumber"
             control={control}
             render={({ field }) => (
               <TextInput
-                id="no-id"
+                id="identityNumber"
                 type="text"
                 placeholder="Ex: 41581252"
                 {...field}
-                error={Boolean(errors.noId?.message)}
+                error={Boolean(errors.identityNumber?.message)}
               />
             )}
           />
@@ -258,9 +266,11 @@ const ClientForm = ({ id }: ClientFormProps) => {
         ))}
       </div>
 
+      {errorMessage && <div className="text-red-500 text-xl my-4">{errorMessage}</div>}
+
       <div className="flex justify-end pt-20">
-        <Button className="py-2 px-10" type="submit" disabled={!isValid}>
-          {id ? 'Save Changes' : 'Add Client'}
+        <Button className="py-2 px-10" type="submit" disabled={!isValid || isLoading}>
+          {isLoading ? 'Saving...' : id ? 'Save Changes' : 'Add Client'}
         </Button>
       </div>
     </form>
