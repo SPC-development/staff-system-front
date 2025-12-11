@@ -1,11 +1,11 @@
 import { classNames } from '@/utils/utils';
-import { 
-  useReactTable, 
-  getCoreRowModel, 
-  flexRender, 
+import {
+  useReactTable,
+  getCoreRowModel,
+  flexRender,
   ColumnDef,
   OnChangeFn,
-  PaginationState
+  PaginationState,
 } from '@tanstack/react-table';
 interface TableProps<TData> {
   columns: ColumnDef<TData, any>[];
@@ -15,12 +15,12 @@ interface TableProps<TData> {
   pagination?: PaginationState;
 }
 
-const Table = <TData,>({ 
-  columns, 
-  data, 
+const Table = <TData,>({
+  columns,
+  data,
   pageCount,
   onPaginationChange,
-  pagination = { pageIndex: 0, pageSize: 10 }
+  pagination = { pageIndex: 0, pageSize: 10 },
 }: TableProps<TData>) => {
   const table = useReactTable({
     columns,
@@ -30,7 +30,7 @@ const Table = <TData,>({
     pageCount,
     onPaginationChange,
     state: {
-      pagination
+      pagination,
     },
   });
 

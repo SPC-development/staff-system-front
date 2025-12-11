@@ -73,6 +73,13 @@ const SideBar = () => {
           <PeopleOutlineSharpIcon fontSize="medium" />
           Meetings
         </Link>
+        <Link
+          href={PATHS.ATTENDANCE}
+          className={`flex gap-3 items-center  ${pathname === PATHS.ATTENDANCE ? 'text-primary-default' : 'text-secondary-default'}`}
+        >
+          <Image src={'/attenIcon.png'} alt="attendance icon" width={24} height={24} />
+          Attendance
+        </Link>
         <Link href={PATHS.PROJECT_ESTIMATE} className="flex gap-3">
           {/* <Image src={projects} alt="" /> */}
           Project Estimate
