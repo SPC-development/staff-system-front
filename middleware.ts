@@ -8,18 +8,18 @@ export function middleware(req: NextRequest) {
   }
   const refreshToken = req.cookies.get('refreshToken')?.value.trim();
 
-  // if (!refreshToken) {
-  //   const response = NextResponse.redirect(new URL(PATHS.AUTH.LOGIN, req.url));
+  if (!refreshToken) {
+    const response = NextResponse.redirect(new URL(PATHS.AUTH.LOGIN, req.url));
 
-  //   response.cookies.set('targetPath', req.nextUrl.pathname, {
-  //     path: '/',
-  //     httpOnly: false,
-  //     secure: process.env.NODE_ENV === 'production',
-  //     sameSite: 'strict',
-  //   });
+    response.cookies.set('targetPath', req.nextUrl.pathname, {
+      path: '/',
+      httpOnly: false,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'strict',
+    });
 
-  //   return response;
-  // }
+    return response;
+  }
 
   return NextResponse.next();
 }

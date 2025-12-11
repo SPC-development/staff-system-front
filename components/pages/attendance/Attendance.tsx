@@ -77,7 +77,7 @@ const Attendance = () => {
 
       <Link href={PATHS.ATTENDANCEID}>
         <div>
-          {AttendanceData.map((employee, index) => (
+          {AttendanceData.map((employee) => (
             <div
               key={employee.id}
               className="grid grid-cols-12 gap-4 items-center px-4 hover:bg-primary-light transition duration-150 cursor-pointer p-[20px]"
