@@ -1,125 +1,130 @@
 'use client';
+
 import { AttendanceData } from '@/mock/AttendanceData';
 import Image from 'next/image';
 import Link from 'next/link';
 import { PATHS } from '@/utils/router.helper';
+import { useState } from 'react';
+import moment from 'moment'; // تأكد إنك مثبت moment: npm install moment
 
 const Attendance = () => {
+  const [sortAscending, setSortAscending] = useState(false);
+
+  // حالة الشهر الحالي - نبدأ من مايو 2024
+  const [currentMonth, setCurrentMonth] = useState(moment('2024-05-01'));
+
+  // دالة للذهاب للشهر السابق
+  const goToPreviousMonth = () => {
+    setCurrentMonth((prev) => prev.clone().subtract(1, 'month'));
+  };
+
+  // دالة للذهاب للشهر التالي
+  const goToNextMonth = () => {
+    setCurrentMonth((prev) => prev.clone().add(1, 'month'));
+  };
+
+  // ترتيب البيانات (نفس اللي قبل)
+  const sortedData = [...AttendanceData].sort((a, b) => {
+    if (sortAscending) {
+      return a.attendanceDays - b.attendanceDays;
+    }
+    return b.attendanceDays - a.attendanceDays;
+  });
+
+  const toggleSort = () => setSortAscending((prev) => !prev);
+
   return (
-    // 1. Header Section
-    <div className="p-6 bg-white rounded-lg">
-      <h1 className="text-3xl font-bold text-gray-800 mb-8">Attendance Report</h1>
-      <div className="grid grid-cols-2 items-center w-full mb-10">
-        <div className="col-span-1 flex items-center">
-          <div className="ml-2 cursor-pointer">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth="2"
-              stroke="currentColor"
-              className="w-5 h-5 text-black-400/90"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+    <div className="p-4 sm:p-6 lg:p-8 bg-white rounded-lg">
+      <h1 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-6">Attendance Report</h1>
+
+      {/* Top Bar - التاريخ + زر الترتيب */}
+      <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-8">
+        {/* Date Selector - شغال دلوقتي */}
+        <div className="flex items-center gap-4">
+          <button onClick={goToPreviousMonth} className="p-2 hover:bg-gray-100 rounded-lg transition active:scale-95">
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
-          </div>
+          </button>
 
-          <span className="mx-3 text-2xl text-center font-semibold text-primary-default">May 2024</span>
+          <span className="text-xl sm:text-2xl font-semibold text-primary-default min-w-[140px] text-center">
+            {currentMonth.format('MMMM YYYY')}
+          </span>
 
-          <div className="ml-2 cursor-pointer">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth="2"
-              stroke="currentColor"
-              className="w-5 h-5 text-black-400/90"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+          <button onClick={goToNextMonth} className="p-2 hover:bg-gray-100 rounded-lg transition active:scale-95">
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
-          </div>
-        </div>
-
-        <div className="col-span-1 flex justify-end">
-          <button
-            type="button"
-            className="
-            inline-flex items-center justify-between
-            px-5 py-3 
-            border border-gray-300 rounded-lg 
-            bg-white text-primary-default
-            focus:outline-none focus:ring-1 focus:ring-primary-light -500
-          "
-          >
-            <span className="fontWeight-normal text-2xl">Least To Most</span>
-            <div className="ml-2 rotate-90">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth="2"
-                stroke="currentColor"
-                className="w-6 h-6 top-2"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
-            </div>
           </button>
         </div>
+
+        {/* Sort Button */}
+        <button
+          onClick={toggleSort}
+          className="flex items-center gap-3 px-6 py-3 border border-gray-300 rounded-xl bg-white hover:bg-gray-50 transition-shadow shadow-sm"
+        >
+          <span className="font-medium text-xl text-primary-dark">
+            {sortAscending ? 'Least To Most' : 'Most To Least'}
+          </span>
+          <svg
+            className={`w-5 h-5 transition-transform ${sortAscending ? 'rotate-90' : '-rotate-90'}`}
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
       </div>
 
-      {/* 2. Table Structure (Headers)  */}
-      <div className=" p-[20px] mb-4  rounded-lg grid grid-cols-12 gap-4 font-semibold bg-primary-light text-primary-dark ">
+      {/* باقي الكود زي ما هو... */}
+      <div className="hidden lg:grid grid-cols-12 gap-6 px-6 py-4 bg-primary-light/30 rounded-xl font-semibold text-primary-dark">
         <div className="col-span-6">Employee</div>
         <div className="col-span-3">Attendance</div>
         <div className="col-span-2">Absence</div>
+        <div className="col-span-1"></div>
       </div>
 
-      <Link href={PATHS.ATTENDANCEID}>
-        <div>
-          {AttendanceData.map((employee) => (
-            <div
-              key={employee.id}
-              className="grid grid-cols-12 gap-4 items-center px-4 hover:bg-primary-light transition duration-150 cursor-pointer p-[20px]"
-              // onClick={() => (`/attendance/${employee.id}`)}
-            >
-              {/* Employee Column */}
-              <div className="col-span-6 flex items-center space-x-3">
+      <div className="space-y-3 mt-4">
+        {sortedData.map((employee) => (
+          <Link key={employee.id} href={PATHS.ATTENDANCEID.replace('[id]', employee.id)} className="block">
+            <div className="grid grid-cols-12 gap-4 items-center p-4 sm:p-6 rounded-xl hover:bg-primary-light/20 transition-all bg-gray-50 lg:bg-transparent">
+              <div className="col-span-12 lg:col-span-6 flex items-center gap-4">
                 <Image
-                  className="w-8 h-8 rounded-full object-cover"
                   src={employee.photo}
                   alt={employee.name}
-                  width={32}
-                  height={32}
+                  width={48}
+                  height={48}
+                  className="w-12 h-12 rounded-full object-cover border-2 border-white shadow-md"
                 />
-                <span className="font-medium fontSize-lg  text-secondary-dark">{employee.name}</span>
+                <div>
+                  <p className="font-semibold text-gray-800 truncate">{employee.name}</p>
+                  <div className="lg:hidden mt-2 space-y-1 text-sm text-gray-600">
+                    <div>
+                      Present: <span className="font-medium">{employee.attendanceDays} days</span>
+                    </div>
+                    <div>
+                      Absent: <span className="font-medium">{employee.absenceDays} days</span>
+                    </div>
+                  </div>
+                </div>
               </div>
 
-              {/* Attendance Column */}
-              <div className="col-span-3 text-gray-600">{employee.attendanceDays} Days</div>
+              <div className="hidden lg:block col-span-3 text-gray-700 font-medium">{employee.attendanceDays} Days</div>
 
-              {/* Absence Column */}
-              <div className="col-span-2 text-gray-600">{employee.absenceDays} Days</div>
+              <div className="hidden lg:block col-span-2 text-gray-700 font-medium">{employee.absenceDays} Days</div>
 
-              {/* Arrow Icon */}
-              <div className="col-span-1 flex justify-end">
-                <div className="bg-blue-light p-2 rounded-md flex items-center justify-center">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    strokeWidth="2"
-                    stroke="currentColor"
-                    className="w-4 h-4 text-gray-500"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+              <div className="col-span-12 lg:col-span-1 flex justify-end">
+                <div className="p-3 bg-primary-light/30 rounded-xl">
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
                 </div>
               </div>
             </div>
-          ))}
-        </div>
-      </Link>
+          </Link>
+        ))}
+      </div>
     </div>
   );
 };

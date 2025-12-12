@@ -13,6 +13,7 @@ import LogoutIcon from '@mui/icons-material/Logout';
 import TopicSharpIcon from '@mui/icons-material/TopicSharp';
 import { usePathname } from 'next/navigation';
 import Image from 'next/image';
+import FactCheckIcon from '@mui/icons-material/AssignmentTurnedIn';
 import logo from '/public/images/logo.svg';
 
 const SideBar = () => {
@@ -77,7 +78,7 @@ const SideBar = () => {
           href={PATHS.ATTENDANCE}
           className={`flex gap-3 items-center  ${pathname === PATHS.ATTENDANCE ? 'text-primary-default' : 'text-secondary-default'}`}
         >
-          <Image src={'/attenIcon.png'} alt="attendance icon" width={24} height={24} />
+          <FactCheckIcon fontSize="medium" />
           Attendance
         </Link>
         <Link href={PATHS.PROJECT_ESTIMATE} className="flex gap-3">
