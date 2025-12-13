@@ -14,7 +14,7 @@ const PAGE_SIZE = 10;
 
 const Employees = () => {
   const [pagination, setPagination] = useState({
-    pageIndex: 0, 
+    pageIndex: 0,
     pageSize: PAGE_SIZE,
   });
   const [nameFilter, setNameFilter] = useState('');
@@ -27,7 +27,7 @@ const Employees = () => {
   }, [nameFilter]);
 
   useEffect(() => {
-    setPagination(prev => ({ ...prev, pageIndex: 0 }));
+    setPagination((prev) => ({ ...prev, pageIndex: 0 }));
   }, [nameFilter]);
 
   const paginatedData = useMemo(() => {
@@ -89,12 +89,14 @@ const Employees = () => {
   return (
     <Card borderColor="primary" color="white" className="mt-8 py-6 px-6 mb-8 flex flex-col gap-12">
       <div className="flex justify-between">
-        <PageHeader 
-          title="Total Employees" 
+        <PageHeader
+          title="Total Employees"
           button={{
-            children: "Add Employee",
-            handleClick: () => { /* Add logic */ }
-          }} 
+            children: 'Add Employee',
+            handleClick: () => {
+              /* Add logic */
+            },
+          }}
         />
         <div className="mt-10">
           <TextInput
@@ -107,9 +109,9 @@ const Employees = () => {
           />
         </div>
       </div>
-      
-      <Table 
-        columns={columns} 
+
+      <Table
+        columns={columns}
         data={paginatedData}
         pageCount={pageCount}
         onPaginationChange={setPagination}

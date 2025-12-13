@@ -8,7 +8,7 @@ export interface Task {
   color?: string;
   startDate: string;
   endDate?: string;
-  deliveryDate: string|null,
+  deliveryDate: string | null;
   status: TaskStatus;
   attachments?: Array<string>;
   notes?: string;
