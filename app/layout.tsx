@@ -10,9 +10,6 @@ import StoreProvider from './StoreProvider';
 export const metadata: Metadata = {
   title: 'SPC',
   description: 'Staff Management System',
-  icons: {
-    icon: '/images/logo.png',
-  },
 };
 
 const RootLayout = async ({ children }: Readonly<{ children: ReactNode }>) => {
