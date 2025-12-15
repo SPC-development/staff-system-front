@@ -3,10 +3,13 @@ export const PATHS = {
     ROOT: '/',
     NOTIFICATIONS: '/notifications',
   },
-  MEETINGS: '/meetings',
   EMPLOYEES: '/employees',
+  CLIENTS: '/clients',
+  MEETINGS: '/meetings',
   ATTENDANCE: '/attendance',
   ATTENDANCEID: '/attendance/id',
+  RECIPTVOUCHER: '/receiptvoucher',
+  CONTRACT: '/contract',
   PROJECTS: {
     ROOT: '/projects',
     CREATE: '/projects/create',
@@ -26,7 +29,7 @@ export const PATHS = {
   },
   SETTINGS: '/settings',
   SUPPORT: '/support',
-  PROJECT_ESTIMATE: 'projects/estimate',
+  PROJECTESTIMATE: '/projects/estimate',
 };
 
 export function isAuthPath(pathname: string): boolean {

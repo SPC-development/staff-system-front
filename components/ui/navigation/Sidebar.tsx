@@ -2,8 +2,6 @@
 import React from 'react';
 import HomeIcon from '@mui/icons-material/Home';
 import EmployeeIcon from '@mui/icons-material/Group';
-import ReviewsIcon from '@mui/icons-material/Reviews';
-import SupportAgentSharpIcon from '@mui/icons-material/SupportAgentSharp';
 import PeopleOutlineSharpIcon from '@mui/icons-material/PeopleOutlineSharp';
 import SettingsIcon from '@mui/icons-material/Settings';
 import Link from 'next/link';
@@ -14,6 +12,10 @@ import TopicSharpIcon from '@mui/icons-material/TopicSharp';
 import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import FactCheckIcon from '@mui/icons-material/AssignmentTurnedIn';
+import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
+import PeopleAlt from '@mui/icons-material/PeopleAlt';
+import Assignment from '@mui/icons-material/Assignment';
+import Receipt from '@mui/icons-material/Receipt';
 import logo from '/public/images/logo.svg';
 
 const SideBar = () => {
@@ -25,8 +27,8 @@ const SideBar = () => {
   };
 
   return (
-    <div className="relative bg-white-default rounded-r-lg shadow-[0_0_60px_-10px_#ddd] w-[273px] h-full">
-      <Link href={PATHS.HOME.ROOT} className="">
+    <div className="relative bg-white-default rounded-r-lg shadow-[0_0_60px_-10px_#ddd] w-[273px] pb-6 min-h-screen">
+      <Link href={PATHS.HOME.ROOT}>
         <span className="overflow-hidden w-20 h-20 rounded-full ">
           <Image src={logo} alt="logo" width={0} height={0} className="w-full h-auto absolute " />
         </span>
@@ -47,25 +49,18 @@ const SideBar = () => {
           Employees
         </Link>
         <Link
+          href={PATHS.CLIENTS}
+          className={`flex gap-3 items-center  ${pathname === PATHS.CLIENTS ? 'text-primary-default' : 'text-secondary-default'}`}
+        >
+          <PeopleAlt fontSize="medium" />
+          Clients
+        </Link>
+        <Link
           href={PATHS.PROJECTS.ROOT}
-          className={`flex gap-3 items-center  ${pathname.startsWith(PATHS.PROJECTS.ROOT) ? 'text-primary-default' : 'text-secondary-default'}`}
+          className={`flex gap-3 items-center  ${pathname === PATHS.PROJECTS.ROOT ? 'text-primary-default' : 'text-secondary-default'}`}
         >
           <TopicSharpIcon fontSize="medium" />
           <p>Projects</p>
-        </Link>
-        <Link
-          href={PATHS.RATINGS.ROOT}
-          className={`flex gap-3 items-center  ${pathname.startsWith(PATHS.RATINGS.ROOT) ? 'text-primary-default' : 'text-secondary-default'}`}
-        >
-          <ReviewsIcon fontSize="medium" />
-          Ratings
-        </Link>
-        <Link
-          href={PATHS.SUPPORT}
-          className={`flex gap-3 items-center  ${pathname === PATHS.SUPPORT ? 'text-primary-default' : 'text-secondary-default'}`}
-        >
-          <SupportAgentSharpIcon fontSize="medium" />
-          Support
         </Link>
         <Link
           href={PATHS.MEETINGS}
@@ -81,9 +76,26 @@ const SideBar = () => {
           <FactCheckIcon fontSize="medium" />
           Attendance
         </Link>
-        <Link href={PATHS.PROJECT_ESTIMATE} className="flex gap-3">
-          {/* <Image src={projects} alt="" /> */}
+        <Link 
+          href={PATHS.PROJECTESTIMATE} 
+          className={`flex gap-3 items-center  ${pathname === PATHS.PROJECTESTIMATE ? 'text-primary-default' : 'text-secondary-default'}`}
+        >
+          <DescriptionOutlinedIcon fontSize="medium" />
           Project Estimate
+        </Link>
+        <Link
+          href={PATHS.RECIPTVOUCHER}
+          className={`flex gap-3 items-center  ${pathname === PATHS.RECIPTVOUCHER ? 'text-primary-default' : 'text-secondary-default'}`}
+        >
+          <Receipt fontSize="medium" />
+          Receipt voucher
+        </Link>     
+        <Link
+          href={PATHS.CONTRACT}
+          className={`flex gap-3 items-center  ${pathname === PATHS.CONTRACT ? 'text-primary-default' : 'text-secondary-default'}`}
+        >
+          <Assignment fontSize="medium" />
+          Contract
         </Link>
       </div>
       <div className="flex items-center justify-center">
