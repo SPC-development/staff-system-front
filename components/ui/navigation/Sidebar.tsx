@@ -1,22 +1,20 @@
 'use client';
 import React from 'react';
-import HomeIcon from '@mui/icons-material/Home';
-import EmployeeIcon from '@mui/icons-material/Group';
-import PeopleOutlineSharpIcon from '@mui/icons-material/PeopleOutlineSharp';
 import SettingsIcon from '@mui/icons-material/Settings';
 import Link from 'next/link';
 import { PATHS } from '@/utils/router.helper';
 import { useLogout } from '@/components/pages/auth/logout/useLogout';
 import LogoutIcon from '@mui/icons-material/Logout';
-import TopicSharpIcon from '@mui/icons-material/TopicSharp';
 import { usePathname } from 'next/navigation';
 import Image from 'next/image';
-import FactCheckIcon from '@mui/icons-material/AssignmentTurnedIn';
-import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
-import PeopleAlt from '@mui/icons-material/PeopleAlt';
-import Assignment from '@mui/icons-material/Assignment';
-import Receipt from '@mui/icons-material/Receipt';
 import logo from '/public/images/logo.svg';
+import HomeIcon from '@/components/icons/HomeIcon';
+import EmployeesIcon from '@/components/icons/EmployeesIcon';
+import ClientsIcon from '@/components/icons/ClientsIcon';
+import MeetingsIcon from '@/components/icons/MeetingsIcon';
+import ProjectEsIcon from '@/components/icons/ProjectEsIcon';
+import ReceiptVoucherIcon from '@/components/icons/ReceiptVoucherIcon';
+import ContractIcon from '@/components/icons/ContractIcon';
 
 const SideBar = () => {
   const { logout } = useLogout();
@@ -38,63 +36,63 @@ const SideBar = () => {
           href={PATHS.HOME.ROOT}
           className={`flex gap-3 items-center  ${pathname === PATHS.HOME.ROOT ? 'text-primary-default' : 'text-secondary-default'}`}
         >
-          <HomeIcon fontSize="medium" />
+          <HomeIcon /> 
           Home
         </Link>
         <Link
           href={PATHS.EMPLOYEES}
           className={`flex gap-3 items-center  ${pathname === PATHS.EMPLOYEES ? 'text-primary-default' : 'text-secondary-default'}`}
         >
-          <EmployeeIcon fontSize="medium" />
+          <EmployeesIcon />
           Employees
         </Link>
         <Link
           href={PATHS.CLIENTS}
           className={`flex gap-3 items-center  ${pathname === PATHS.CLIENTS ? 'text-primary-default' : 'text-secondary-default'}`}
         >
-          <PeopleAlt fontSize="medium" />
+          <ClientsIcon />
           Clients
         </Link>
         <Link
           href={PATHS.PROJECTS.ROOT}
           className={`flex gap-3 items-center  ${pathname === PATHS.PROJECTS.ROOT ? 'text-primary-default' : 'text-secondary-default'}`}
         >
-          <TopicSharpIcon fontSize="medium" />
+          <EmployeesIcon />
           <p>Projects</p>
         </Link>
         <Link
           href={PATHS.MEETINGS}
           className={`flex gap-3 items-center  ${pathname === PATHS.MEETINGS ? 'text-primary-default' : 'text-secondary-default'}`}
         >
-          <PeopleOutlineSharpIcon fontSize="medium" />
+          <MeetingsIcon />
           Meetings
         </Link>
         <Link
           href={PATHS.ATTENDANCE}
           className={`flex gap-3 items-center  ${pathname === PATHS.ATTENDANCE ? 'text-primary-default' : 'text-secondary-default'}`}
         >
-          <FactCheckIcon fontSize="medium" />
+          <EmployeesIcon />
           Attendance
         </Link>
         <Link 
           href={PATHS.PROJECTESTIMATE} 
           className={`flex gap-3 items-center  ${pathname === PATHS.PROJECTESTIMATE ? 'text-primary-default' : 'text-secondary-default'}`}
         >
-          <DescriptionOutlinedIcon fontSize="medium" />
+          <ProjectEsIcon />
           Project Estimate
         </Link>
         <Link
           href={PATHS.RECIPTVOUCHER}
           className={`flex gap-3 items-center  ${pathname === PATHS.RECIPTVOUCHER ? 'text-primary-default' : 'text-secondary-default'}`}
         >
-          <Receipt fontSize="medium" />
+          <ReceiptVoucherIcon />
           Receipt voucher
         </Link>     
         <Link
           href={PATHS.CONTRACT}
           className={`flex gap-3 items-center  ${pathname === PATHS.CONTRACT ? 'text-primary-default' : 'text-secondary-default'}`}
         >
-          <Assignment fontSize="medium" />
+          <ContractIcon />
           Contract
         </Link>
       </div>
