@@ -36,7 +36,7 @@ const SideBar = () => {
           href={PATHS.HOME.ROOT}
           className={`flex gap-3 items-center  ${pathname === PATHS.HOME.ROOT ? 'text-primary-default' : 'text-secondary-default'}`}
         >
-          <HomeIcon /> 
+          <HomeIcon />
           Home
         </Link>
         <Link
@@ -74,8 +74,8 @@ const SideBar = () => {
           <EmployeesIcon />
           Attendance
         </Link>
-        <Link 
-          href={PATHS.PROJECTESTIMATE} 
+        <Link
+          href={PATHS.PROJECTESTIMATE}
           className={`flex gap-3 items-center  ${pathname === PATHS.PROJECTESTIMATE ? 'text-primary-default' : 'text-secondary-default'}`}
         >
           <ProjectEsIcon />
@@ -87,7 +87,7 @@ const SideBar = () => {
         >
           <ReceiptVoucherIcon />
           Receipt voucher
-        </Link>     
+        </Link>
         <Link
           href={PATHS.CONTRACT}
           className={`flex gap-3 items-center  ${pathname === PATHS.CONTRACT ? 'text-primary-default' : 'text-secondary-default'}`}
