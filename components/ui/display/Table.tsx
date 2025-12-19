@@ -1,3 +1,4 @@
+'use client';
 import { classNames } from '@/utils/utils';
 import {
   useReactTable,
@@ -7,12 +8,14 @@ import {
   OnChangeFn,
   PaginationState,
 } from '@tanstack/react-table';
+
 interface TableProps<TData> {
   columns: ColumnDef<TData, any>[];
   data: TData[];
   pageCount?: number;
   onPaginationChange?: OnChangeFn<PaginationState>;
   pagination?: PaginationState;
+  className?: string;
 }
 
 const Table = <TData,>({
@@ -21,6 +24,7 @@ const Table = <TData,>({
   pageCount,
   onPaginationChange,
   pagination = { pageIndex: 0, pageSize: 10 },
+  className = '',
 }: TableProps<TData>) => {
   const table = useReactTable({
     columns,
@@ -35,7 +39,7 @@ const Table = <TData,>({
   });
 
   return (
-    <div>
+    <div className={classNames('w-full', className)}>
       <table className="w-full">
         <thead>
           {table.getHeaderGroups().map((headerGroup) => (
@@ -43,14 +47,14 @@ const Table = <TData,>({
               {headerGroup.headers.map((header, index) => (
                 <th
                   className={classNames(
-                    'bg-secondary-light py-4 px-6 text-start text-xl font-normal',
+                    'bg-secondary-light py-2 px-2 md:py-4 md:px-6 text-start text-sm md:text-xl font-normal',
                     index === 0 ? 'first:rounded-tl-lg' : '',
                     index === headerGroup.headers.length - 1 ? 'last:rounded-tr-lg' : ''
                   )}
                   colSpan={header.colSpan}
                   key={header.column.id}
                 >
-                  {flexRender(header.column.columnDef.header, header.getContext())}
+                  <div className="truncate">{flexRender(header.column.columnDef.header, header.getContext())}</div>
                 </th>
               ))}
             </tr>
@@ -62,9 +66,11 @@ const Table = <TData,>({
               {row.getVisibleCells().map((cell) => (
                 <td
                   key={cell.id}
-                  className="py-4 px-6 text-start text-xl font-normal border-b-1 border-x-secondary-light"
+                  className="py-2 px-2 md:py-4 md:px-6 text-start text-sm md:text-xl font-normal border-b-1 border-x-secondary-light"
                 >
-                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  <div className="max-w-full overflow-hidden">
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </div>
                 </td>
               ))}
             </tr>
@@ -73,19 +79,19 @@ const Table = <TData,>({
       </table>
 
       {onPaginationChange && (
-        <div className="flex justify-center mt-4 gap-2">
+        <div className="flex flex-col sm:flex-row justify-center items-center gap-2 mt-4">
           <button
-            className="px-4 py-1 border rounded disabled:opacity-50"
+            className="px-3 py-1 text-sm border rounded disabled:opacity-50 w-full sm:w-auto"
             onClick={() => table.previousPage()}
             disabled={!table.getCanPreviousPage()}
           >
             Previous
           </button>
-          <span className="px-4 py-1">
+          <span className="px-3 py-1 text-sm text-center">
             Page {table.getState().pagination.pageIndex + 1} of {table.getPageCount()}
           </span>
           <button
-            className="px-4 py-1 border rounded disabled:opacity-50"
+            className="px-3 py-1 text-sm border rounded disabled:opacity-50 w-full sm:w-auto"
             onClick={() => table.nextPage()}
             disabled={!table.getCanNextPage()}
           >

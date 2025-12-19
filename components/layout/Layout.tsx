@@ -1,6 +1,6 @@
 'use client';
 
-import React, { ReactNode } from 'react';
+import React, { ReactNode, useState, useEffect } from 'react';
 import SideBar from '@/components/ui/navigation/Sidebar';
 import Navbar from '@/components/ui/navigation/Navbar';
 import { usePathname } from 'next/navigation';
@@ -8,6 +8,14 @@ import { isAuthPath } from '@/utils/router.helper';
 
 export default function Layout({ children }: Readonly<{ children: ReactNode }>) {
   const pathname = usePathname();
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkIfMobile = () => setIsMobile(window.innerWidth < 768);
+    checkIfMobile();
+    window.addEventListener('resize', checkIfMobile);
+    return () => window.removeEventListener('resize', checkIfMobile);
+  }, []);
 
   if (isAuthPath(pathname)) {
     return <>{children}</>;
@@ -15,12 +23,25 @@ export default function Layout({ children }: Readonly<{ children: ReactNode }>) 
 
   return (
     <div className="flex min-h-screen bg-secondary-light">
-      <aside>
+      {/* Sidebar - hidden on mobile */}
+      <aside className={isMobile ? 'hidden' : 'block'}>
         <SideBar />
       </aside>
-      <main className="flex-1 px-gap-17 pt-gap-13 pb-gap-72 w-full min-h-screen">
+
+      {/* Main Content - FIXED PADDING ONLY */}
+      <main
+        className={`
+        flex-1 
+        ${isMobile ? 'w-full' : 'w-[calc(100%-16rem)]'}
+        px-4 md:px-8 lg:px-12  // RESPONSIVE PADDING - MOST IMPORTANT FIX!
+        pt-16 md:pt-8
+        pb-8
+        min-h-screen
+        overflow-x-hidden  // PREVENT HORIZONTAL SCROLL
+      `}
+      >
         <Navbar />
-        <div className="flex flex-col bg-white-default rounded-xl mt-7 px-8 pb-20">{children}</div>
+        <div className="bg-white-default rounded-xl mt-4 md:mt-7 p-4 md:p-8 lg:pb-20">{children}</div>
       </main>
     </div>
   );
