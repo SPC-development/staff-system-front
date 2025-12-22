@@ -1,0 +1,74 @@
+
+"use client"
+import Image from 'next/image'
+import Link from 'next/link'
+import { MOCK_CLIENTS } from '@/mock/ClientsData'
+import StarIcon from '@/components/icons/StarIcon';
+import ProjectIcon from "@/components/icons/ProjectIcon";
+import CountryIcon from "@/components/icons/CountryIcon";
+import IdIcon from "@/components/icons/IdIcon";
+
+const ClientProfile = ({ id }: { id: string }) => {
+
+        const client = MOCK_CLIENTS.find((c) => c.id === id);
+    
+        if (!client) return null;
+    return(
+        <div className="w-full flex flex-col max-w-md shadow-xl bg-white-default rounded-[14px] p-6 h-screen">
+                    <div className='flex items-center justify-between'>
+                        <h2 className='text-[#5F5F5F] font-medium'>Client Profile</h2>
+                        <button
+                            onClick={() => window.history.back()}
+                            className="text-[#212529] hover:text-red text-2xl"
+                        >
+                            ✕
+                        </button>
+                    </div>
+                    <hr className='mt-4' />
+                    <div className='flex items-center justify-between mb-4'>
+                        <div className='mt-6'>
+                            <h1 className='mb-1 font-bold'>{client?.name}</h1>
+                            <p className='text-gray-400 capitalize mb-[18px]'>{client?.classification}</p>
+                            <Link 
+                                href={"/clients/edit"}
+                            className='bg-[#2FB896] py-[8.5px] px-[14px] text-white-default rounded-[8px]'><span></span>Edit Account</Link>
+                        </div>
+                        <Image 
+                        src={"/images/users/avatar.jpeg"}
+                        alt='client profile picture'
+                        width={80}
+                        height={80}
+                        className='rounded-[999px] mt-4'
+                        />
+                    </div>
+                    <hr />
+                    <div className='flex mt-8 gap-[52px] flex-grow'>
+                        <div className='text-[#8E8E8E] flex flex-col gap-4'>
+                            <p className="flex items-center"><span className="pr-2"><CountryIcon /></span>Country</p>
+                            <p className="flex items-center"><span className="pr-2"><StarIcon /></span>Evaluation</p>
+                            <p className="flex items-center"><span className="pr-2"><IdIcon /></span>No. identity</p>
+                            <p>pre-cooperation</p>
+                            <p className="flex"><span className="pr-2"><ProjectIcon /></span>total projects</p>
+                        </div>
+                        <div className='flex flex-col gap-4'>
+                            <p>{client?.country}</p>
+                            <p>Excellent</p>
+                            <p>{client?.identityNo}</p>
+                            <p>{client?.preCooperation}</p>
+                            <p>{client?.totalProjects}</p>
+                        </div>
+                    </div>
+                    <div className="flex items-center pt-20 mt-auto mb-[56px]">
+                        <button
+                            className='text-center rounded-xl border text-red-500 border-red-500 py-3 px-[132px] hover:bg-[#F03B24] hover:text-white-default duration-700 '
+                        >
+                            Delete Employee
+                        </button>
+                    </div>
+                        
+                    
+                </div>
+    )
+}
+
+export default ClientProfile
