@@ -29,7 +29,7 @@ import { useRouter } from 'next/navigation';
             <div className="flex items-center gap-4">
               <ClientsNavigation />
               <Link 
-                href={PATHS.CLIENTSID.replace('[id]', 'new')} 
+                href={PATHS.CLIENTSID} 
                 className="bg-[#4f928d] text-white-default px-5 py-2.5 rounded-lg font-medium hover:bg-[#3d736f] transition flex items-center gap-2"
               >
                 <span className='text-2xl leading-none'>+</span> New Client

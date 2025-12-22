@@ -1,15 +1,14 @@
-// app/clients/layout.tsx
 export default function ClientsLayout({
     children,
-    modal
-    }: {
+    modal,
+}: {
     children: React.ReactNode;
     modal: React.ReactNode;
-    }) {
-    return (
-        <div className="relative">
+}) {
+    return(
+        <>
             {children}
             {modal}
-        </div>
-    );
+        </>
+    )
 }

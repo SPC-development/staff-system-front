@@ -1,20 +1,23 @@
-
 "use client"
 import Image from 'next/image'
-import Link from 'next/link'
 import { MOCK_CLIENTS } from '@/mock/ClientsData'
 import StarIcon from '@/components/icons/StarIcon';
 import ProjectIcon from "@/components/icons/ProjectIcon";
 import CountryIcon from "@/components/icons/CountryIcon";
 import IdIcon from "@/components/icons/IdIcon";
-
+import { useRouter } from 'next/navigation';
 const ClientProfile = ({ id }: { id: string }) => {
 
         const client = MOCK_CLIENTS.find((c) => c.id === id);
-    
+        const router = useRouter();
         if (!client) return null;
+        const handleEdit = (e: React.MouseEvent) => {
+        e.preventDefault();
+        window.location.href = "/clients/action/edit/[id]";
+    };
     return(
-        <div className="w-full flex flex-col max-w-md shadow-xl bg-white-default rounded-[14px] p-6 h-screen">
+        <div 
+        className="w-full flex flex-col max-w-md shadow-xl bg-white-default rounded-[14px] p-6 h-screen">
                     <div className='flex items-center justify-between'>
                         <h2 className='text-[#5F5F5F] font-medium'>Client Profile</h2>
                         <button
@@ -29,9 +32,9 @@ const ClientProfile = ({ id }: { id: string }) => {
                         <div className='mt-6'>
                             <h1 className='mb-1 font-bold'>{client?.name}</h1>
                             <p className='text-gray-400 capitalize mb-[18px]'>{client?.classification}</p>
-                            <Link 
-                                href={"/clients/edit"}
-                            className='bg-[#2FB896] py-[8.5px] px-[14px] text-white-default rounded-[8px]'><span></span>Edit Account</Link>
+                            <button
+                                onClick={handleEdit}
+                            className='bg-[#2FB896] py-[8.5px] px-[14px] text-white-default rounded-[8px]'><span></span>Edit Account</button>
                         </div>
                         <Image 
                         src={"/images/users/avatar.jpeg"}
@@ -65,8 +68,8 @@ const ClientProfile = ({ id }: { id: string }) => {
                             Delete Employee
                         </button>
                     </div>
-                        
-                    
+
+
                 </div>
     )
 }
