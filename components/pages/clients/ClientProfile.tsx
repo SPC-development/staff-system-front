@@ -4,6 +4,7 @@ import { MOCK_CLIENTS } from '@/mock/ClientsData'
 import StarIcon from '@/components/icons/StarIcon';
 import ProjectIcon from "@/components/icons/ProjectIcon";
 import CountryIcon from "@/components/icons/CountryIcon";
+import CooprationIcon from "@/components/icons/CooprationIcon";
 import IdIcon from "@/components/icons/IdIcon";
 import React from 'react';
 import DeleteConfirmModal from './DeleteConfirmModal';
@@ -61,8 +62,9 @@ const ClientProfile = ({ id }: { id: string }) => {
                             <p className="flex items-center"><span className="pr-2"><CountryIcon /></span>Country</p>
                             <p className="flex items-center"><span className="pr-2"><StarIcon /></span>Evaluation</p>
                             <p className="flex items-center"><span className="pr-2"><IdIcon /></span>No. identity</p>
-                            <p>pre-cooperation</p>
-                            <p className="flex"><span className="pr-2"><ProjectIcon /></span>total projects</p>
+                            <p className="flex items-center"><span className="pr-2"><CooprationIcon /></span>pre-cooperation</p>
+                            <p className="flex items-center"><span className="pr-2"><ProjectIcon /></span>total projects</p>
+                            
                         </div>
                         <div className='flex flex-col gap-4'>
                             <p>{client?.country}</p>
