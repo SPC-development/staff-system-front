@@ -5,19 +5,30 @@ import StarIcon from '@/components/icons/StarIcon';
 import ProjectIcon from "@/components/icons/ProjectIcon";
 import CountryIcon from "@/components/icons/CountryIcon";
 import IdIcon from "@/components/icons/IdIcon";
+import React from 'react';
+import DeleteConfirmModal from './DeleteConfirmModal';
 import { useRouter } from 'next/navigation';
-const ClientProfile = ({ id }: { id: string }) => {
 
-        const client = MOCK_CLIENTS.find((c) => c.id === id);
-        const router = useRouter();
-        if (!client) return null;
-        const handleEdit = (e: React.MouseEvent) => {
-        e.preventDefault();
-        window.location.href = "/clients/action/edit/[id]";
+const ClientProfile = ({ id }: { id: string }) => {
+    const router = useRouter();
+    const [isDeleteModalOpen, setIsDeleteModalOpen] = React.useState(false);
+    const client = MOCK_CLIENTS.find((c) => c.id === id);
+    if (!client) return null;
+    const handleDeleteConfirm = () => {
+        // (API)
+        console.log("client has been deleted:", id);
+        setIsDeleteModalOpen(false);
+        router.back(); 
     };
+    const handleEdit = (e: React.MouseEvent) => {
+    e.preventDefault();
+    window.location.href = "/clients/action/edit/[id]";
+};
+    
     return(
-        <div 
-        className="w-full flex flex-col max-w-md shadow-xl bg-white-default rounded-[14px] p-6 h-screen">
+        <>
+            <div 
+                className="w-full flex flex-col max-w-md shadow-xl bg-white-default rounded-[14px] p-6 h-screen">
                     <div className='flex items-center justify-between'>
                         <h2 className='text-[#5F5F5F] font-medium'>Client Profile</h2>
                         <button
@@ -63,14 +74,23 @@ const ClientProfile = ({ id }: { id: string }) => {
                     </div>
                     <div className="flex items-center pt-20 mt-auto mb-[56px]">
                         <button
+                            onClick={() => setIsDeleteModalOpen(true)}
                             className='text-center rounded-xl border text-red-500 border-red-500 py-3 px-[132px] hover:bg-[#F03B24] hover:text-white-default duration-700 '
                         >
                             Delete Employee
                         </button>
                     </div>
-
-
                 </div>
+                {isDeleteModalOpen && (
+                <DeleteConfirmModal
+                    isOpen={isDeleteModalOpen}
+                    onClose={() => setIsDeleteModalOpen(false)}
+                    onConfirm={handleDeleteConfirm}
+                    clientName={client.name}
+                />
+            )}
+        </>
+        
     )
 }
 
