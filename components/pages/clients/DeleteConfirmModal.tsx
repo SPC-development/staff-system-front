@@ -1,4 +1,3 @@
-import Image from 'next/image';
 
 interface DeleteProps {
     isOpen: boolean;
@@ -8,10 +7,10 @@ interface DeleteProps {
 }
 
 const DeleteConfirmModal = ({ isOpen, onClose, onConfirm, clientName }: DeleteProps) => {
-    
+
 
     return (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm">
+        <div className="fixed inset-0 z-[1000000] flex items-center justify-center bg-black/50 backdrop-blur-sm">
             <div className="bg-white-default rounded-xl p-6  max-w-[540px] w-full mx-4 relative">
                 <button onClick={onClose} className="absolute top-4 right-4 text-[#212529] hover:text-gray-600">✕</button>
                     

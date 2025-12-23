@@ -1,14 +1,22 @@
 "use client";
 
-import React from 'react';
+import React, { useState } from 'react';
 import { EXTENDED_MOCK_CLIENTS } from '@/mock/ClientsData';
 import { Client } from '@/interfaces/Clients';
 import Link from 'next/link';
 import { PATHS } from '@/utils/router.helper';
 import ClientsNavigation from './ClientsNavigation';
 import { useRouter } from 'next/navigation';
+import ClientProfile from './ClientProfile';
 
 const Clients = () => {
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const [selectedClientId, setSelectedClientId] = useState<string | null>(null);
+
+    const handleOpenProfile = (id: string) => {
+    setSelectedClientId(id);
+    setIsProfileOpen(true);
+  };
   const colWidths = {
     name: "w-[20%]",
     classification: "w-[15%]",
@@ -51,7 +59,7 @@ const Clients = () => {
             <tbody>
               <tr className="h-[29px]"><td colSpan={7}></td></tr>
               {EXTENDED_MOCK_CLIENTS.map((client) => (
-                <ClientRow key={client.id} client={client} colWidths={colWidths} />
+                <ClientRow key={client.id} client={client} colWidths={colWidths} onRowClick={() => handleOpenProfile(client.id)} />
               ))}
             </tbody>
           </table>
@@ -59,20 +67,27 @@ const Clients = () => {
 
         <div className="md:hidden flex flex-col gap-4">
           {EXTENDED_MOCK_CLIENTS.map((client) => (
-            <ClientMobileCard key={client.id} client={client} />
+            <ClientMobileCard key={client.id} client={client} onCardClick={() => handleOpenProfile(client.id)} />
           ))}
         </div>
       </div>
+      {isProfileOpen && selectedClientId && (
+        <ClientProfile 
+          id={selectedClientId} 
+          isOpen={isProfileOpen} 
+          onClose={() => setIsProfileOpen(false)} 
+        />
+      )}
     </div>
   );
 }
 
-function ClientRow({ client, colWidths }: { client: Client, colWidths: any }) {
+function ClientRow({ client, colWidths, onRowClick }: { client: Client, colWidths: any, onRowClick: () => void }) {
   const router = useRouter();
   return (
     <React.Fragment>
       <tr 
-        onClick={() => router.push(`/clients/${client.id}`)}
+        onClick={onRowClick}
         className="hover:bg-[#F8F9FA] transition-all group cursor-pointer text-secondary-dark font-semibold"
       >
         <td className={`px-4 py-5 first:rounded-l-2xl ${colWidths.name}`}>{client.name}</td>
@@ -100,11 +115,11 @@ function ClientRow({ client, colWidths }: { client: Client, colWidths: any }) {
   );
 }
 
-function ClientMobileCard({ client }: { client: Client }) {
+function ClientMobileCard({ client, onCardClick }: { client: Client, onCardClick: () => void }) {
   const router = useRouter();
   return (
     <div 
-      onClick={() => router.push(`/clients/${client.id}`)}
+      onClick={onCardClick}
       className="bg-white border border-gray-100 rounded-xl p-4 shadow-sm active:bg-gray-50 transition-all flex justify-between items-center"
     >
       <div className="flex flex-col gap-1">
