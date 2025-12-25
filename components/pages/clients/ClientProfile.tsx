@@ -24,7 +24,6 @@ const ClientProfile = ({ id, isOpen, onClose }: ClientProfileProps) => {
   if (!isOpen || !client) return null;
 
   const handleDeleteConfirm = () => {
-    console.log('client has been deleted:', id);
     setIsDeleteModalOpen(false);
     onClose();
   };
@@ -36,16 +35,18 @@ const ClientProfile = ({ id, isOpen, onClose }: ClientProfileProps) => {
 
   return (
     <>
+      {/* Backdrop */}
       <div 
-        className="fixed inset-0 bg-black/30 backdrop-blur-sm z-[50] transition-opacity"
+        className="fixed inset-0 bg-black/30 backdrop-blur-sm z-[100] transition-opacity"
         onClick={onClose} 
       />
 
       {/* Main Drawer Container */}
-      <div className="fixed rounded-xl top-0 right-0 h-screen w-full max-w-md bg-white-default shadow-2xl z-[101] flex flex-col animate-in slide-in-from-right duration-300">
+      <div className="fixed rounded-xl top-0 right-0 h-full w-full sm:max-w-md bg-white-default z-[101] flex flex-col  duration-300">
         
-        {/* Header */}
-        <div className="p-6">
+        {/* Scrollable Content Area */}
+        <div className="flex-1 p-6">
+          {/* Header */}
           <div className="flex items-center justify-between">
             <h2 className="text-[#5F5F5F] font-medium">Client Profile</h2>
             <button onClick={onClose} className="text-[#212529] hover:text-red-500 text-2xl p-1">
@@ -55,7 +56,7 @@ const ClientProfile = ({ id, isOpen, onClose }: ClientProfileProps) => {
           <hr className="mt-4" />
 
           {/* User Basic Info */}
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex items-start justify-between mb-4 flex-wrap sm:flex-nowrap">
             <div className="mt-6">
               <h1 className="mb-1 font-bold text-xl">{client?.name}</h1>
               <p className="text-gray-400 capitalize mb-[18px]">{client?.classification}</p>
@@ -66,7 +67,7 @@ const ClientProfile = ({ id, isOpen, onClose }: ClientProfileProps) => {
                 Edit Account
               </button>
             </div>
-            <div className="relative w-20 h-20 mt-4">
+            <div className="relative w-20 h-20 mt-6 flex-shrink-0">
               <Image
                 src={'/images/users/avatar.jpeg'}
                 alt="client profile"
@@ -78,15 +79,15 @@ const ClientProfile = ({ id, isOpen, onClose }: ClientProfileProps) => {
           <hr />
 
           {/* Detailed Info */}
-          <div className="flex mt-8 gap-10">
+          <div className="grid grid-cols-[auto_1fr] gap-x-10 gap-y-6 mt-8 mb-2">
             <div className="text-[#8E8E8E] flex flex-col gap-6">
-              <p className="flex items-center gap-2"><CountryIcon /> Country</p>
-              <p className="flex items-center gap-2"><StarIcon /> Evaluation</p>
-              <p className="flex items-center gap-2"><IdIcon /> No. identity</p>
-              <p className="flex items-center gap-2"><CooprationIcon /> Pre-cooperation</p>
-              <p className="flex items-center gap-2"><ProjectIcon /> Total projects</p>
+              <p className="flex items-center gap-2 whitespace-nowrap"><CountryIcon /> Country</p>
+              <p className="flex items-center gap-2 whitespace-nowrap"><StarIcon /> Evaluation</p>
+              <p className="flex items-center gap-2 whitespace-nowrap"><IdIcon /> No. identity</p>
+              <p className="flex items-center gap-2 whitespace-nowrap"><CooprationIcon /> Pre-cooperation</p>
+              <p className="flex items-center gap-2 whitespace-nowrap"><ProjectIcon /> Total projects</p>
             </div>
-            <div className="flex flex-col gap-6 font-semibold text-secondary-dark">
+            <div className="flex flex-col gap-6 font-semibold text-secondary-dark text-end sm:text-start">
               <p>{client?.country}</p>
               <p className="text-yellow-500 font-bold">Excellent</p>
               <p>{client?.identityNo}</p>
@@ -96,11 +97,10 @@ const ClientProfile = ({ id, isOpen, onClose }: ClientProfileProps) => {
           </div>
         </div>
 
-        {/* Footer Action */}
-        <div className="mt-auto p-6 mb-6">
+        <div className="p-6 mb-6 border-t sm:border-none">
           <button
             onClick={() => setIsDeleteModalOpen(true)}
-            className="w-full text-center rounded-xl border border-red-500 text-red-500 py-3.5 hover:bg-red-500 hover:text-white transition-all duration-300 font-medium"
+            className="w-full text-center rounded-xl border border-red-500 text-red-500 py-3.5 hover:bg-red-500 hover:text-white-default transition-all duration-300 font-medium"
           >
             Delete Employee
           </button>
