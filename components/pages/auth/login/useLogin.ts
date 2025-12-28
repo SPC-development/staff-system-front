@@ -1,16 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Credentials, initialLoginState } from '@/interfaces/request/auth/Credentials';
-import { useLoginMutation } from '@/redux/services/authApi';
 import Cookies from 'js-cookie';
-import { useAppDispatch } from '@/redux/hooks';
+import { useAuth } from '@/hooks/useAuth';
 
 export const useLogin = () => {
   const router = useRouter();
-  const dispatch = useAppDispatch();
-  const [login, { isLoading, error }] = useLoginMutation();
+  const { login } = useAuth();
   const [formData, setFormData] = useState<Credentials>(initialLoginState);
   const [errorMessage, setErrorMessage] = useState<string>('');
+  const [isLoading, setIsLoading] = useState<boolean>(false);
   const [target, setTarget] = useState<string>('');
 
   useEffect(() => {
@@ -19,7 +18,7 @@ export const useLogin = () => {
       setTarget(storedTarget);
       Cookies.remove('targetPath');
     }
-  }, [dispatch]);
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.id]: e.target.value });
@@ -27,13 +26,18 @@ export const useLogin = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsLoading(true);
+    setErrorMessage('');
     try {
-      await login(formData).unwrap();
-      router.push(target || '/dashboard');
+      await login(formData.email, formData.password);
+      // AuthProvider handles redirect
     } catch (err: any) {
       console.error('Login failed:', err);
-      setErrorMessage(err?.data?.message || 'Login failed. Please try again.');
+      setErrorMessage(err.message || 'Login failed. Please try again.');
+    } finally {
+      setIsLoading(false);
     }
   };
-  return { formData, setFormData, handleChange, handleSubmit, isLoading, error, errorMessage };
+
+  return { formData, setFormData, handleChange, handleSubmit, isLoading, errorMessage };
 };

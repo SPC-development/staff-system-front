@@ -22,6 +22,7 @@ export const PATHS = {
     RESET_PASS: '/reset-password',
     FORGET_PASS: '/forget-password',
     SPLASH: '/splash',
+    UNAUTHORIZED: '/unauthorized',
   },
   RATINGS: {
     ROOT: '/ratings',

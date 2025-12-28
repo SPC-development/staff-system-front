@@ -15,7 +15,8 @@ import { Label, TextInput, FormRow } from '@/components/ui/forms';
 import { PATHS } from '@/utils/router.helper';
 
 const Login = () => {
-  const { formData, handleChange, handleSubmit, isLoading, error } = useLogin();
+  const { formData, handleChange, handleSubmit, isLoading, errorMessage } = useLogin();
+
 
   return (
     <div className="relative w-full mx-auto bg-white-default rounded-3xl p-8 border border-primary-default max-w-md">
@@ -61,12 +62,21 @@ const Login = () => {
           </Link>
         </div>
 
-        {error && <Text className="text-red-500 mt-2">Login failed. Please check your credentials.</Text>}
+        {errorMessage && <Text className="text-red-500 mt-2">{errorMessage}</Text>}
 
         <div className="mt-10 w-full">
           <Button type="submit" width="full" disabled={isLoading}>
             {isLoading ? 'Logging In...' : 'Login'}
           </Button>
+        </div>
+
+        <div className="mt-8 p-4 bg-gray-50 rounded-lg border border-gray-200">
+          <Text weight="bold" size="sm" className="mb-2 text-secondary-default">Mock Credentials:</Text>
+          <div className="space-y-1">
+            <Text size="xs">Owner: owner@example.com / password123</Text>
+            <Text size="xs">PM: pm@example.com / password123</Text>
+            <Text size="xs">Employee: employee@example.com / password123</Text>
+          </div>
         </div>
       </form>
 

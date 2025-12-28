@@ -4,11 +4,11 @@ import { authApi } from '../services/authApi';
 
 export const authMiddleware: Middleware = (store) => (next) => async (action) => {
   if (authApi.endpoints.login.matchFulfilled(action)) {
-    store.dispatch(setCredentials(action.payload.accessToken));
+    store.dispatch(setCredentials({ accessToken: action.payload.accessToken, user: null }));
   }
 
   if (authApi.endpoints.refreshToken.matchFulfilled(action)) {
-    store.dispatch(setCredentials(action.payload.accessToken));
+    store.dispatch(setCredentials({ accessToken: action.payload.accessToken, user: null }));
   }
 
   if (authApi.endpoints.refreshToken.matchRejected(action)) {

@@ -1,5 +1,12 @@
+'use client';
+
 import ReceiptVoucher from '@/components/pages/receiptVoucher/ReceiptVoucher';
+import ProtectedRoute from '@/components/auth/ProtectedRoute';
 
-const page = () => <ReceiptVoucher />;
+const ReceiptVoucherPage = () => (
+    <ProtectedRoute roles={['owner']}>
+        <ReceiptVoucher />
+    </ProtectedRoute>
+);
 
-export default page;
+export default ReceiptVoucherPage;

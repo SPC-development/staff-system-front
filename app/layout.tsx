@@ -1,3 +1,4 @@
+// 'use client';
 import type { Metadata } from 'next';
 import React, { ReactNode } from 'react';
 import './globals.css';
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 const RootLayout = async ({ children }: Readonly<{ children: ReactNode }>) => {
   return (
     <html lang="en">
-      <body className={`antialiased`}>
+      <body className={`antialiased`} suppressHydrationWarning>
         <AppRouterCacheProvider>
           <ThemeProvider theme={theme}>
             <StoreProvider>

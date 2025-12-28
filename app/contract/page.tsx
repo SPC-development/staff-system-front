@@ -1,5 +1,12 @@
+'use client';
+
 import Contract from '@/components/pages/contract/Contract';
+import ProtectedRoute from '@/components/auth/ProtectedRoute';
 
-const page = () => <Contract />;
+const ContractPage = () => (
+    <ProtectedRoute roles={['owner']}>
+        <Contract />
+    </ProtectedRoute>
+);
 
-export default page;
+export default ContractPage;

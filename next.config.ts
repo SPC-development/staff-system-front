@@ -15,6 +15,14 @@ const nextConfig: NextConfig = {
   compiler: {
     reactRemoveProperties: true,
   },
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'i.pravatar.cc',
+      },
+    ],
+  },
 };
 
 export default nextConfig;
