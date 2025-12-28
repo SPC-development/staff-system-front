@@ -3,7 +3,7 @@ import type { NextRequest } from 'next/server';
 import { isAuthPath, PATHS } from './utils/router.helper';
 
 export function middleware(req: NextRequest) {
-  return NextResponse.next()
+  return NextResponse.next();
   if (isAuthPath(req.nextUrl.pathname)) {
     return NextResponse.next();
   }

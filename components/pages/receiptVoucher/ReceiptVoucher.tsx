@@ -1,5 +1,5 @@
 const ReceiptVoucher = () => {
-  return <div>Receipt Voucher page</div>;
+  return <div>ReceiptVoucher</div>;
 };
 
 export default ReceiptVoucher;

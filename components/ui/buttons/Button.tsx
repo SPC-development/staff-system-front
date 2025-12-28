@@ -1,8 +1,7 @@
 'use client';
 
 import { borderWidth, ButtonTypes, Colors, FontWeight, TextSize, Variants } from '@/utils/types';
-
-import { ReactNode } from 'react';
+import { ReactNode, MouseEvent } from 'react';
 
 export interface ButtonProps {
   type?: ButtonTypes;
@@ -16,7 +15,7 @@ export interface ButtonProps {
   textWeight?: FontWeight;
   borderColor?: Colors;
   borderWidth?: borderWidth;
-  onClick?: () => void;
+  onClick?: (e: MouseEvent<HTMLButtonElement>) => void; // Fix: Add event parameter
   className?: string;
 }
 

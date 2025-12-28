@@ -15,12 +15,15 @@ export default function Layout({ children }: Readonly<{ children: ReactNode }>) 
 
   return (
     <div className="flex min-h-screen bg-secondary-light">
+      {/* Sidebar - hidden on mobile */}
       <aside>
         <SideBar />
       </aside>
+
+      {/* Main Content - FIXED PADDING ONLY */}
       <main className="flex-1 px-gap-17 pt-gap-13 pb-gap-72 w-full min-h-screen">
         <Navbar />
-        <div className="flex flex-col bg-white-default rounded-xl mt-7 px-8 pb-20">{children}</div>
+        <div className="bg-white-default rounded-xl mt-4 md:mt-7 p-4 md:p-8 lg:pb-20">{children}</div>
       </main>
     </div>
   );

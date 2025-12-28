@@ -9,15 +9,26 @@ import { EMPLOYEES } from '@/mock/Employees';
 import Employee from '@/interfaces/Employee';
 import { TextInput } from '@/components/ui/forms';
 import PageHeader from '@/components/ui/navigation/PageHeader';
+import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 
 const PAGE_SIZE = 10;
 
 const Employees = () => {
+  const router = useRouter();
   const [pagination, setPagination] = useState({
     pageIndex: 0,
     pageSize: PAGE_SIZE,
   });
   const [nameFilter, setNameFilter] = useState('');
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkIfMobile = () => setIsMobile(window.innerWidth < 768);
+    checkIfMobile();
+    window.addEventListener('resize', checkIfMobile);
+    return () => window.removeEventListener('resize', checkIfMobile);
+  }, []);
 
   const filteredData = useMemo(() => {
     return EMPLOYEES.filter((emp) => {
@@ -36,69 +47,210 @@ const Employees = () => {
     return filteredData.slice(start, end);
   }, [filteredData, pagination]);
 
-  const pageCount = Math.ceil(filteredData.length / pagination.pageSize);
-  // the columns for the table
-  const columns = useMemo(
-    () => [
+  const pageCount = Math.ceil(filteredData.length / PAGE_SIZE);
+
+  // Function to handle row clicks (for editing employees)
+  const handleRowClick = (employeeId: string) => {
+    router.push(`/employees/${employeeId}`);
+  };
+
+  // Function to handle next button clicks
+  const handleNextClick = (employeeId: string, e: React.MouseEvent) => {
+    e.stopPropagation(); // Prevent row click event
+    router.push(`/employees/${employeeId}`);
+  };
+
+  // Responsive columns
+  const columns = useMemo(() => {
+    // Mobile columns (compact view)
+    if (isMobile) {
+      return [
+        {
+          header: 'Employee',
+          accessorKey: 'firstname',
+          cell: ({ row }: { row: { original: Employee } }) => {
+            const { id, firstname, lastname, avatar, position, email } = row.original;
+            return (
+              <div
+                className="flex items-center gap-2 cursor-pointer hover:bg-gray-50 p-2 rounded transition-colors"
+                onClick={() => handleRowClick(id)}
+              >
+                {avatar && (
+                  <div className="w-8 h-8 rounded-full overflow-hidden">
+                    <Image src={avatar} alt={`${firstname} ${lastname}`} fill className="w-full h-full object-cover" />
+                  </div>
+                )}
+                <div className="min-w-0 flex-1">
+                  <div className="font-medium text-sm truncate">
+                    {firstname} {lastname}
+                  </div>
+                  <div className="text-xs text-gray-500 truncate">{position}</div>
+                  <div className="text-xs text-gray-400 truncate">{email}</div>
+                </div>
+              </div>
+            );
+          },
+        },
+        {
+          header: 'Details',
+          accessorKey: 'id',
+          cell: ({ row }: { row: { original: Employee } }) => {
+            const { id, phoneNumber, employeeType } = row.original;
+            return (
+              <div
+                className="flex flex-col text-xs cursor-pointer hover:bg-gray-50 p-2 rounded transition-colors"
+                onClick={() => handleRowClick(id)}
+              >
+                <div>
+                  <span className="font-semibold">ID:</span> {id}
+                </div>
+                <div>
+                  <span className="font-semibold">Phone:</span> {phoneNumber}
+                </div>
+                <div>
+                  <span className="font-semibold">Type:</span> {employeeType}
+                </div>
+              </div>
+            );
+          },
+        },
+        {
+          id: 'actions',
+          header: '',
+          accessorKey: 'actions',
+          cell: ({ row }: { row: { original: Employee } }) => {
+            const { id } = row.original;
+            return (
+              <div className="flex justify-center">
+                <IconButton
+                  icon={<NextIcon sx={{ fontSize: 16 }} />}
+                  bgColor="secondary"
+                  onClick={(e: React.MouseEvent) => handleNextClick(id, e)}
+                />
+              </div>
+            );
+          },
+        },
+      ];
+    }
+
+    // Desktop columns (full view)
+    return [
       {
         header: 'Name',
         accessorKey: 'firstname',
         cell: ({ row }: { row: { original: Employee } }) => {
-          const { firstname, lastname, avatar, position } = row.original;
+          const { id, firstname, lastname, avatar, position } = row.original;
           return (
-            <CardUser
-              firstname={firstname ?? ''}
-              lastname={lastname ?? ''}
-              avatar={avatar ?? ''}
-              position={position ?? ''}
-            />
+            <div
+              className="cursor-pointer hover:bg-gray-50 p-2 rounded transition-colors"
+              onClick={() => handleRowClick(id)}
+            >
+              <CardUser
+                firstname={firstname ?? ''}
+                lastname={lastname ?? ''}
+                avatar={avatar ?? ''}
+                position={position ?? ''}
+              />
+            </div>
           );
         },
       },
       {
         header: 'ID',
         accessorKey: 'id',
+        cell: ({ row }: { row: { original: Employee } }) => {
+          const { id } = row.original;
+          return (
+            <div
+              className="cursor-pointer hover:bg-gray-50 p-2 rounded transition-colors"
+              onClick={() => handleRowClick(id)}
+            >
+              {id}
+            </div>
+          );
+        },
       },
       {
         header: 'Email',
         accessorKey: 'email',
+        cell: ({ row }: { row: { original: Employee } }) => {
+          const { id, email } = row.original;
+          return (
+            <div
+              className="cursor-pointer hover:bg-gray-50 p-2 rounded transition-colors"
+              onClick={() => handleRowClick(id)}
+            >
+              {email}
+            </div>
+          );
+        },
       },
       {
         header: 'Phone Number',
         accessorKey: 'phoneNumber',
+        cell: ({ row }: { row: { original: Employee } }) => {
+          const { id, phoneNumber } = row.original;
+          return (
+            <div
+              className="cursor-pointer hover:bg-gray-50 p-2 rounded transition-colors"
+              onClick={() => handleRowClick(id)}
+            >
+              {phoneNumber}
+            </div>
+          );
+        },
       },
       {
         header: 'Employee Type',
         accessorKey: 'employeeType',
+        cell: ({ row }: { row: { original: Employee } }) => {
+          const { id, employeeType } = row.original;
+          return (
+            <div
+              className="cursor-pointer hover:bg-gray-50 p-2 rounded transition-colors"
+              onClick={() => handleRowClick(id)}
+            >
+              {employeeType}
+            </div>
+          );
+        },
       },
       {
         id: 'actions',
-        size: 100,
         header: '',
         accessorKey: 'actions',
-        cell: () => (
-          <div className="float-right">
-            <IconButton icon={<NextIcon />} bgColor="secondary" />
-          </div>
-        ),
+        cell: ({ row }: { row: { original: Employee } }) => {
+          const { id } = row.original;
+          return (
+            <div className="float-right">
+              <IconButton
+                icon={<NextIcon />}
+                bgColor="secondary"
+                onClick={(e: React.MouseEvent) => handleNextClick(id, e)}
+              />
+            </div>
+          );
+        },
       },
-    ],
-    []
-  );
+    ];
+  }, [isMobile, router]);
 
   return (
-    <Card borderColor="primary" color="white" className="mt-8 py-6 px-6 mb-8 flex flex-col gap-12">
-      <div className="flex justify-between">
+    <Card borderColor="primary" color="white" className="mt-4 md:mt-8 py-4 md:py-6 px-4 md:px-6 mb-4 md:mb-8">
+      {/* Header with responsive layout */}
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 md:mb-12">
         <PageHeader
           title="Total Employees"
           button={{
             children: 'Add Employee',
             handleClick: () => {
-              /* Add logic */
+              // Navigate to add employee page
+              router.push('/employees/add');
             },
           }}
         />
-        <div className="mt-10">
+        <div className="w-full md:w-auto">
           <TextInput
             id="name-filter"
             type="text"
@@ -106,18 +258,23 @@ const Employees = () => {
             onChange={(e) => setNameFilter(e.target.value)}
             placeholder="Filter by name"
             variant="outlined"
+            className="w-full md:w-64"
           />
         </div>
       </div>
 
-      <Table
-        columns={columns}
-        data={paginatedData}
-        pageCount={pageCount}
-        onPaginationChange={setPagination}
-        pagination={pagination}
-      />
+      {/* NO horizontal scroll - responsive table */}
+      <div className="w-full overflow-hidden">
+        <Table
+          columns={columns}
+          data={paginatedData}
+          pageCount={pageCount}
+          onPaginationChange={setPagination}
+          pagination={pagination}
+        />
+      </div>
     </Card>
   );
 };
+
 export default Employees;
