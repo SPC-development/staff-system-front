@@ -1,5 +1,7 @@
 'use client';
 
+// TODO: Import user data from an actual API in the edit mode
+
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Card from '@/components/ui/display/Card';

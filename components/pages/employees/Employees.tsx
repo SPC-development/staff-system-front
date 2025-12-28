@@ -10,6 +10,7 @@ import Employee from '@/interfaces/Employee';
 import { TextInput } from '@/components/ui/forms';
 import PageHeader from '@/components/ui/navigation/PageHeader';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 
 const PAGE_SIZE = 10;
 
@@ -76,7 +77,7 @@ const Employees = () => {
               >
                 {avatar && (
                   <div className="w-8 h-8 rounded-full overflow-hidden">
-                    <img src={avatar} alt={`${firstname} ${lastname}`} className="w-full h-full object-cover" />
+                    <Image src={avatar} alt={`${firstname} ${lastname}`} fill className="w-full h-full object-cover" />
                   </div>
                 )}
                 <div className="min-w-0 flex-1">
