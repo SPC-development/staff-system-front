@@ -12,7 +12,6 @@ import { useRouter } from 'next/navigation';
 
 interface IClientProfileProps {
   id: string;
-  isOpen: boolean;
   onClose: () => void;
 }
 
@@ -21,7 +20,7 @@ const ClientProfile = ({ id, isOpen, onClose }: IClientProfileProps) => {
   const [isDeleteModalOpen, setIsDeleteModalOpen] = React.useState(false);
   const client = MOCK_CLIENTS.find((c) => c.id === id);
 
-  if (!isOpen || !client) return null;
+  if (!client) return null;
 
   const handleDeleteConfirm = () => {
     setIsDeleteModalOpen(false);
@@ -116,7 +115,6 @@ const ClientProfile = ({ id, isOpen, onClose }: IClientProfileProps) => {
       {/* Delete Confirmation Modal */}
       {isDeleteModalOpen && (
         <DeleteConfirmModal
-          isOpen={isDeleteModalOpen}
           onClose={() => setIsDeleteModalOpen(false)}
           onConfirm={handleDeleteConfirm}
           clientName={client.name}
