@@ -50,15 +50,20 @@ const Employees = () => {
   const pageCount = Math.ceil(filteredData.length / PAGE_SIZE);
 
   // Function to handle row clicks (for editing employees)
-  const handleRowClick = (employeeId: string) => {
-    router.push(`/employees/${employeeId}`);
-  };
+  const handleRowClick = React.useCallback(
+    (employeeId: string) => {
+      router.push(`/employees/${employeeId}`);
+    },
+    [router]
+  );
 
-  // Function to handle next button clicks
-  const handleNextClick = (employeeId: string, e: React.MouseEvent) => {
-    e.stopPropagation(); // Prevent row click event
-    router.push(`/employees/${employeeId}`);
-  };
+  const handleNextClick = React.useCallback(
+    (employeeId: string, e: React.MouseEvent) => {
+      e.stopPropagation();
+      router.push(`/employees/${employeeId}`);
+    },
+    [router]
+  );
 
   // Responsive columns
   const columns = useMemo(() => {
@@ -234,7 +239,7 @@ const Employees = () => {
         },
       },
     ];
-  }, [isMobile, router]);
+  }, [isMobile, handleNextClick, handleRowClick]);
 
   return (
     <Card borderColor="primary" color="white" className="mt-4 md:mt-8 py-4 md:py-6 px-4 md:px-6 mb-4 md:mb-8">
