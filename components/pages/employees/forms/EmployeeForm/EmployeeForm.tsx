@@ -1,17 +1,10 @@
 'use client';
 
 import React, { useState, useEffect, ChangeEvent } from 'react';
-import { SelectChangeEvent } from '@mui/material';
-import { TextInput, SelectInput, PhoneInput } from '@/components/ui/forms';
+import { TextInput, PhoneInput } from '@/components/ui/forms';
 import FormRow from '@/components/ui/forms/containers/FormRow';
 import Button from '@/components/ui/buttons/Button';
-import {
-  EmployeeFormProps,
-  EmployeeFormData,
-  defaultEmployeeFormData,
-  employeeTypeOptions,
-  EmploymentStatusOption,
-} from './types';
+import { EmployeeFormProps, EmployeeFormData, defaultEmployeeFormData, EmploymentStatusOption } from './types';
 
 // Define employment status options locally since they might not be in types.ts
 const employmentStatusOptions: EmploymentStatusOption[] = [
@@ -51,10 +44,10 @@ export function EmployeeForm({
     setFormData((prev: EmployeeFormData) => ({ ...prev, [field]: newValue }));
   };
 
-  // Handle select changes separately
-  const handleSelectChange = (field: keyof EmployeeFormData) => (e: SelectChangeEvent) => {
-    setFormData((prev: EmployeeFormData) => ({ ...prev, [field]: e.target.value }));
-  };
+  // // Handle select changes separately
+  // const handleSelectChange = (field: keyof EmployeeFormData) => (e: SelectChangeEvent) => {
+  //   setFormData((prev: EmployeeFormData) => ({ ...prev, [field]: e.target.value }));
+  // };
 
   // Handle phone input change
   const handlePhoneChange = (value: string) => {

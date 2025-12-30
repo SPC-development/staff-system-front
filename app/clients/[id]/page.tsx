@@ -1,19 +1,18 @@
-import ClientProfile from "@/components/pages/clients/ClientProfile";
-import { use } from "react";
+import ClientProfile from '@/components/pages/clients/ClientProfile';
+import { use } from 'react';
 
-const page = ({ params }: { params: Promise<{ id: string }> }) => {
-    const resolvedParams = use(params);
-    const id = resolvedParams.id;
+const Page = ({ params }: { params: Promise<{ id: string }> }) => {
+  const useResolvedParams = use(params);
+  const id = useResolvedParams.id;
 
-    return (
-        <ClientProfile 
-            id={id} 
-            isOpen={true} 
-            onClose={() => {
-                window.history.back();
-            }} 
-        />
-    )
-}
+  return (
+    <ClientProfile
+      id={id}
+      onClose={() => {
+        window.history.back();
+      }}
+    />
+  );
+};
 
-export default page;
+export default Page;
