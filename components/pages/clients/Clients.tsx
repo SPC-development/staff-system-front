@@ -5,6 +5,7 @@ import { MOCK_CLIENTS } from '@/mock/ClientsData';
 import Link from 'next/link';
 import { PATHS } from '@/utils/router.helper';
 import ClientsNavigation from './ClientsNavigation';
+// import { useRouter } from 'next/navigation';
 import ClientProfile from './ClientProfile';
 import ClientMobileCard from './ClientCard';
 import { IClients } from '@/interfaces/Clients';
@@ -107,6 +108,7 @@ const Clients = () => {
         </div>
       </div>
       {isProfileOpen && selectedClientId && (
+        <ClientProfile id={selectedClientId} isOpen={isProfileOpen} onClose={() => setIsProfileOpen(false)} />
         <ClientProfile id={selectedClientId} isOpen={isProfileOpen} onClose={() => setIsProfileOpen(false)} />
       )}
     </div>

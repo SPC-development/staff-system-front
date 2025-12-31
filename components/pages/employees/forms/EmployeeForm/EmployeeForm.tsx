@@ -45,10 +45,10 @@ export function EmployeeForm({
     setFormData((prev: EmployeeFormData) => ({ ...prev, [field]: newValue }));
   };
 
-  // // Handle select changes separately
-  // // const handleSelectChange = (field: keyof EmployeeFormData) => (e: SelectChangeEvent) => {
-  // //   setFormData((prev: EmployeeFormData) => ({ ...prev, [field]: e.target.value }));
-  // // };
+  // Handle select changes separately
+  // const handleSelectChange = (field: keyof EmployeeFormData) => (e: SelectChangeEvent) => {
+  //   setFormData((prev: EmployeeFormData) => ({ ...prev, [field]: e.target.value }));
+  // };
 
   // Handle phone input change
   const handlePhoneChange = (value: string) => {
