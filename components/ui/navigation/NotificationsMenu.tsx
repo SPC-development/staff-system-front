@@ -5,15 +5,18 @@ import Link from 'next/link';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import { Badge } from '@mui/material';
 import { notifications } from '@/mock/notifications';
+import './NotificationsMenu.css';
 
 const NotificationsMenu = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
+
   const invite = 'invite';
   return (
     <div className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="bg-primary-light w-10 h-10 rounded-lg p-2 flex items-center justify-center"
+        style={{ backgroundColor: 'hsl(220, 40%, 90%' }}
       >
         {/* 
           📌 What does this code do?
@@ -40,7 +43,10 @@ const NotificationsMenu = () => {
         </Badge>
       </button>
       {isOpen && (
-        <div className="absolute top-12 -right-3 w-[450px] mt-2 origin-top-right bg-lightest border border-gray-200 rounded-xl shadow-lg bg-white-default h-[428px] overflow-y-auto z-50">
+        <div
+          className="main__menu cursor-default absolute top-12 w-[450px] mt-2 origin-top-right bg-lightest border
+        border-gray-200 rounded-xl shadow-lg bg-white-default h-[428px] overflow-y-auto z-50"
+        >
           <div className="flex justify-between items-center p-4">
             <h1 className="text-2xl font-medium leading-7 ">Notifications</h1>
             <Link

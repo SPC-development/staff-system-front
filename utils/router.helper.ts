@@ -4,6 +4,19 @@ export const PATHS = {
     NOTIFICATIONS: '/notifications',
   },
   EMPLOYEES: '/employees',
+  /**
+   * can you create with this paths
+   * 
+   * CLIENTS: {
+   *  ROOT: '/clients',
+   *  ID: '/clients/action/create',
+   * },
+   * ATTENDANCE: {
+   *  ROOT: '/attendance',
+   *  ID: '/attendance/id'
+   * },
+   * 
+   */
   CLIENTS: '/clients',
   CLIENTSID: '/clients/action/create',
   MEETINGS: '/meetings',
