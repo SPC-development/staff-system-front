@@ -17,11 +17,17 @@ const CardMd: React.FC<CardMdProps> = ({ title, description, color = 'primary', 
   return (
     <Card borderColor={borderColor} color={color} variant={variant}>
       <p
-        className={`font-sans text-3xl font-semibold leading-9 text-left decoration-skip-ink pb-2 text-${textColor}-default`}
+        className={`font-sans text-3xl font-semibold leading-9 text-left
+          decoration-skip-ink pb-2 text-${textColor}-default`}
       >
         {title}
       </p>
-      <p className={`font-inter text-2xl font-medium leading-7 text-left text-${textColor}-default`}>{description}</p>
+      <p
+        className={`font-inter text-2xl font-medium leading-7
+        text-left text-${textColor}-default`}
+      >
+        {description}
+      </p>
     </Card>
   );
 };

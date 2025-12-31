@@ -1,0 +1,23 @@
+.main__menu {
+  right: -0.75px;
+  width: 450px;
+}
+
+@media (max-width: 867px) {
+  .main__menu {
+    right: -13rem;
+  }
+}
+
+@media (max-width: 676px) {
+  .main__menu {
+    right: -7rem;
+    width: 350px;
+  }
+}
+
+@media (max-width: 493px) {
+  .main__menu {
+    right: -17rem;
+  }
+}

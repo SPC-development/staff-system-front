@@ -1,12 +1,14 @@
 'use client';
 
 import React, { useState } from 'react';
+// import { useRouter } from 'next/navigation';
 import True from '@/components/icons/True';
 import DropDown from '@/components/icons/DropDown';
 import RatingStars from '@/components/icons/RatingStars';
 
 const ClientsNavigation = () => {
-  const [isOpen, setIsOpen] = useState<boolean>(false);
+    // const router = useRouter();
+    const [isOpen, setIsOpen] = useState<boolean>(false);
 
   return (
     <div className="relative">

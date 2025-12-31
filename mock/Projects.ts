@@ -12,7 +12,7 @@ export const PROJECTS: Project[] = [
       {
         id: '1',
         name: 'Task 1',
-        startDate: moment('2024-01-01'),
+        startDate: moment('2024-01-01').calendar(),
         employee: {
           id: '1',
           firstname: 'Ellouze',
@@ -24,7 +24,7 @@ export const PROJECTS: Project[] = [
       {
         id: '2',
         name: 'Task 2',
-        startDate: moment('2024-01-01'),
+        startDate: moment('2024-01-01').calendar(),
         employee: {
           id: '1',
           firstname: 'Ellouze',
@@ -36,7 +36,7 @@ export const PROJECTS: Project[] = [
       {
         id: '3',
         name: 'Task 3',
-        startDate: moment('2024-01-01'),
+        startDate: moment('2024-01-01').calendar(),
         employee: {
           id: '2',
           firstname: 'Eltawil',
@@ -58,7 +58,7 @@ export const PROJECTS: Project[] = [
       {
         id: '1',
         name: 'Task 1',
-        startDate: moment('2024-01-01'),
+        startDate: moment('2024-01-01').calendar(),
         employee: {
           id: '1',
           firstname: 'Ellouze',
@@ -80,7 +80,7 @@ export const PROJECTS: Project[] = [
       {
         id: '1',
         name: 'Task 1',
-        startDate: moment('2024-01-01'),
+        startDate: moment('2024-01-01').calendar(),
         employee: {
           id: '1',
           firstname: 'Ellouze',

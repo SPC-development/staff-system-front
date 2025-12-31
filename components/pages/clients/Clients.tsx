@@ -6,6 +6,7 @@ import { Client } from '@/interfaces/Clients';
 import Link from 'next/link';
 import { PATHS } from '@/utils/router.helper';
 import ClientsNavigation from './ClientsNavigation';
+// import { useRouter } from 'next/navigation';
 import ClientProfile from './ClientProfile';
 
 const Clients = () => {
@@ -78,13 +79,18 @@ const Clients = () => {
         </div>
       </div>
       {isProfileOpen && selectedClientId && (
-        <ClientProfile id={selectedClientId} onClose={() => setIsProfileOpen(false)} />
+        <ClientProfile 
+        id={selectedClientId} 
+        isOpen={isProfileOpen} 
+          onClose={() => setIsProfileOpen(false)} 
+        />
       )}
     </div>
   );
 };
 
-function ClientRow({ client, colWidths, onRowClick }: { client: Client; colWidths: any; onRowClick: () => void }) {
+function ClientRow({ client, colWidths, onRowClick }: { client: Client, colWidths: any, onRowClick: () => void }) {
+  // const router = useRouter();
   return (
     <React.Fragment>
       <tr
@@ -118,7 +124,8 @@ function ClientRow({ client, colWidths, onRowClick }: { client: Client; colWidth
   );
 }
 
-function ClientMobileCard({ client, onCardClick }: { client: Client; onCardClick: () => void }) {
+function ClientMobileCard({ client, onCardClick }: { client: Client, onCardClick: () => void }) {
+  // const router = useRouter();
   return (
     <div
       onClick={onCardClick}

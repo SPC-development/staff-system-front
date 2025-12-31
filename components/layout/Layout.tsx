@@ -14,7 +14,7 @@ export default function Layout({ children }: Readonly<{ children: ReactNode }>) 
   }
 
   return (
-    <div className="flex min-h-screen bg-secondary-light">
+    <div className="flex min-h-screen bg-secondary-light " style={{ backgroundColor: 'hsl(0, 0%, 96%)' }}>
       {/* Sidebar - hidden on mobile */}
       <aside>
         <SideBar />

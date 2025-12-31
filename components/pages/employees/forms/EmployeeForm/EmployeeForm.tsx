@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, ChangeEvent } from 'react';
+// import { SelectChangeEvent } from '@mui/material';
 import { TextInput, PhoneInput } from '@/components/ui/forms';
 import FormRow from '@/components/ui/forms/containers/FormRow';
 import Button from '@/components/ui/buttons/Button';
@@ -44,7 +45,7 @@ export function EmployeeForm({
     setFormData((prev: EmployeeFormData) => ({ ...prev, [field]: newValue }));
   };
 
-  // // Handle select changes separately
+  // Handle select changes separately
   // const handleSelectChange = (field: keyof EmployeeFormData) => (e: SelectChangeEvent) => {
   //   setFormData((prev: EmployeeFormData) => ({ ...prev, [field]: e.target.value }));
   // };

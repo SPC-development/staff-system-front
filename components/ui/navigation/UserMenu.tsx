@@ -19,7 +19,7 @@ const UserMenu = () => {
   const { logout } = useLogout();
 
   return (
-    <div className="relative">
+    <div className="relative nav__user__menu">
       <div className="flex gap-4">
         <Image src={Ellipse} alt="" width={40} height={40} className="rounded-full" />
         <div className="flex flex-col cursor-pointer" onClick={() => setIsOpen(!isOpen)}>

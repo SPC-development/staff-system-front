@@ -1,4 +1,5 @@
 interface DeleteProps {
+  isOpen: boolean;
   onClose: () => void;
   onConfirm: () => void;
   clientName: string;
