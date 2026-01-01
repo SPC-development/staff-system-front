@@ -48,9 +48,9 @@ const SideBar = () => {
           Employees
         </Link>
         <Link
-            href={PATHS.RATINGS.EMPLOYEE}
+            href={PATHS.RATINGS.ROOT}
             className={`flex gap-3 items-center ${
-              pathname?.startsWith(PATHS.RATINGS.EMPLOYEE)
+              pathname?.startsWith(PATHS.RATINGS.ROOT)
                 ? 'text-primary-default'
                 : 'text-secondary-default'
             }`}

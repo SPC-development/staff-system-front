@@ -26,7 +26,7 @@ export const PATHS = {
   RATINGS: {
     ROOT: '/ratings',
     CREATE: '/ratings/create',
-    EMPLOYEE: '/ratings/employee',
+    EMPLOYEE: '/ratings/employee/', 
     UPDATE: '/ratings/[id]',
   },
   SETTINGS: '/settings',

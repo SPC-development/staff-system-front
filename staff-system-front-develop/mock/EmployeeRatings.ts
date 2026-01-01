@@ -2,7 +2,7 @@ export const EMPLOYEE_RATINGS = [
   {
     employeeId: '93874563',
     employeeName: 'Mohammed Eltawil',
-    projectTitle: 'Project 2',
+    projectTitle: 'Law Website',
     manager: 'Ahmed Manager',
     date: '2026-01-01',
     ratingValue: 4.5,
@@ -26,7 +26,7 @@ export const EMPLOYEE_RATINGS = [
   {
     employeeId: '93874566',
     employeeName: 'Nour Hassan',
-    projectTitle: 'Project 2',
+    projectTitle: 'Law Website',
     manager: 'Ahmed Manager',
     date: '2026-01-04',
     ratingValue: 3.8,
@@ -42,7 +42,7 @@ export const EMPLOYEE_RATINGS = [
   {
     employeeId: '93874568',
     employeeName: 'Lina Saleh',
-    projectTitle: 'Project 2',
+    projectTitle: 'Law Website',
     manager: 'Ahmed Manager',
     date: '2026-01-06',
     ratingValue: 4.7,
@@ -66,7 +66,7 @@ export const EMPLOYEE_RATINGS = [
   {
     employeeId: '93874571',
     employeeName: 'Hani Odeh',
-    projectTitle: 'Project 3',
+    projectTitle: 'Law Website',
     manager: 'Ellouze Abdellatif',
     date: '2026-01-09',
     ratingValue: 4.0,
@@ -90,7 +90,7 @@ export const EMPLOYEE_RATINGS = [
   {
     employeeId: '93874574',
     employeeName: 'Nadine Barakat',
-    projectTitle: 'Project 3',
+    projectTitle: 'Law Website',
     manager: 'Ellouze Abdellatif',
     date: '2026-01-12',
     ratingValue: 4.5,
