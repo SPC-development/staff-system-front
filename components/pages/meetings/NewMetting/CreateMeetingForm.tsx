@@ -5,8 +5,6 @@ import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import { TimePicker } from '@mui/x-date-pickers/TimePicker';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider/LocalizationProvider';
 import { AdapterMoment } from '@mui/x-date-pickers/AdapterMoment';
-import moment from 'moment';
-import MeetingReminder from '../../dashboard/MeetingReminder';
 
 interface CreateMeetingFormProps {
   // Define any props if needed
@@ -22,7 +20,7 @@ const CreateMeetingForm: React.FC<CreateMeetingFormProps> = ({ onSubmit }) => {
       meetingTitle: '',
       members: [],
       meetingLink: '',
-      MeetingReminder: '',
+      meetingReminder: '',
       meetingDate: null,
       meetingStartTime: null,
       meetingEndTime: null,
@@ -36,7 +34,7 @@ const CreateMeetingForm: React.FC<CreateMeetingFormProps> = ({ onSubmit }) => {
     { id: 3, name: 'Alice Johnson' },
   ];
 
-  const MeetingReminder = [
+  const meetingReminder = [
     { value: '10_minutes', label: '10 Minutes Before' },
     { value: '15_minutes', label: '15 Minutes Before' },
     { value: '30_minutes', label: '30 Minutes Before' },
@@ -100,13 +98,13 @@ const CreateMeetingForm: React.FC<CreateMeetingFormProps> = ({ onSubmit }) => {
           />
 
           <Controller
-            name="MeetingReminder"
+            name="meetingReminder"
             control={control}
             render={({ field }) => (
               <FormControl fullWidth className="mt-4">
                 <InputLabel id="reminder-label">Reminder</InputLabel>
                 <Select {...field} labelId="reminder-label" label="Meeting Reminder">
-                  {MeetingReminder.map((option) => (
+                  {meetingReminder.map((option) => (
                     <MenuItem key={option.value} value={option.value}>
                       {option.label}
                     </MenuItem>
