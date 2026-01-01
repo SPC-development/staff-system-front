@@ -7,7 +7,7 @@ interface IClientMobileCardProps {
 }
 
 const ClientMobileCard = ({ client, onCardClick }: IClientMobileCardProps) => {
-  return (  
+  return (
     <div
       onClick={() => onCardClick(client)}
       className="card border border-gray-100 rounded-xl p-4 shadow-sm

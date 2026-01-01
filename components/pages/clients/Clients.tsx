@@ -21,10 +21,9 @@ const Clients = () => {
     setIsProfileOpen(true);
   };
 
-  const COLUMNS_CLIENTS = (
-    handleEdit: (id?: string) => void,
-    handleDelete: (id?: string) => void
-  ): COLUMNS_DATA_CLIENT[] => [
+  const COLUMNS_CLIENTS = () // handleEdit: (id?: string) => void,
+  // handleDelete: (id?: string) => void
+  : COLUMNS_DATA_CLIENT[] => [
     {
       key: 'id',
       title: 'ID',
@@ -59,7 +58,7 @@ const Clients = () => {
     {
       key: 'action',
       title: '',
-      render: (client) => (
+      render: () => (
         <button className="bg-[#f3f4f6] text-gray-400 p-2 rounded-lg transition-all">
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 5l7 7-7 7" />
