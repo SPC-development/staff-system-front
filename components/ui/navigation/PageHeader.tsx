@@ -10,20 +10,20 @@ import IconButton from '../buttons/IconButton';
 interface PageHeaderProps {
   title: string;
   addBackButton?: boolean;
-  backPath?: string;
+  backPath?: string;  
   button?: {
     children: ReactNode;
     handleClick: () => void;
   };
 }
 
-const PageHeader: React.FC<PageHeaderProps> = ({ title, addBackButton = false, backPath, button }) => {
+const PageHeader: React.FC<PageHeaderProps> = ({ title, addBackButton = false ,backPath, button }) => {
   const { children, handleClick } = button || {};
 
   const router = useRouter();
 
   const handleBack = () => {
-    if (backPath) {
+    if(backPath) {
       router.push(backPath);
     } else {
       router.back();
