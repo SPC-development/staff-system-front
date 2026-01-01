@@ -242,9 +242,18 @@ const Employees = () => {
   }, [isMobile, handleNextClick, handleRowClick]);
 
   return (
+<<<<<<< HEAD
     <Card borderColor="primary" color="white" className="mt-4 md:mt-8 py-4 md:py-6 px-4 md:px-6 mb-4 md:mb-8">
       {/* Header with responsive layout */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 md:mb-12">
+=======
+    <Card
+      borderColor="primary"
+      color="white"
+      className="mt-4 sm:mt-8 py-4 px-4 sm:py-6 sm:px-6 mb-8 flex flex-col gap-8 sm:gap-12"
+    >
+      <div className="flex flex-col sm:flex-row justify-between gap-4 sm:gap-0">
+>>>>>>> 7b349d3 ((refactor): implement responsive layout for all pages)
         <PageHeader
           title="Total Employees"
           button={{
@@ -255,7 +264,11 @@ const Employees = () => {
             },
           }}
         />
+<<<<<<< HEAD
         <div className="w-full md:w-auto">
+=======
+        <div className="mt-0 sm:mt-10">
+>>>>>>> 7b349d3 ((refactor): implement responsive layout for all pages)
           <TextInput
             id="name-filter"
             type="text"

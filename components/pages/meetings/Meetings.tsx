@@ -53,8 +53,8 @@ const Meetings = () => {
 
   return (
     <div className="flex flex-col h-full">
-      <h1 className="font-bold text-3xl text-secondary-dark mt-4">Meetings</h1>
-      <div className="flex gap-6 mt-10">
+      <h1 className="font-bold text-2xl sm:text-3xl text-secondary-dark mt-4">Meetings</h1>
+      <div className="flex gap-4 sm:gap-6 mt-6 sm:mt-10 overflow-x-auto">
         <button
           className={activeTab === 'All Meetings' ? markedTab : grayTab}
           onClick={() => setActiveTab('All Meetings')}
@@ -68,9 +68,9 @@ const Meetings = () => {
           Book Meeting
         </button>
       </div>
-      <div className="mt-10">
+      <div className="mt-6 sm:mt-10">
         {activeTab === 'All Meetings' ? (
-          <div className="grid grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
             {MeetingData.map((meeting, index) => (
               <MeetingCard
                 key={index}

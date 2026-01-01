@@ -1,6 +1,3 @@
-import { Meeting } from '@/interfaces/Meeting';
-import { Colors } from '@/utils/types';
-
 export const meetingsData = [
   {
     meetTitle: 'today at 5pm',
