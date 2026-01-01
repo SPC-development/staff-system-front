@@ -40,7 +40,7 @@ const SideBar = ({ isOpen, onClose }: SideBarProps) => {
         className={`
         fixed lg:relative
         bg-white-default rounded-r-lg shadow-[0_0_60px_-10px_#ddd] 
-        w-[273px] pb-6 min-h-screen
+        w-[273px] pb-6 h-screen overflow-y-auto
         transition-transform duration-300 ease-in-out
         z-50
         ${isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
