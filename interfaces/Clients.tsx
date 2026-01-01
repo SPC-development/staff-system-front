@@ -1,4 +1,4 @@
-export interface Client {
+export interface IClients {
     id: string;
     name: string;
     classification: 'individual' | 'company';
@@ -7,4 +7,5 @@ export interface Client {
     identityNo: string;
     preCooperation: 'yes' | 'no';
     image?: string;
+    action?: string;
 }

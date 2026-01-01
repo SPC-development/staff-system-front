@@ -1,6 +1,6 @@
-import { Client } from "@/interfaces/Clients";
+import { IClients } from "@/interfaces/Clients";
 
-export const MOCK_CLIENTS: Client[] = [
+export const MOCK_CLIENTS: IClients[] = [
     {
         id: "1",
         name: "Omar Sebah",
@@ -85,7 +85,7 @@ export const MOCK_CLIENTS: Client[] = [
 ];
 
 
-export const EXTENDED_MOCK_CLIENTS: Client[] = Array.from({ length: 10 }, (_, i) => ({
+export const EXTENDED_MOCK_CLIENTS: IClients[] = Array.from({ length: 10 }, (_, i) => ({
     ...MOCK_CLIENTS[i % 2],
     id: (i + 1).toString(),
 }));

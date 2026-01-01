@@ -10,13 +10,13 @@ import React from 'react';
 import DeleteConfirmModal from './DeleteConfirmModal';
 import { useRouter } from 'next/navigation';
 
-interface ClientProfileProps {
+interface IClientProfileProps {
   id: string;
   isOpen: boolean;
   onClose: () => void;
 }
 
-const ClientProfile = ({ id, isOpen, onClose }: ClientProfileProps) => {
+const ClientProfile = ({ id, isOpen, onClose }: IClientProfileProps) => {
   const router = useRouter();
   const [isDeleteModalOpen, setIsDeleteModalOpen] = React.useState(false);
   const client = MOCK_CLIENTS.find((c) => c.id === id);

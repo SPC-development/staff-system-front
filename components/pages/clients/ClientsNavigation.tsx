@@ -12,7 +12,7 @@ const ClientsNavigation = () => {
 
   return (
     <div className="relative">
-      <div className="flex gap-4 border-[#376BB2] border-1 rounded-lg">
+      <div className="flex gap-4 border-primary-default border-2 rounded-lg">
         <div className="flex flex-col cursor-pointer" onClick={() => setIsOpen(!isOpen)}>
           <div className="flex gap-16 px-2.5 py-2.5 items-center">
             <span className="fontWeight-normal text-[14px] text-secondary-dark">All</span>
