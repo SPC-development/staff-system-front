@@ -16,7 +16,7 @@ import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import AddIcon from '@mui/icons-material/Add';
 
 import MeetingCard, { Meeting } from './MeetingCard';
-// import MeetingModal from './MeetingModal';
+import MeetingModal from './MeetingModal';
 import CreateMeetingForm from './NewMeeting/CreateMeetingForm';
 import SuccessModal from './NewMeeting/SuccessModal';
 
@@ -446,7 +446,7 @@ const Meetings: React.FC = () => {
       </Paper>
 
       {/* Details modal */}
-      {/* <MeetingModal open={openDetails} onClose={() => setOpenDetails(false)} meeting={selectedMeeting} /> */}
+      <MeetingModal open={openDetails} onClose={() => setOpenDetails(false)} meeting={selectedMeeting} />
 
       {/* Success modal */}
       <SuccessModal open={openSuccess} onClose={() => setOpenSuccess(false)} />

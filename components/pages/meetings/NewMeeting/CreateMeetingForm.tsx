@@ -7,9 +7,9 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider/L
 import { AdapterMoment } from '@mui/x-date-pickers/AdapterMoment';
 
 interface CreateMeetingFormProps {
-  // Define any props if needed
   onSubmit: (data: any) => void;
 }
+
 const CreateMeetingForm: React.FC<CreateMeetingFormProps> = ({ onSubmit }) => {
   const {
     control,
@@ -49,11 +49,11 @@ const CreateMeetingForm: React.FC<CreateMeetingFormProps> = ({ onSubmit }) => {
           <Controller
             name="meetingTitle"
             control={control}
-            rules={{ required: 'Project name is required' }} //Using title as "Project Name" per design label or just "Meeting Title"
+            rules={{ required: 'Project name is required' }}
             render={({ field }) => (
               <TextField
                 {...field}
-                label="Project Name" // Design says "Project Name"
+                label="Project Name"
                 variant="outlined"
                 fullWidth
                 error={!!errors.meetingTitle}
