@@ -16,31 +16,21 @@ import RatingItem from './RatingItem';
 
 const Ratings = () => {
   const [ownerRating] = useState(4.5);
-
   const [projects] = useState<Project[]>(PROJECTS);
-
   const [ratings] = useState<RatingObject[]>(RATINGS);
 
   const renderProjectRatings = (project: Project) => {
     const employees = getEmployees(project);
 
     const generateRating = (employee: Employee): RatingObject => {
-<<<<<<< HEAD
-      const rating = ratings.find((rating) => 
-        rating.employee.id ===  employee.id && rating.project.id === project.id);
-      const { id, value } = rating ?? {};
+      const rating = ratings.find(
+        (rating) =>
+          rating.employee.id === employee.id && rating.project.id === project.id
+      );
 
       return {
         id: rating?.id ?? '',
         value: rating?.value ?? 0,
-=======
-      const rating = ratings.find((rating) => rating.employee.id === employee.id && rating.project.id === project.id);
-      const { id, value } = rating ?? {};
-
-      return {
-        id: id,
-        value: value,
->>>>>>> company/develop
         employee: employee,
         project: project,
       };
@@ -49,7 +39,11 @@ const Ratings = () => {
     return (
       <div className="flex flex-col gap-4">
         {employees.map((employee) => (
-          <RatingItem key={project.id + employee.id} project={project} rating={generateRating(employee)} />
+          <RatingItem
+            key={project.id + employee.id}
+            project={project}
+            rating={generateRating(employee)}
+          />
         ))}
       </div>
     );
