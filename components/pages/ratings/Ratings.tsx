@@ -25,6 +25,7 @@ const Ratings = () => {
     const employees = getEmployees(project);
 
     const generateRating = (employee: Employee): RatingObject => {
+<<<<<<< HEAD
       const rating = ratings.find((rating) => 
         rating.employee.id ===  employee.id && rating.project.id === project.id);
       const { id, value } = rating ?? {};
@@ -32,6 +33,14 @@ const Ratings = () => {
       return {
         id: rating?.id ?? '',
         value: rating?.value ?? 0,
+=======
+      const rating = ratings.find((rating) => rating.employee.id === employee.id && rating.project.id === project.id);
+      const { id, value } = rating ?? {};
+
+      return {
+        id: id,
+        value: value,
+>>>>>>> company/develop
         employee: employee,
         project: project,
       };

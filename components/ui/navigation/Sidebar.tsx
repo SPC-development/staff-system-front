@@ -15,7 +15,10 @@ import MeetingsIcon from '@/components/icons/MeetingsIcon';
 import ProjectEsIcon from '@/components/icons/ProjectEsIcon';
 import ReceiptVoucherIcon from '@/components/icons/ReceiptVoucherIcon';
 import ContractIcon from '@/components/icons/ContractIcon';
+<<<<<<< HEAD
 import StarIcon from '@mui/icons-material/Star';
+=======
+>>>>>>> company/develop
 
 const SideBar = () => {
   const { logout } = useLogout();
@@ -48,6 +51,7 @@ const SideBar = () => {
           Employees
         </Link>
         <Link
+<<<<<<< HEAD
             href={PATHS.RATINGS.ROOT}
             className={`flex gap-3 items-center ${
               pathname?.startsWith(PATHS.RATINGS.ROOT)
@@ -60,6 +64,8 @@ const SideBar = () => {
           </Link>
         
         <Link
+=======
+>>>>>>> company/develop
           href={PATHS.CLIENTS}
           className={`flex gap-3 items-center  ${pathname === PATHS.CLIENTS ? 'text-primary-default' : 'text-secondary-default'}`}
         >
