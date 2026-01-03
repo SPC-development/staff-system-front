@@ -35,12 +35,12 @@ interface MeetingModalProps {
   onClose: () => void;
   meeting: Meeting | null;
 
-  // ✅ required for Update feature
+  // required for Update feature
   onUpdate: (id: string, patch: Partial<Meeting>) => void;
 }
 
 const MeetingModal: React.FC<MeetingModalProps> = ({ open, onClose, meeting, onUpdate }) => {
-  const isCompleted = meeting?.status === 'COMPLETED';
+  // const isCompleted = meeting?.status === 'COMPLETED';
   // const disabled = !!isCompleted;
 
   const memberNameById = useMemo(() => {
@@ -84,7 +84,7 @@ const MeetingModal: React.FC<MeetingModalProps> = ({ open, onClose, meeting, onU
   const now = new Date();
   const meetingEnd = toLocalDateTime(meeting.date, meeting.end);
 
-  // ✅ if now is after end => passed
+  // if now is after end => passed
   const timePassed = now.getTime() >= meetingEnd.getTime();
 
   const effectiveStatus: 'UPCOMING' | 'COMPLETED' = timePassed ? 'COMPLETED' : meeting.status;

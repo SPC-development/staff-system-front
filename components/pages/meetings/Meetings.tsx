@@ -296,134 +296,148 @@ const Meetings: React.FC = () => {
           </Box>
         ) : (
           /** ---------------- Week Calendar (time grid) ---------------- */
-          <Box sx={{ overflowX: 'auto' }}>
-            {/* Header row */}
-            <Box
-              sx={{
-                display: 'grid',
-                gridTemplateColumns: '90px repeat(7, minmax(140px, 1fr))',
-                gap: 2,
-                mb: 1,
-                alignItems: 'end',
-              }}
-            >
-              <Box />
-              {weekDays.map((d) => {
-                const today = isSameDay(d, new Date());
-                return (
-                  <Box key={toYMD(d)} sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                    <Typography variant="caption" sx={{ color: 'grey.500', fontWeight: 700 }}>
-                      {d.toLocaleDateString(undefined, { weekday: 'short' }).toUpperCase()}
-                    </Typography>
-                    <Box
-                      sx={{
-                        width: 22,
-                        height: 22,
-                        borderRadius: '999px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        bgcolor: today ? '#0E9F6E' : 'transparent',
-                        color: today ? 'white' : 'grey.700',
-                        fontWeight: 700,
-                        fontSize: 12,
-                      }}
-                    >
-                      {d.getDate()}
-                    </Box>
-                  </Box>
-                );
-              })}
-            </Box>
-
-            {/* Grid */}
-            <Box
-              sx={{
-                display: 'grid',
-                gridTemplateColumns: '90px repeat(7, minmax(140px, 1fr))',
-                gap: 2,
-              }}
-            >
-              {/* time labels */}
-              <Box>
-                {Array.from({ length: END_HOUR - START_HOUR + 1 }, (_, i) => START_HOUR + i).map((h) => {
-                  const ampm = h < 12 ? 'AM' : 'PM';
-                  const hr = h <= 12 ? h : h - 12;
+          <Box
+            sx={{
+              // ✅ Week view scrolls inside, not the whole page
+              height: 'calc(100vh - 260px)', // adjust if needed
+              overflow: 'auto',
+              borderRadius: 2,
+            }}
+          >
+            <Box sx={{ overflowX: 'auto' }}>
+              {/* Header row */}
+              <Box
+                sx={{
+                  display: 'grid',
+                  gridTemplateColumns: '90px repeat(7, minmax(140px, 1fr))',
+                  gap: 2,
+                  mb: 1,
+                  alignItems: 'end',
+                }}
+              >
+                <Box />
+                {weekDays.map((d) => {
+                  const today = isSameDay(d, new Date());
                   return (
-                    <Box key={h} sx={{ height: HOUR_ROW_H, display: 'flex', alignItems: 'flex-start' }}>
-                      <Typography variant="caption" sx={{ color: 'grey.500', mt: 0.5 }}>
-                        {pad(hr)}:00 {ampm}
+                    <Box key={toYMD(d)} sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                      <Typography variant="caption" sx={{ color: 'grey.500', fontWeight: 700 }}>
+                        {d.toLocaleDateString(undefined, { weekday: 'short' }).toUpperCase()}
                       </Typography>
+                      <Box
+                        sx={{
+                          width: 22,
+                          height: 22,
+                          borderRadius: '999px',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          bgcolor: today ? '#0E9F6E' : 'transparent',
+                          color: today ? 'white' : 'grey.700',
+                          fontWeight: 700,
+                          fontSize: 12,
+                        }}
+                      >
+                        {d.getDate()}
+                      </Box>
                     </Box>
                   );
                 })}
               </Box>
 
-              {/* day columns */}
-              {weekDays.map((day) => {
-                const ymd = toYMD(day);
-                const dayMeetings = meetings.filter((m) => m.date === ymd);
+              {/* Grid */}
+              <Box
+                sx={{
+                  display: 'grid',
+                  gridTemplateColumns: '90px repeat(7, minmax(140px, 1fr))',
+                  gap: 2,
+                }}
+              >
+                {/* time labels */}
+                <Box>
+                  {Array.from({ length: END_HOUR - START_HOUR + 1 }, (_, i) => START_HOUR + i).map((h) => {
+                    const ampm = h < 12 ? 'AM' : 'PM';
+                    const hr = h <= 12 ? h : h - 12;
+                    return (
+                      <Box key={h} sx={{ height: HOUR_ROW_H, display: 'flex', alignItems: 'flex-start' }}>
+                        <Typography variant="caption" sx={{ color: 'grey.500', mt: 0.5 }}>
+                          {pad(hr)}:00 {ampm}
+                        </Typography>
+                      </Box>
+                    );
+                  })}
+                </Box>
 
-                return (
-                  <Box
-                    key={ymd}
-                    sx={{
-                      position: 'relative',
-                      borderRadius: 2,
-                      minHeight: (END_HOUR - START_HOUR + 1) * HOUR_ROW_H,
-                    }}
-                  >
-                    {/* background hour lines */}
-                    {Array.from({ length: END_HOUR - START_HOUR + 1 }, (_, i) => (
-                      <Box
-                        key={i}
-                        sx={{
-                          height: HOUR_ROW_H,
-                          borderTop: '1px solid',
-                          borderColor: 'divider',
-                          opacity: 0.35,
-                        }}
-                      />
-                    ))}
+                {/* day columns */}
+                {weekDays.map((day) => {
+                  const ymd = toYMD(day);
+                  const dayMeetings = meetings.filter((m) => m.date === ymd);
 
-                    {/* meeting blocks */}
-                    {dayMeetings.map((m) => {
-                      const startMin = timeToMinutes(m.start);
-                      const endMin = timeToMinutes(m.end);
-
-                      const dayStartMin = START_HOUR * 60;
-                      const dayEndMin = (END_HOUR + 1) * 60;
-
-                      // clamp to visible window
-                      const s = Math.max(startMin, dayStartMin);
-                      const e = Math.min(endMin, dayEndMin);
-                      const top = ((s - dayStartMin) / 60) * HOUR_ROW_H;
-                      const height = Math.max(52, ((e - s) / 60) * HOUR_ROW_H);
-
-                      return (
+                  return (
+                    <Box
+                      key={ymd}
+                      sx={{
+                        position: 'relative',
+                        borderRadius: 2,
+                        minHeight: (END_HOUR - START_HOUR + 1) * HOUR_ROW_H,
+                      }}
+                    >
+                      {/* background hour lines */}
+                      {Array.from({ length: END_HOUR - START_HOUR + 1 }, (_, i) => (
                         <Box
-                          key={m.id}
+                          key={i}
                           sx={{
-                            position: 'absolute',
-                            top: top + 8,
-                            left: 10,
-                            right: 10,
+                            height: HOUR_ROW_H,
+                            borderTop: '1px solid',
+                            borderColor: 'divider',
+                            opacity: 0.35,
                           }}
-                        >
-                          <MeetingCard meeting={m} variant="week" onClick={handleCardClick} style={{ height }} />
-                        </Box>
-                      );
-                    })}
-                  </Box>
-                );
-              })}
+                        />
+                      ))}
+
+                      {/* meeting blocks */}
+                      {dayMeetings.map((m) => {
+                        const startMin = timeToMinutes(m.start);
+                        const endMin = timeToMinutes(m.end);
+
+                        const dayStartMin = START_HOUR * 60;
+                        const dayEndMin = (END_HOUR + 1) * 60;
+
+                        // clamp to visible window
+                        const s = Math.max(startMin, dayStartMin);
+                        const e = Math.min(endMin, dayEndMin);
+                        const top = ((s - dayStartMin) / 60) * HOUR_ROW_H;
+                        const height = Math.max(52, ((e - s) / 60) * HOUR_ROW_H);
+
+                        return (
+                          <Box
+                            key={m.id}
+                            sx={{
+                              position: 'absolute',
+                              top: top + 8,
+                              left: 10,
+                              right: 10,
+                            }}
+                          >
+                            <MeetingCard meeting={m} variant="week" onClick={handleCardClick} style={{ height }} />
+                          </Box>
+                        );
+                      })}
+                    </Box>
+                  );
+                })}
+              </Box>
             </Box>
           </Box>
         )}
       </Paper>
 
       {/* Details modal */}
-      <MeetingModal open={openDetails} onClose={() => setOpenDetails(false)} meeting={selectedMeeting} onUpdate={handleUpdateMeeting} />
+      <MeetingModal
+        open={openDetails}
+        onClose={() => setOpenDetails(false)}
+        meeting={selectedMeeting}
+        onUpdate={handleUpdateMeeting}
+      />
 
       {/* Success modal */}
       <SuccessModal open={openSuccess} onClose={() => setOpenSuccess(false)} />
