@@ -19,6 +19,7 @@ import MeetingCard, { Meeting } from './MeetingCard';
 import MeetingModal from './MeetingModal';
 import CreateMeetingForm from './NewMeeting/CreateMeetingForm';
 import SuccessModal from './NewMeeting/SuccessModal';
+import { MeetingsList } from '@/mock/MeetingsList';
 
 /** ---------------- helpers (simple, inside same file) ---------------- */
 function pad(n: number) {
@@ -68,36 +69,7 @@ const Meetings: React.FC = () => {
   // used for month navigation OR week navigation
   const [cursorDate, setCursorDate] = useState<Date>(new Date());
 
-  const [meetings, setMeetings] = useState<Meeting[]>([
-    // dummy (works even without API)
-    {
-      id: '1',
-      title: 'Design System',
-      date: toYMD(new Date()),
-      start: '08:00',
-      end: '09:00',
-      status: 'UPCOMING',
-      description: 'Weekly sync',
-      link: 'https://meet.google.com/',
-    },
-    {
-      id: '2',
-      title: 'Design System',
-      date: toYMD(addDays(new Date(), 1)),
-      start: '10:30',
-      end: '11:00',
-      status: 'UPCOMING',
-    },
-    {
-      id: '3',
-      title: 'Design System',
-      date: toYMD(addDays(new Date(), -1)),
-      start: '08:30',
-      end: '09:30',
-      status: 'COMPLETED',
-      description: 'Completed meeting example',
-    },
-  ]);
+  const [meetings, setMeetings] = useState<Meeting[]>(() => [...MeetingsList]);
 
   const [loading, setLoading] = useState(true);
 
@@ -126,6 +98,10 @@ const Meetings: React.FC = () => {
     load();
   }, []);
 
+  const handleUpdateMeeting = (id: string, patch: Partial<Meeting>) => {
+    setMeetings((prev) => prev.map((m) => (m.id === id ? { ...m, ...patch } : m)));
+  };
+
   const handleCardClick = (m: Meeting) => {
     setSelectedMeeting(m);
     setOpenDetails(true);
@@ -135,6 +111,7 @@ const Meetings: React.FC = () => {
     const dateObj = data.meetingDate?.toDate?.() ?? data.meetingDate;
     const startObj = data.meetingStartTime?.toDate?.() ?? data.meetingStartTime;
     const endObj = data.meetingEndTime?.toDate?.() ?? data.meetingEndTime;
+
     if (!dateObj || !startObj || !endObj) return;
 
     const date = new Date(dateObj);
@@ -171,7 +148,7 @@ const Meetings: React.FC = () => {
 
   /** Week time range like screenshot */
   const START_HOUR = 8;
-  const END_HOUR = 15; // 3 PM
+  const END_HOUR = 20; // 3 PM
   const HOUR_ROW_H = 70; // px height per hour (nice spacing)
 
   function goPrev() {
@@ -446,7 +423,7 @@ const Meetings: React.FC = () => {
       </Paper>
 
       {/* Details modal */}
-      <MeetingModal open={openDetails} onClose={() => setOpenDetails(false)} meeting={selectedMeeting} />
+      <MeetingModal open={openDetails} onClose={() => setOpenDetails(false)} meeting={selectedMeeting} onUpdate={handleUpdateMeeting} />
 
       {/* Success modal */}
       <SuccessModal open={openSuccess} onClose={() => setOpenSuccess(false)} />
