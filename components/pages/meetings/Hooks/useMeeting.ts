@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import type { Meeting } from '../MeetingCard';
 import { MeetingsList } from '@/mock/MeetingsList';
 
-// ✅ safe local datetime parser (for passed time logic)
+// safe local datetime parser (for passed time logic)
 export function toLocalDateTime(dateStr: string, timeStr: string) {
   const [y, m, d] = dateStr.split('-').map(Number);
   const [hh, mm] = timeStr.split(':').map(Number);
@@ -27,7 +27,7 @@ export default function useMeetings() {
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [openSuccess, setOpenSuccess] = useState(false);
 
-  // ✅ optional API load (keep or remove)
+  // optional API load (keep or remove)
   useEffect(() => {
     const load = async () => {
       setLoading(true);
