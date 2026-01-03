@@ -16,7 +16,8 @@ import ProjectEsIcon from '@/components/icons/ProjectEsIcon';
 import ReceiptVoucherIcon from '@/components/icons/ReceiptVoucherIcon';
 import ContractIcon from '@/components/icons/ContractIcon';
 import StarIcon from '@mui/icons-material/Star';
-
+import { EMPLOYEE_RATINGS } from '@/mock/EmployeeRatings';
+const employeeId = EMPLOYEE_RATINGS[0]?.employeeId;
 const SideBar = () => {
   const { logout } = useLogout();
   const pathname = usePathname();
@@ -43,16 +44,10 @@ const SideBar = () => {
         </Link>
 
         <Link
-          href={PATHS.EMPLOYEES}
-          className={`flex gap-3 items-center ${pathname === PATHS.EMPLOYEES ? 'text-primary-default' : 'text-secondary-default'}`}
-        >
-          <EmployeesIcon />
-          Employees
-        </Link>
-
-        <Link
-          href={PATHS.RATINGS.ROOT}
-          className={`flex gap-3 items-center ${pathname?.startsWith(PATHS.RATINGS.ROOT) ? 'text-primary-default' : 'text-secondary-default'}`}
+          href={employeeId ? PATHS.RATINGS.EMPLOYEE_DETAILS.replace('[id]', employeeId) : PATHS.RATINGS.ROOT}
+          className={`flex gap-3 items-center ${
+            pathname?.startsWith(PATHS.RATINGS.ROOT) ? 'text-primary-default' : 'text-secondary-default'
+          }`}
         >
           <StarIcon />
           Ratings

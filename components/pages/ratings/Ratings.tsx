@@ -23,10 +23,7 @@ const Ratings = () => {
     const employees = getEmployees(project);
 
     const generateRating = (employee: Employee): RatingObject => {
-      const rating = ratings.find(
-        (rating) =>
-          rating.employee.id === employee.id && rating.project.id === project.id
-      );
+      const rating = ratings.find((rating) => rating.employee.id === employee.id && rating.project.id === project.id);
 
       return {
         id: rating?.id ?? '',
@@ -39,11 +36,7 @@ const Ratings = () => {
     return (
       <div className="flex flex-col gap-4">
         {employees.map((employee) => (
-          <RatingItem
-            key={project.id + employee.id}
-            project={project}
-            rating={generateRating(employee)}
-          />
+          <RatingItem key={project.id + employee.id} project={project} rating={generateRating(employee)} />
         ))}
       </div>
     );

@@ -30,19 +30,23 @@ const StarRatingDisplay = ({ value }: { value: number }) => (
 
 const RatingDetails = () => {
   const pathname = usePathname();
-  const employeeId = pathname?.split('/')[3]; 
-  const employeeData = EMPLOYEE_RATINGS.find(emp => emp.employeeId === employeeId);
+  const employeeId = pathname?.split('/')[3];
+  const employeeData = EMPLOYEE_RATINGS.find((emp) => emp.employeeId === employeeId);
 
   if (!employeeData) return <div className="p-6">Employee not found</div>;
 
   const [activeTab, setActiveTab] = useState<'projects' | 'medals'>('projects');
 
- 
-const employeeRatings = EMPLOYEE_RATINGS.filter(r => r.employeeId === employeeId);
+  const employeeRatings = EMPLOYEE_RATINGS.filter((r) => r.employeeId === employeeId);
 
-const generalRating =
-  employeeRatings.reduce((sum: number, r) => sum + r.ratingValue, 0) /
-  (employeeRatings.length || 1);
+  const generalRating =
+    employeeRatings.reduce((sum: number, r) => sum + r.ratingValue, 0) / (employeeRatings.length || 1);
+
+  // حساب عدد الميداليات لكل نوع
+  const goldenCount = employeeData.medals?.filter((m) => m.type === 'Golden').length || 0;
+  const silverCount = employeeData.medals?.filter((m) => m.type === 'Silver').length || 0;
+  const bronzeCount = employeeData.medals?.filter((m) => m.type === 'Bronze').length || 0;
+
   return (
     <div className="p-6 bg-white min-h-screen interPageWrapper">
       <h1 className="text-2xl font-bold mb-6 text-[#1A1C1E]">{employeeData.employeeName}'s Ratings</h1>
@@ -52,7 +56,6 @@ const generalRating =
         <span className="text-[#44474E] font-medium">General Rating</span>
         <div className="flex items-center gap-2">
           <StarRatingDisplay value={generalRating} />
-          <span className="text-gray-400 text-sm">({generalRating.toFixed(2)})</span>
         </div>
       </div>
 
@@ -60,13 +63,17 @@ const generalRating =
       <div className="flex gap-8 mb-6">
         <button
           onClick={() => setActiveTab('projects')}
-          className={`pb-3 font-semibold ${activeTab === 'projects' ? 'text-[#007b70] border-b-2 border-[#007b70]' : 'text-[#8E9199]'}`}
+          className={`pb-3 font-semibold ${
+            activeTab === 'projects' ? 'text-[#007b70] border-b-2 border-[#007b70]' : 'text-[#8E9199]'
+          }`}
         >
           Projects Rating
         </button>
         <button
           onClick={() => setActiveTab('medals')}
-          className={`pb-3 font-semibold ${activeTab === 'medals' ? 'text-[#007b70] border-b-2 border-[#007b70]' : 'text-[#8E9199]'}`}
+          className={`pb-3 font-semibold ${
+            activeTab === 'medals' ? 'text-[#007b70] border-b-2 border-[#007b70]' : 'text-[#8E9199]'
+          }`}
         >
           Medals
         </button>
@@ -85,7 +92,7 @@ const generalRating =
               </tr>
             </thead>
             <tbody className="divide-y divide-[#EFF0F2] text-[#495057] text-lg font-medium">
-            {employeeRatings.map((r: typeof EMPLOYEE_RATINGS[0]) => (
+              {employeeRatings.map((r: (typeof EMPLOYEE_RATINGS)[0]) => (
                 <tr key={r.projectTitle}>
                   <td className="px-6 py-5 text-[14px] font-[500]">{r.projectTitle}</td>
                   <td className="px-6 py-5 text-[14px] font-[500]">{r.manager}</td>
@@ -95,15 +102,60 @@ const generalRating =
                   </td>
                 </tr>
               ))}
-
             </tbody>
           </table>
         </div>
       )}
 
+      {/* Medals Section */}
+      {activeTab === 'medals' && (
+        <div className="animate-fadeIn">
+          {/* Medal Summary */}
+          <div className="flex gap-10 mb-8 px-2 items-center">
+            <div className="flex items-center gap-2">
+              <span className="text-xl">🏅</span>
+              <span className="text-[14px] font-semibold text-[#44474E]">Golden : {goldenCount}</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-xl">🥈</span>
+              <span className="text-[14px] font-semibold text-[#44474E]">Silver : {silverCount}</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-xl">🥉</span>
+              <span className="text-[14px] font-semibold text-[#44474E]">Bronze : {bronzeCount}</span>
+            </div>
+          </div>
+
+          {/* Medals Table */}
+          <div className="bg-[#F8F9FA] rounded-2xl overflow-hidden p-4 ">
+            <table className="w-full text-left border-separate border-spacing-0">
+              <thead style={{ backgroundColor: '#ffffff' }}>
+                <tr className="text-[#468585]">
+                  <th className="px-6 py-4 text-[14px] font-[600] rounded-tl-xl rounded-bl-xl">The Month</th>
+                  <th className="px-6 py-4 text-[14px] font-[600]">Project Numbers</th>
+                  <th className="px-6 py-4 text-[14px] font-[600] rounded-tr-xl rounded-br-xl">Medal</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#EFF0F2] text-[#495057] text-[14px]">
+                {employeeData.medals?.map((m, idx) => (
+                  <tr key={idx} className="hover:bg-white/50 transition-colors rounded-lg">
+                    <td className="px-6 py-5 text-[14px] font-medium">{m.month}</td>
+                    <td className="px-6 py-5 text-[14px] font-medium">{m.projectsCount} Projects</td>
+                    <td className="px-6 py-5">
+                      <div className="flex items-center gap-2">
+                        <span>{m.type === 'Golden' ? '🏅' : m.type === 'Silver' ? '🥈' : '🥉'}</span>
+                        <span> {m.type ? `${m.type} Medal` : 'Medal'}</span>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
 
 export default RatingDetails;
-

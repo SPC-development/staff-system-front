@@ -1,4 +1,3 @@
-
 interface DeleteProps {
   onClose: () => void;
   onConfirm: () => void;

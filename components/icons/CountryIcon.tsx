@@ -13,5 +13,3 @@ const CountryIcon = () => {
 };
 
 export default CountryIcon;
-
-

@@ -1,4 +1,3 @@
-
 const RatingStars = ({ rating }: { rating: number }) => {
   return (
     <div className="flex gap-1">

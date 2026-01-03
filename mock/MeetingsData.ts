@@ -1,5 +1,3 @@
-import { Meeting } from '@/interfaces/Meeting';
-import { Colors } from '@/utils/types';
 
 export const meetingsData = [
   {
