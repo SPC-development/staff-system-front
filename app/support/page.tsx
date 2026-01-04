@@ -1,5 +1,5 @@
-import SupportPage from '../../components/pages/support/SupportPage'
+import SupportPage from '../../components/pages/support/SupportPage';
 
-const page = () => <SupportPage />
+const page = () => <SupportPage />;
 
-export default page
+export default page;
