@@ -33,14 +33,14 @@ const NotificationsMenu = () => {
           color="error"
           overlap="circular"
           variant="dot"
-          // variant={notificationCount > 0 ? 'standard' : 'dot'}
+        // variant={notificationCount > 0 ? 'standard' : 'dot'}
         >
           <NotificationsIcon fontSize="medium" className="text-blue-dark" />
           {/* <Image src={bell} alt="" width={40} height={40} /> */}
         </Badge>
       </button>
       {isOpen && (
-        <div className="absolute top-12 -right-3 w-[450px] mt-2 origin-top-right bg-lightest border border-gray-200 rounded-xl shadow-lg bg-white-default h-[428px] overflow-y-auto z-50">
+        <div className="absolute top-12 -right-14 sm:-right-3 w-[85vw] sm:w-[450px] mt-2 origin-top-right bg-lightest border border-gray-200 rounded-xl shadow-lg bg-white-default h-[428px] overflow-y-auto z-50">
           <div className="flex justify-between items-center p-4">
             <h1 className="text-2xl font-medium leading-7 ">Notifications</h1>
             <Link
