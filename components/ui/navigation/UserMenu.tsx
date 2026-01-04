@@ -21,8 +21,8 @@ const UserMenu = () => {
   return (
     <div className="relative">
       <div className="flex gap-4">
-        <Image src={Ellipse} alt="" width={40} height={40} className="rounded-full" />
-        <div className="flex flex-col cursor-pointer" onClick={() => setIsOpen(!isOpen)}>
+        <Image src={Ellipse} alt="" width={40} height={40} className="rounded-full object-cover shrink-0" />
+        <div className="hidden sm:flex flex-col cursor-pointer" onClick={() => setIsOpen(!isOpen)}>
           <div className="flex gap-2">
             <span className="text-xl">Ali Mohamed</span>
             <KeyboardArrowDownIcon fontSize="medium" />
