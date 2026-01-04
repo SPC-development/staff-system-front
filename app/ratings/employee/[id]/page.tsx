@@ -31,11 +31,10 @@ const StarRatingDisplay = ({ value }: { value: number }) => (
 const RatingDetails = () => {
   const pathname = usePathname();
   const employeeId = pathname?.split('/')[3];
+  const [activeTab, setActiveTab] = useState<'projects' | 'medals'>('projects');
   const employeeData = EMPLOYEE_RATINGS.find((emp) => emp.employeeId === employeeId);
 
   if (!employeeData) return <div className="p-6">Employee not found</div>;
-
-  const [activeTab, setActiveTab] = useState<'projects' | 'medals'>('projects');
 
   const employeeRatings = EMPLOYEE_RATINGS.filter((r) => r.employeeId === employeeId);
 
