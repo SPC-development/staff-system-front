@@ -15,8 +15,10 @@ import Employee from '@/interfaces/Employee';
 import { FormRow } from '@/components/ui/forms';
 import Image from 'next/image';
 import ButtonGroup from '@/components/ui/buttons/ButtonGroup';
+import SendModel from '@/components/common/SendModel';
 
 const FollowUpForm = () => {
+  const [isOpenModel, setIsOpenModal] = useState<boolean>(false);
   const [projects] = useState<Project[]>(PROJECTS);
   const [employees] = useState<Employee[]>(EMPLOYEES);
 
@@ -43,6 +45,7 @@ const FollowUpForm = () => {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setIsOpenModal(true);
     console.log({
       project: selectedProject,
       employee: selectedEmployee,
@@ -63,6 +66,7 @@ const FollowUpForm = () => {
 
   return (
     <>
+      <SendModel isOpen={isOpenModel} onClose={() => setIsOpenModal(false)} />
       <div className="bg-blue-light mt-10 p-2 rounded-lg">
         <Text weight="light" size="lg" className="text-secondary-dark">
           You Can Contact With Any Employee Via Email
