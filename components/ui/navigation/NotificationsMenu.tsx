@@ -16,24 +16,23 @@ const NotificationsMenu = () => {
         className="bg-primary-light w-10 h-10 rounded-lg p-2 flex items-center justify-center"
       >
         {/* 
-          📌 What does this code do?
-            - The `Badge` component adds a red dot (or a number) on top of the notification icon.
-            - `badgeContent={notificationCount > 0 ? notificationCount : null}`:
-            - Displays the number of notifications if `notificationCount > 0`.
-            - Shows only a red dot if there are notifications but no specific count.
-            - `variant="dot"` ensures a small red dot appears when `notificationCount === 0`.
-            - `color="error"` makes the badge red.
-            - The badge overlaps the icon to keep the UI clean.
-          🎯 Result:
-            - If there are new notifications, a red dot or the notification count appears.
-            - If there are no notifications, the icon remains without a badge. 
+        📌 What does this code do?
+          - The `Badge` component adds a red dot (or a number) on top of the notification icon.            - `badgeContent={notificationCount > 0 ? notificationCount : null}`:
+          - Displays the number of notifications if `notificationCount > 0`.
+          - Shows only a red dot if there are notifications but no specific count.
+          - `variant="dot"` ensures a small red dot appears when `notificationCount === 0`.
+          - `color="error"` makes the badge red.
+          - The badge overlaps the icon to keep the UI clean.
+        🎯 Result:
+          - If there are new notifications, a red dot or the notification count appears.
+          - If there are no notifications, the icon remains without a badge. 
         */}
         <Badge
           // badgeContent={notificationCount > 0 ? notificationCount : null}
           color="error"
           overlap="circular"
           variant="dot"
-        // variant={notificationCount > 0 ? 'standard' : 'dot'}
+          // variant={notificationCount > 0 ? 'standard' : 'dot'}
         >
           <NotificationsIcon fontSize="medium" className="text-blue-dark" />
           {/* <Image src={bell} alt="" width={40} height={40} /> */}

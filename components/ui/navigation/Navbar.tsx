@@ -20,7 +20,9 @@ const Navbar = ({ onMenuClick }: NavbarProps) => {
         </button>
 
         {/* left  */}
-        <p className="hidden sm:block text-primary-dark font-bold text-xl sm:text-2xl lg:text-3xl truncate">Dashboard</p>
+        <p className="hidden sm:block text-primary-dark font-bold text-xl sm:text-2xl lg:text-3xl truncate">
+          Dashboard
+        </p>
 
         {/* search desktop */}
         <div className="hidden sm:flex relative flex-1 max-w-md items-center rounded-xl p-2 bg-white-default">
