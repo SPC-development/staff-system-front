@@ -12,6 +12,7 @@ interface SelectInputProps {
   value?: string;
   options: Array<{ value: string; label: string; icon?: React.ReactNode }>;
   className?: string;
+  placeholder?: string;
 }
 
 const SelectInput: React.FC<SelectInputProps> = ({
@@ -23,6 +24,7 @@ const SelectInput: React.FC<SelectInputProps> = ({
   value = '',
   options,
   className,
+  placeholder,
 }) => {
   return (
     <Select
@@ -33,8 +35,24 @@ const SelectInput: React.FC<SelectInputProps> = ({
       fullWidth={fullWidth}
       defaultValue={defaultValue}
       value={value}
+      displayEmpty
       className={className}
+      renderValue={(selected) => {
+        if (selected.length === 0 && placeholder) {
+          return <span className="text-gray-400">{placeholder}</span>;
+        }
+        const selectedOption = options.find((opt) => opt.value === selected);
+        return (
+          <div className="flex items-center gap-2">
+            {selectedOption?.icon}
+            {selectedOption ? selectedOption.label : selected}
+          </div>
+        );
+      }}
     >
+      <MenuItem disabled value="">
+        <span className="text-gray-400">{placeholder}</span>
+      </MenuItem>
       {options.map((option, index) => (
         <MenuItem key={index} value={option.value}>
           <div className="flex items-center gap-2">
