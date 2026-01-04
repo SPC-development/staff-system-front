@@ -32,6 +32,13 @@ const CreateMeetingForm: React.FC<CreateMeetingFormProps> = ({ onSubmit }) => {
     { id: 1, name: 'John Doe' },
     { id: 2, name: 'Jane Smith' },
     { id: 3, name: 'Alice Johnson' },
+    { id: 4, name: 'Bob Brown' },
+    { id: 5, name: 'Charlie Davis' },
+    { id: 6, name: 'Diana Evans' },
+    { id: 7, name: 'Frank Green' },
+    { id: 8, name: 'Grace Harris' },
+    { id: 9, name: 'Henry Irving' },
+    { id: 10, name: 'Ivy Jackson' },
   ];
 
   const meetingReminder = [
@@ -94,14 +101,17 @@ const CreateMeetingForm: React.FC<CreateMeetingFormProps> = ({ onSubmit }) => {
           <Controller
             name="meetingLink"
             control={control}
+            rules={{ required: 'Meeting link is required' }}
             render={({ field }) => <TextField {...field} label="Meeting Link" variant="outlined" fullWidth />}
           />
+        </Box>
 
+        <Box>
           <Controller
             name="meetingReminder"
             control={control}
             render={({ field }) => (
-              <FormControl fullWidth className="mt-4">
+              <FormControl fullWidth className="mt-5">
                 <InputLabel id="reminder-label">Reminder</InputLabel>
                 <Select {...field} labelId="reminder-label" label="Meeting Reminder">
                   {meetingReminder.map((option) => (

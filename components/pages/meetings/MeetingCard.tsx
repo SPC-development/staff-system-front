@@ -10,6 +10,11 @@ export interface Meeting {
   end: string; // HH:mm
   link?: string;
   description?: string;
+
+  // new fields for modal
+  reminder?: string; // e.g. "1_hour"
+  members?: number[]; // ids: [1,2,3]
+
   status: 'UPCOMING' | 'COMPLETED';
 }
 
@@ -38,7 +43,7 @@ export default function MeetingCard({
   onClick: (m: Meeting) => void;
   style?: React.CSSProperties;
 }) {
-  const { bg, border } = hashColor(meeting.title);
+  const { bg, border } = hashColor(meeting.id);
 
   if (variant === 'month') {
     return (
