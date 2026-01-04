@@ -1,44 +1,29 @@
-"use client"; 
+'use client';
 
+import SendModel from '@/components/common/SendModel';
 import React, { useState } from 'react';
-import toast, { Toaster } from 'react-hot-toast';
+import Button from '@/components/ui/buttons/Button';
+import ButtonGroup from '@/components/ui/buttons/ButtonGroup';
 
 const SupportPage = () => {
-
+  const [isOpenModel, setIsOpenModal] = useState<boolean>(false);
   const [title, setTitle] = useState('');
   const [subject, setSubject] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
-    // (Action)
-    if (title.trim() === '' || subject.trim() === '') {
-      toast.error('Please fill in all fields');
-      return;
-    }
-
-    toast.success('Thank you for your message we\'ll look into it!', {
-      duration: 3000,
-      position: 'top-center',
-      style: {
-        background: '#468585',
-        color: '#fff',
-        borderRadius: '8px',
-        fontSize: '16px',
-      },
-    });
-
+    setIsOpenModal(true);
     setTitle('');
     setSubject('');
 
     //API
-    console.log("Data to send:", { title, subject });
+    console.log('Data to send:', { title, subject });
   };
 
   return (
+    <>
+      <SendModel isOpen={isOpenModel} onClose={() => setIsOpenModal(false)} />
       <div className="w-full max-w-4xl mt-[32px] px-4">
-        <Toaster />
-
         {/* Title */}
         <h1 className="text-2xl font-bold text-[#111111] mb-6">Support</h1>
 
@@ -51,12 +36,9 @@ const SupportPage = () => {
 
         {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-6">
-          
           {/* Title Input */}
           <div>
-            <label className="block text-3xl font-medium text-[#495057] mb-3">
-              The Title
-            </label>
+            <label className="block text-3xl font-medium text-[#495057] mb-3">The Title</label>
             <input
               type="text"
               value={title}
@@ -68,9 +50,7 @@ const SupportPage = () => {
 
           {/* Subject Textarea */}
           <div className="flex flex-col">
-            <label className="block text-2xl font-medium text-[#495057] mb-3">
-              The Subject
-            </label>
+            <label className="block text-2xl font-medium text-[#495057] mb-3">The Subject</label>
             <textarea
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
@@ -82,16 +62,22 @@ const SupportPage = () => {
 
           {/* Submit Button */}
           <div className="flex justify-end">
-            <button 
-              type="submit"
-              className="bg-[#468585] mt-20 hover:bg-[#3d6b68] text-white-default text-3xl px-[36px] py-[17.5px] rounded-lg font-semibold transition-all active:scale-95 shadow-lg"
-            >
-              Send
-            </button>
+            <ButtonGroup>
+              <Button
+                type="submit"
+                bgColor="primary"
+                width="medium"
+                textWeight="semibold"
+                disabled={!title || !subject || !subject}
+              >
+                Send
+              </Button>
+            </ButtonGroup>
           </div>
         </form>
       </div>
-  )
-}
+    </>
+  );
+};
 
-export default SupportPage
+export default SupportPage;
