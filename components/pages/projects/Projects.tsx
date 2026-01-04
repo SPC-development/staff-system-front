@@ -26,13 +26,13 @@ const Projects = () => {
           handleClick: () => router.push(PATHS.PROJECTS.CREATE),
         }}
       />
-      <div className="my-8 pt-3 pb-3 grid grid-cols-3 gap-12">
+      <div className="my-4 sm:my-8 pt-3 pb-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8 lg:gap-12">
         <CardMd color="blue" variant="dark" title={'10'} description="Current Projects" />
         <CardMd variant="light" title={'10'} description="Current Projects" />
         <CardMd variant="dark" title={'10'} description="Current Projects" />
       </div>
-      <H2 className="mb-10">Recent Projects</H2>
-      <div className="grid grid-cols-2 gap-12">
+      <H2 className="mb-6 sm:mb-10">Recent Projects</H2>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-12">
         {PROJECTS.map((project, index) => (
           <Link key={index} href={generateUrl(PATHS.PROJECTS.DETAILS, { id: project.id.toString() })}>
             <ProjectCard

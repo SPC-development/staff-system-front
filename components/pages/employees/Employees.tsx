@@ -50,15 +50,20 @@ const Employees = () => {
   const pageCount = Math.ceil(filteredData.length / PAGE_SIZE);
 
   // Function to handle row clicks (for editing employees)
-  const handleRowClick = (employeeId: string) => {
-    router.push(`/employees/${employeeId}`);
-  };
+  const handleRowClick = React.useCallback(
+    (employeeId: string) => {
+      router.push(`/employees/${employeeId}`);
+    },
+    [router]
+  );
 
-  // Function to handle next button clicks
-  const handleNextClick = (employeeId: string, e: React.MouseEvent) => {
-    e.stopPropagation(); // Prevent row click event
-    router.push(`/employees/${employeeId}`);
-  };
+  const handleNextClick = React.useCallback(
+    (employeeId: string, e: React.MouseEvent) => {
+      e.stopPropagation();
+      router.push(`/employees/${employeeId}`);
+    },
+    [router]
+  );
 
   // Responsive columns
   const columns = useMemo(() => {
@@ -76,16 +81,16 @@ const Employees = () => {
                 onClick={() => handleRowClick(id)}
               >
                 {avatar && (
-                  <div className="w-8 h-8 rounded-full overflow-hidden">
-                    <Image src={avatar} alt={`${firstname} ${lastname}`} fill className="w-full h-full object-cover" />
+                  <div className="relative w-8 h-8 rounded-full overflow-hidden">
+                    <Image src={avatar} alt={`${firstname} ${lastname}`} fill className="object-cover" />
                   </div>
                 )}
                 <div className="min-w-0 flex-1">
-                  <div className="font-medium text-sm truncate">
+                  <div className="font-medium text-base truncate">
                     {firstname} {lastname}
                   </div>
-                  <div className="text-xs text-gray-500 truncate">{position}</div>
-                  <div className="text-xs text-gray-400 truncate">{email}</div>
+                  <div className="text-sm text-gray-500 truncate">{position}</div>
+                  <div className="text-sm text-gray-400 truncate">{email}</div>
                 </div>
               </div>
             );
@@ -98,7 +103,7 @@ const Employees = () => {
             const { id, phoneNumber, employeeType } = row.original;
             return (
               <div
-                className="flex flex-col text-xs cursor-pointer hover:bg-gray-50 p-2 rounded transition-colors"
+                className="flex flex-col text-sm cursor-pointer hover:bg-gray-50 p-2 rounded transition-colors"
                 onClick={() => handleRowClick(id)}
               >
                 <div>
@@ -234,12 +239,15 @@ const Employees = () => {
         },
       },
     ];
-  }, [isMobile, router]);
+  }, [isMobile, handleNextClick, handleRowClick]);
 
   return (
-    <Card borderColor="primary" color="white" className="mt-4 md:mt-8 py-4 md:py-6 px-4 md:px-6 mb-4 md:mb-8">
-      {/* Header with responsive layout */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 md:mb-12">
+    <Card
+      borderColor="primary"
+      color="white"
+      className="mt-4 sm:mt-8 py-4 px-4 sm:py-6 sm:px-6 mb-8 flex flex-col gap-8 sm:gap-12"
+    >
+      <div className="flex flex-col sm:flex-row justify-between gap-4 sm:gap-0">
         <PageHeader
           title="Total Employees"
           button={{
@@ -250,7 +258,7 @@ const Employees = () => {
             },
           }}
         />
-        <div className="w-full md:w-auto">
+        <div className="mt-0 sm:mt-10">
           <TextInput
             id="name-filter"
             type="text"
@@ -271,6 +279,7 @@ const Employees = () => {
           pageCount={pageCount}
           onPaginationChange={setPagination}
           pagination={pagination}
+          minWidth="0"
         />
       </div>
     </Card>
