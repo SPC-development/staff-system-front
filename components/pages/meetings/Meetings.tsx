@@ -1,101 +1,459 @@
 'use client';
-import React, { useState } from 'react';
-import MeetingCard from '@/components/pages/meetings/MeetingCard';
-import BookMeetingForm from '@/components/pages/meetings/BookMeetingForm';
-import SetReminderModal from '@/components/pages/meetings/SetReminderModal';
 
-const Meetings = () => {
-  const markedTab = 'text-3xl border-b-2 border-b-primary-default font-medium';
-  const grayTab = 'text-3xl text-gray-400';
-  const MeetingData = [
-    {
-      project: 'Law Website',
-      manager: 'Saba Atallah',
-      date: '2 Sep 2024',
-      time: '10:00 AM',
-    },
-    {
-      project: 'Law Website',
-      manager: 'Saba Atallah',
-      date: '2 Sep 2024',
-      time: '10:00 AM',
-    },
-    {
-      project: 'Law Website',
-      manager: 'Saba Atallah',
-      date: '2 Sep 2024',
-      time: '10:00 AM',
-    },
-    {
-      project: 'Law Website',
-      manager: 'Saba Atallah',
-      date: '2 Sep 2024',
-      time: '10:00 AM',
-    },
-  ];
-  const [activeTab, setActiveTab] = useState<string>('All Meetings');
-  const [isReminderOpen, setIsReminderOpen] = useState(false);
-  const [reminders, setReminders] = useState<{ [key: number]: string }>({});
-  const [activeMeetingIndex, setActiveMeetingIndex] = useState<number | null>(null);
+import React, { useMemo, useState } from 'react';
+import {
+  Box,
+  Button,
+  CircularProgress,
+  Paper,
+  Stack,
+  ToggleButton,
+  ToggleButtonGroup,
+  Typography,
+} from '@mui/material';
+import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
+import ChevronRightIcon from '@mui/icons-material/ChevronRight';
+import AddIcon from '@mui/icons-material/Add';
 
-  const handleOpenReminder = (index: number) => {
-    setActiveMeetingIndex(index);
-    setIsReminderOpen(true);
-  };
+import MeetingCard, { Meeting } from './MeetingCard';
+import MeetingModal from './MeetingModal';
+import CreateMeetingForm from './NewMeeting/CreateMeetingForm';
+// import SuccessModal from './NewMeeting/SuccessModal';
+import useMeetings, { getStatusFromDateTime } from './Hooks/useMeeting';
+import SendModel from '@/components/common/SendModel';
 
-  const handleSetReminder = (val: string) => {
-    if (activeMeetingIndex !== null) {
-      setReminders((prev) => ({ ...prev, [activeMeetingIndex]: val }));
-    }
-    setIsReminderOpen(false);
-    setActiveMeetingIndex(null);
+/** ---------------- small helpers ---------------- */
+function pad(n: number) {
+  return String(n).padStart(2, '0');
+}
+function toYMD(d: Date) {
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+function formatMonthYear(d: Date) {
+  return d.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+}
+function addDays(d: Date, n: number) {
+  const x = new Date(d);
+  x.setDate(x.getDate() + n);
+  return x;
+}
+function startOfWeekMonday(d: Date) {
+  const x = new Date(d);
+  const day = x.getDay(); // 0 Sun..6 Sat
+  const diff = (day === 0 ? -6 : 1) - day; // Monday start
+  x.setDate(x.getDate() + diff);
+  x.setHours(0, 0, 0, 0);
+  return x;
+}
+function startOfMonthGrid(d: Date) {
+  const first = new Date(d.getFullYear(), d.getMonth(), 1);
+  const day = first.getDay(); // 0 Sun..6 Sat
+  const mondayIndex = day === 0 ? 6 : day - 1; // Mon=0..Sun=6
+  return addDays(first, -mondayIndex);
+}
+function timeToMinutes(t: string) {
+  const [hh, mm] = t.split(':').map(Number);
+  return hh * 60 + mm;
+}
+function isSameDay(a: Date, b: Date) {
+  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+}
+
+const Meetings: React.FC = () => {
+  // meetings logic in hook
+  const {
+    loading,
+    meetings,
+    selectedMeeting,
+    openDetails,
+    openMeeting,
+    closeMeeting,
+    showCreateForm,
+    setShowCreateForm,
+    openSuccess,
+    setOpenSuccess,
+    createMeeting,
+    updateMeeting,
+  } = useMeetings();
+
+  // UI state stays in component
+  const [view, setView] = useState<'week' | 'month'>('month');
+  const [cursorDate, setCursorDate] = useState<Date>(new Date());
+
+  /** Month view data */
+  const monthGridStart = useMemo(() => startOfMonthGrid(cursorDate), [cursorDate]);
+  const monthDays = useMemo(() => Array.from({ length: 42 }, (_, i) => addDays(monthGridStart, i)), [monthGridStart]);
+
+  /** Week view data */
+  const weekStart = useMemo(() => startOfWeekMonday(cursorDate), [cursorDate]);
+  const weekDays = useMemo(() => Array.from({ length: 7 }, (_, i) => addDays(weekStart, i)), [weekStart]);
+
+  // Week view time range: 8 AM → 8 PM
+  const START_HOUR = 8;
+  const END_HOUR = 20;
+  const HOUR_ROW_H = 70;
+
+  function goPrev() {
+    if (view === 'month') setCursorDate(new Date(cursorDate.getFullYear(), cursorDate.getMonth() - 1, 1));
+    else setCursorDate(addDays(cursorDate, -7));
+  }
+  function goNext() {
+    if (view === 'month') setCursorDate(new Date(cursorDate.getFullYear(), cursorDate.getMonth() + 1, 1));
+    else setCursorDate(addDays(cursorDate, 7));
+  }
+
+  const handleCreateMeeting = (data: any) => {
+    const dateObj = data.meetingDate?.toDate?.() ?? data.meetingDate;
+    const startObj = data.meetingStartTime?.toDate?.() ?? data.meetingStartTime;
+    const endObj = data.meetingEndTime?.toDate?.() ?? data.meetingEndTime;
+    if (!dateObj || !startObj || !endObj) return;
+
+    const date = new Date(dateObj);
+    const start = new Date(startObj);
+    const end = new Date(endObj);
+
+    const ymd = toYMD(date);
+    const startStr = `${pad(start.getHours())}:${pad(start.getMinutes())}`;
+    const endStr = `${pad(end.getHours())}:${pad(end.getMinutes())}`;
+
+    const newMeeting: Meeting = {
+      id: String(Date.now()),
+      title: data.meetingTitle,
+      date: ymd,
+      start: startStr,
+      end: endStr,
+      link: data.meetingLink || '',
+      description: data.meetingDescription || '',
+      reminder: data.meetingReminder || '1_hour',
+      members: data.members || [],
+      status: getStatusFromDateTime(ymd, endStr),
+    };
+
+    createMeeting(newMeeting);
   };
 
   return (
-    <div className="flex flex-col h-full">
-      <h1 className="font-bold text-2xl sm:text-3xl text-secondary-dark mt-4">Meetings</h1>
-      <div className="flex gap-4 sm:gap-6 mt-6 sm:mt-10 overflow-x-auto">
-        <button
-          className={activeTab === 'All Meetings' ? markedTab : grayTab}
-          onClick={() => setActiveTab('All Meetings')}
+    <Box sx={{ p: 2 }}>
+      <Typography variant="h6" sx={{ fontWeight: 800, mb: 2 }}>
+        Meetings
+      </Typography>
+
+      <Paper sx={{ p: 2, borderRadius: 3 }}>
+        {/* Top controls */}
+        <Box
+          sx={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: { xs: 'flex-start', sm: 'center' },
+            flexDirection: { xs: 'column', sm: 'row' },
+            gap: 1.5,
+            mb: 2,
+          }}
         >
-          All Meetings
-        </button>
-        <button
-          className={activeTab === 'Book Meeting' ? markedTab : grayTab}
-          onClick={() => setActiveTab('Book Meeting')}
-        >
-          Book Meeting
-        </button>
-      </div>
-      <div className="mt-6 sm:mt-10">
-        {activeTab === 'All Meetings' ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-            {MeetingData.map((meeting, index) => (
-              <MeetingCard
-                key={index}
-                project={meeting.project}
-                manager={meeting.manager}
-                date={meeting.date}
-                time={meeting.time}
-                reminderTime={reminders[index] || ''}
-                onSetReminder={() => handleOpenReminder(index)}
-              />
-            ))}
-          </div>
+          <Stack
+            direction="row"
+            spacing={1}
+            alignItems="center"
+            sx={{ width: { xs: '100%', sm: 'auto' }, justifyContent: { xs: 'space-between', sm: 'flex-end' } }}
+          >
+            <Button variant="text" onClick={goPrev} sx={{ minWidth: 0 }}>
+              <ChevronLeftIcon />
+            </Button>
+
+            <Typography sx={{ fontWeight: 700, color: '#0E9F6E' }}>
+              {view === 'month' ? formatMonthYear(cursorDate) : formatMonthYear(weekStart)}
+            </Typography>
+
+            <Button variant="text" onClick={goNext} sx={{ minWidth: 0 }}>
+              <ChevronRightIcon />
+            </Button>
+          </Stack>
+
+          {!showCreateForm && (
+            <Stack
+              direction="row"
+              spacing={1}
+              alignItems="center"
+              sx={{ width: { xs: '100%', sm: 'auto' }, justifyContent: { xs: 'space-between', sm: 'flex-end' } }}
+            >
+              <ToggleButtonGroup
+                size="small"
+                exclusive
+                value={view}
+                onChange={(_, v) => v && setView(v)}
+                sx={{ bgcolor: '#F3F4F6', p: 0.5, borderRadius: 2 }}
+              >
+                <ToggleButton value="week" sx={{ border: 0, borderRadius: 1.5, textTransform: 'none' }}>
+                  Week
+                </ToggleButton>
+                <ToggleButton value="month" sx={{ border: 0, borderRadius: 1.5, textTransform: 'none' }}>
+                  Month
+                </ToggleButton>
+              </ToggleButtonGroup>
+
+              <Button
+                variant="contained"
+                startIcon={<AddIcon />}
+                sx={{ borderRadius: 2, bgcolor: '#0E9F6E', '&:hover': { bgcolor: '#0b7a54' } }}
+                onClick={() => setShowCreateForm(true)}
+              >
+                New Meeting
+              </Button>
+            </Stack>
+          )}
+        </Box>
+
+        {/* Body */}
+        {showCreateForm ? (
+          <>
+            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
+              <Typography sx={{ fontWeight: 800 }}>New Meeting</Typography>
+              <Button variant="outlined" onClick={() => setShowCreateForm(false)}>
+                Back
+              </Button>
+            </Box>
+
+            <CreateMeetingForm onSubmit={handleCreateMeeting} />
+          </>
+        ) : loading ? (
+          <Box sx={{ py: 10, display: 'flex', justifyContent: 'center' }}>
+            <CircularProgress />
+          </Box>
+        ) : view === 'month' ? (
+          /** ---------------- Month view ---------------- */
+          <Box
+            sx={{
+              overflowX: 'auto',
+              WebkitOverflowScrolling: 'touch',
+            }}
+          >
+            {/* This inner wrapper sets a min width so it scrolls instead of going off page */}
+            <Box sx={{ minWidth: { xs: 760, sm: '100%' } }}>
+              {/* Weekday header */}
+              <Box
+                sx={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(7, 1fr)',
+                  gap: { xs: 1, sm: 2 },
+                  mb: 1,
+                  px: 0.5,
+                }}
+              >
+                {['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].map((d) => (
+                  <Typography key={d} variant="caption" sx={{ color: 'grey.500', fontWeight: 700 }}>
+                    {d}
+                  </Typography>
+                ))}
+              </Box>
+
+              {/* Days grid */}
+              <Box
+                sx={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(7, 1fr)',
+                  gap: { xs: 1, sm: 2 },
+                }}
+              >
+                {monthDays.map((day) => {
+                  const ymd = toYMD(day);
+                  const inMonth = day.getMonth() === cursorDate.getMonth();
+                  const today = isSameDay(day, new Date());
+
+                  const dayMeetings = meetings.filter((m) => m.date === ymd).slice(0, 3);
+
+                  return (
+                    <Box
+                      key={ymd}
+                      sx={{
+                        minHeight: { xs: 90, sm: 120 },
+                        borderRadius: 2,
+                        bgcolor: '#F9FAFB',
+                        px: 1,
+                        py: 1,
+                        opacity: inMonth ? 1 : 0.45,
+                        position: 'relative',
+                      }}
+                    >
+                      <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
+                        <Box
+                          sx={{
+                            width: 22,
+                            height: 22,
+                            borderRadius: '999px',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            bgcolor: today ? '#0E9F6E' : 'transparent',
+                            color: today ? 'white' : 'grey.600',
+                            fontWeight: 700,
+                            fontSize: 12,
+                          }}
+                        >
+                          {day.getDate()}
+                        </Box>
+                      </Box>
+
+                      <Box sx={{ mt: 1 }}>
+                        {dayMeetings.map((m) => (
+                          <MeetingCard key={m.id} meeting={m} variant="month" onClick={openMeeting} />
+                        ))}
+                      </Box>
+                    </Box>
+                  );
+                })}
+              </Box>
+            </Box>
+          </Box>
         ) : (
-          <BookMeetingForm />
+          /** ---------------- Week view (scrollable inside) ---------------- */
+          <Box
+            sx={{
+              height: {
+                xs: 'calc(100vh - 320px)',
+                sm: 'calc(100vh - 280px)',
+                md: '100%',
+              },
+              overflow: 'auto',
+              borderRadius: 2,
+            }}
+          >
+            <Box sx={{ minWidth: { xs: 900, sm: 1100, md: '100%' } }}>
+              {/* Header row */}
+              <Box
+                sx={{
+                  display: 'grid',
+                  gridTemplateColumns: {
+                    xs: '60px repeat(7, 120px)',
+                    sm: '70px repeat(7, minmax(120px, 1fr))',
+                    md: '80px repeat(7, minmax(120px, 1fr))',
+                  },
+                  gap: 2,
+                  mb: 1,
+                  alignItems: 'end',
+                  position: 'sticky',
+                  top: 0,
+                  bgcolor: 'white',
+                  zIndex: 5,
+                  pt: 1,
+                }}
+              >
+                <Box />
+                {weekDays.map((d) => {
+                  const today = isSameDay(d, new Date());
+                  return (
+                    <Box key={toYMD(d)} sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                      <Typography variant="caption" sx={{ color: 'grey.500', fontWeight: 700 }}>
+                        {d.toLocaleDateString(undefined, { weekday: 'short' }).toUpperCase()}
+                      </Typography>
+                      <Box
+                        sx={{
+                          width: 22,
+                          height: 22,
+                          borderRadius: '999px',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          bgcolor: today ? '#0E9F6E' : 'transparent',
+                          color: today ? 'white' : 'grey.700',
+                          fontWeight: 700,
+                          fontSize: 12,
+                        }}
+                      >
+                        {d.getDate()}
+                      </Box>
+                    </Box>
+                  );
+                })}
+              </Box>
+
+              {/* Grid */}
+              <Box sx={{ display: 'grid', gridTemplateColumns: '90px repeat(7, minmax(120px, 1fr))', gap: 2 }}>
+                {/* time labels */}
+                <Box>
+                  {Array.from({ length: END_HOUR - START_HOUR + 1 }, (_, i) => START_HOUR + i).map((h) => {
+                    const ampm = h < 12 ? 'AM' : 'PM';
+                    const hr = h <= 12 ? h : h - 12;
+                    return (
+                      <Box key={h} sx={{ height: HOUR_ROW_H, display: 'flex', alignItems: 'flex-start' }}>
+                        <Typography variant="caption" sx={{ color: 'grey.500', mt: 0.5 }}>
+                          {pad(hr)}:00 {ampm}
+                        </Typography>
+                      </Box>
+                    );
+                  })}
+                </Box>
+
+                {/* day columns */}
+                {weekDays.map((day) => {
+                  const ymd = toYMD(day);
+                  const dayMeetings = meetings.filter((m) => m.date === ymd);
+
+                  return (
+                    <Box
+                      key={ymd}
+                      sx={{
+                        position: 'relative',
+                        borderRadius: 2,
+                        minHeight: (END_HOUR - START_HOUR + 1) * HOUR_ROW_H,
+                      }}
+                    >
+                      {Array.from({ length: END_HOUR - START_HOUR + 1 }, (_, i) => (
+                        <Box
+                          key={i}
+                          sx={{
+                            height: HOUR_ROW_H,
+                            borderTop: '1px solid',
+                            borderColor: 'divider',
+                            opacity: 0.35,
+                          }}
+                        />
+                      ))}
+
+                      {dayMeetings.map((m) => {
+                        const startMin = timeToMinutes(m.start);
+                        const endMin = timeToMinutes(m.end);
+
+                        const dayStartMin = START_HOUR * 60;
+                        const dayEndMin = (END_HOUR + 1) * 60;
+
+                        const s = Math.max(startMin, dayStartMin);
+                        const e = Math.min(endMin, dayEndMin);
+
+                        const top = ((s - dayStartMin) / 60) * HOUR_ROW_H;
+                        const height = Math.max(52, ((e - s) / 60) * HOUR_ROW_H);
+
+                        return (
+                          <Box
+                            key={m.id}
+                            sx={{
+                              position: 'absolute',
+                              top: top + 8,
+                              left: 10,
+                              right: 10,
+                            }}
+                          >
+                            <MeetingCard meeting={m} variant="week" onClick={openMeeting} style={{ height }} />
+                          </Box>
+                        );
+                      })}
+                    </Box>
+                  );
+                })}
+              </Box>
+            </Box>
+          </Box>
         )}
-      </div>
-      <SetReminderModal
-        open={isReminderOpen}
-        onClose={() => {
-          setIsReminderOpen(false);
-          setActiveMeetingIndex(null);
-        }}
-        onSet={handleSetReminder}
-      />
-    </div>
+      </Paper>
+
+      {/* Details modal */}
+      <MeetingModal open={openDetails} onClose={closeMeeting} meeting={selectedMeeting} onUpdate={updateMeeting} />
+
+      {/* Success modal */}
+      {/* <SuccessModal open={openSuccess} onClose={() => setOpenSuccess(false)} /> */}
+
+      {/* SendModal */}
+      <SendModel isOpen={openSuccess} onClose={() => setOpenSuccess(false)} />
+    </Box>
   );
 };
 
