@@ -49,7 +49,6 @@ const Employees = () => {
 
   const pageCount = Math.ceil(filteredData.length / PAGE_SIZE);
 
-  // Function to handle row clicks (for editing employees)
   const handleRowClick = React.useCallback(
     (employeeId: string) => {
       router.push(`/employees/${employeeId}`);
@@ -65,9 +64,7 @@ const Employees = () => {
     [router]
   );
 
-  // Responsive columns
   const columns = useMemo(() => {
-    // Mobile columns (compact view)
     if (isMobile) {
       return [
         {
@@ -81,16 +78,16 @@ const Employees = () => {
                 onClick={() => handleRowClick(id)}
               >
                 {avatar && (
-                  <div className="relative w-8 h-8 rounded-full overflow-hidden">
-                    <Image src={avatar} alt={`${firstname} ${lastname}`} fill className="object-cover" />
+                  <div className="w-8 h-8 rounded-full overflow-hidden">
+                    <Image src={avatar} alt={`${firstname} ${lastname}`} fill className="w-full h-full object-cover" />
                   </div>
                 )}
                 <div className="min-w-0 flex-1">
-                  <div className="font-medium text-base truncate">
+                  <div className="font-medium text-sm truncate">
                     {firstname} {lastname}
                   </div>
-                  <div className="text-sm text-gray-500 truncate">{position}</div>
-                  <div className="text-sm text-gray-400 truncate">{email}</div>
+                  <div className="text-xs text-gray-500 truncate">{position}</div>
+                  <div className="text-xs text-gray-400 truncate">{email}</div>
                 </div>
               </div>
             );
@@ -103,7 +100,7 @@ const Employees = () => {
             const { id, phoneNumber, employeeType } = row.original;
             return (
               <div
-                className="flex flex-col text-sm cursor-pointer hover:bg-gray-50 p-2 rounded transition-colors"
+                className="flex flex-col text-xs cursor-pointer hover:bg-gray-50 p-2 rounded transition-colors"
                 onClick={() => handleRowClick(id)}
               >
                 <div>
@@ -139,7 +136,6 @@ const Employees = () => {
       ];
     }
 
-    // Desktop columns (full view)
     return [
       {
         header: 'Name',
@@ -253,25 +249,25 @@ const Employees = () => {
           button={{
             children: 'Add Employee',
             handleClick: () => {
-              // Navigate to add employee page
               router.push('/employees/add');
             },
           }}
         />
-        <div className="mt-0 sm:mt-10">
-          <TextInput
-            id="name-filter"
-            type="text"
-            value={nameFilter}
-            onChange={(e) => setNameFilter(e.target.value)}
-            placeholder="Filter by name"
-            variant="outlined"
-            className="w-full md:w-64"
-          />
+        <div className="w-full md:w-auto">
+          <div className="mt-0 sm:mt-10">
+            <TextInput
+              id="name-filter"
+              type="text"
+              value={nameFilter}
+              onChange={(e) => setNameFilter(e.target.value)}
+              placeholder="Filter by name"
+              variant="outlined"
+              className="w-full md:w-64"
+            />
+          </div>
         </div>
       </div>
 
-      {/* NO horizontal scroll - responsive table */}
       <div className="w-full overflow-hidden">
         <Table
           columns={columns}
@@ -279,7 +275,6 @@ const Employees = () => {
           pageCount={pageCount}
           onPaginationChange={setPagination}
           pagination={pagination}
-          minWidth="0"
         />
       </div>
     </Card>

@@ -118,9 +118,12 @@ const SideBar = ({ isOpen, onClose }: SideBarProps) => {
             <MeetingsIcon />
             Meetings
           </Link>
+
           <Link
             href={PATHS.RATINGS.ROOT}
-            className={`flex gap-3 items-center ${pathname?.startsWith(PATHS.RATINGS.ROOT) ? 'text-primary-default' : 'text-secondary-default'}`}
+            className={`flex gap-3 items-center ${
+              pathname?.startsWith(PATHS.RATINGS.ROOT) ? 'text-primary-default' : 'text-secondary-default'
+            }`}
             onClick={onClose}
           >
             <StarIcon />
