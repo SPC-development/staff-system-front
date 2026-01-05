@@ -140,8 +140,22 @@ const Meetings: React.FC = () => {
 
       <Paper sx={{ p: 2, borderRadius: 3 }}>
         {/* Top controls */}
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
-          <Stack direction="row" spacing={1} alignItems="center">
+        <Box
+          sx={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: { xs: 'flex-start', sm: 'center' },
+            flexDirection: { xs: 'column', sm: 'row' },
+            gap: 1.5,
+            mb: 2,
+          }}
+        >
+          <Stack
+            direction="row"
+            spacing={1}
+            alignItems="center"
+            sx={{ width: { xs: '100%', sm: 'auto' }, justifyContent: { xs: 'space-between', sm: 'flex-end' } }}
+          >
             <Button variant="text" onClick={goPrev} sx={{ minWidth: 0 }}>
               <ChevronLeftIcon />
             </Button>
@@ -156,7 +170,12 @@ const Meetings: React.FC = () => {
           </Stack>
 
           {!showCreateForm && (
-            <Stack direction="row" spacing={1} alignItems="center">
+            <Stack
+              direction="row"
+              spacing={1}
+              alignItems="center"
+              sx={{ width: { xs: '100%', sm: 'auto' }, justifyContent: { xs: 'space-between', sm: 'flex-end' } }}
+            >
               <ToggleButtonGroup
                 size="small"
                 exclusive
@@ -202,80 +221,112 @@ const Meetings: React.FC = () => {
           </Box>
         ) : view === 'month' ? (
           /** ---------------- Month view ---------------- */
-          <Box>
-            <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 2, mb: 1, px: 0.5 }}>
-              {['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].map((d) => (
-                <Typography key={d} variant="caption" sx={{ color: 'grey.500', fontWeight: 700 }}>
-                  {d}
-                </Typography>
-              ))}
-            </Box>
+          <Box
+            sx={{
+              overflowX: 'auto',
+              WebkitOverflowScrolling: 'touch',
+            }}
+          >
+            {/* This inner wrapper sets a min width so it scrolls instead of going off page */}
+            <Box sx={{ minWidth: { xs: 760, sm: '100%' } }}>
+              {/* Weekday header */}
+              <Box
+                sx={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(7, 1fr)',
+                  gap: { xs: 1, sm: 2 },
+                  mb: 1,
+                  px: 0.5,
+                }}
+              >
+                {['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].map((d) => (
+                  <Typography key={d} variant="caption" sx={{ color: 'grey.500', fontWeight: 700 }}>
+                    {d}
+                  </Typography>
+                ))}
+              </Box>
 
-            <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 2 }}>
-              {monthDays.map((day) => {
-                const ymd = toYMD(day);
-                const inMonth = day.getMonth() === cursorDate.getMonth();
-                const today = isSameDay(day, new Date());
+              {/* Days grid */}
+              <Box
+                sx={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(7, 1fr)',
+                  gap: { xs: 1, sm: 2 },
+                }}
+              >
+                {monthDays.map((day) => {
+                  const ymd = toYMD(day);
+                  const inMonth = day.getMonth() === cursorDate.getMonth();
+                  const today = isSameDay(day, new Date());
 
-                const dayMeetings = meetings.filter((m) => m.date === ymd).slice(0, 3);
+                  const dayMeetings = meetings.filter((m) => m.date === ymd).slice(0, 3);
 
-                return (
-                  <Box
-                    key={ymd}
-                    sx={{
-                      minHeight: 120,
-                      borderRadius: 2,
-                      bgcolor: '#F9FAFB',
-                      px: 1,
-                      py: 1,
-                      opacity: inMonth ? 1 : 0.45,
-                      position: 'relative',
-                    }}
-                  >
-                    <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
-                      <Box
-                        sx={{
-                          width: 22,
-                          height: 22,
-                          borderRadius: '999px',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          bgcolor: today ? '#0E9F6E' : 'transparent',
-                          color: today ? 'white' : 'grey.600',
-                          fontWeight: 700,
-                          fontSize: 12,
-                        }}
-                      >
-                        {day.getDate()}
+                  return (
+                    <Box
+                      key={ymd}
+                      sx={{
+                        minHeight: { xs: 90, sm: 120 },
+                        borderRadius: 2,
+                        bgcolor: '#F9FAFB',
+                        px: 1,
+                        py: 1,
+                        opacity: inMonth ? 1 : 0.45,
+                        position: 'relative',
+                      }}
+                    >
+                      <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
+                        <Box
+                          sx={{
+                            width: 22,
+                            height: 22,
+                            borderRadius: '999px',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            bgcolor: today ? '#0E9F6E' : 'transparent',
+                            color: today ? 'white' : 'grey.600',
+                            fontWeight: 700,
+                            fontSize: 12,
+                          }}
+                        >
+                          {day.getDate()}
+                        </Box>
+                      </Box>
+
+                      <Box sx={{ mt: 1 }}>
+                        {dayMeetings.map((m) => (
+                          <MeetingCard key={m.id} meeting={m} variant="month" onClick={openMeeting} />
+                        ))}
                       </Box>
                     </Box>
-
-                    <Box sx={{ mt: 1 }}>
-                      {dayMeetings.map((m) => (
-                        <MeetingCard key={m.id} meeting={m} variant="month" onClick={openMeeting} />
-                      ))}
-                    </Box>
-                  </Box>
-                );
-              })}
+                  );
+                })}
+              </Box>
             </Box>
           </Box>
         ) : (
           /** ---------------- Week view (scrollable inside) ---------------- */
           <Box
             sx={{
-              height: 'calc(100vh - 260px)',
+              height: {
+                xs: 'calc(100vh - 320px)',
+                sm: 'calc(100vh - 280px)',
+                md: 'calc(100vh - 260px)',
+              },
               overflow: 'auto',
               borderRadius: 2,
             }}
           >
-            <Box sx={{ minWidth: 1100 }}>
+            <Box sx={{ minWidth: { xs: 900, sm: 1100, md: 1200 } }}>
               {/* Header row */}
               <Box
                 sx={{
                   display: 'grid',
-                  gridTemplateColumns: '90px repeat(7, minmax(140px, 1fr))',
+                  gridTemplateColumns: {
+                    xs: '70px repeat(7, 140px)',
+                    sm: '80px repeat(7, minmax(140px, 1fr))',
+                    md: '90px repeat(7, minmax(160px, 1fr))',
+                  },
                   gap: 2,
                   mb: 1,
                   alignItems: 'end',
