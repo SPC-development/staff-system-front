@@ -12,16 +12,15 @@ import { useRouter } from 'next/navigation';
 
 interface ClientProfileProps {
   id: string;
-  isOpen: boolean;
   onClose: () => void;
 }
 
-const ClientProfile = ({ id, isOpen, onClose }: ClientProfileProps) => {
+const ClientProfile = ({ id, onClose }: ClientProfileProps) => {
   const router = useRouter();
   const [isDeleteModalOpen, setIsDeleteModalOpen] = React.useState(false);
   const client = MOCK_CLIENTS.find((c) => c.id === id);
 
-  if (!isOpen || !client) return null;
+  if (!client) return null;
 
   const handleDeleteConfirm = () => {
     setIsDeleteModalOpen(false);
@@ -29,21 +28,17 @@ const ClientProfile = ({ id, isOpen, onClose }: ClientProfileProps) => {
   };
 
   const handleEdit = () => {
-    onClose(); 
+    onClose();
     router.push(`/clients/action/edit/${id}`);
   };
 
   return (
     <>
       {/* Backdrop */}
-      <div 
-        className="fixed inset-0 bg-black/30 backdrop-blur-sm z-[100] transition-opacity"
-        onClick={onClose} 
-      />
+      <div className="fixed inset-0 bg-black/30 backdrop-blur-sm z-[100] transition-opacity" onClick={onClose} />
 
       {/* Main Drawer Container */}
       <div className="fixed rounded-xl top-0 right-0 h-full w-full sm:max-w-md bg-white-default z-[101] flex flex-col  duration-300">
-        
         {/* Scrollable Content Area */}
         <div className="flex-1 p-6">
           {/* Header */}
@@ -81,11 +76,21 @@ const ClientProfile = ({ id, isOpen, onClose }: ClientProfileProps) => {
           {/* Detailed Info */}
           <div className="grid grid-cols-[auto_1fr] gap-x-10 gap-y-6 mt-8 mb-2">
             <div className="text-[#8E8E8E] flex flex-col gap-6">
-              <p className="flex items-center gap-2 whitespace-nowrap"><CountryIcon /> Country</p>
-              <p className="flex items-center gap-2 whitespace-nowrap"><StarIcon /> Evaluation</p>
-              <p className="flex items-center gap-2 whitespace-nowrap"><IdIcon /> No. identity</p>
-              <p className="flex items-center gap-2 whitespace-nowrap"><CooprationIcon /> Pre-cooperation</p>
-              <p className="flex items-center gap-2 whitespace-nowrap"><ProjectIcon /> Total projects</p>
+              <p className="flex items-center gap-2 whitespace-nowrap">
+                <CountryIcon /> Country
+              </p>
+              <p className="flex items-center gap-2 whitespace-nowrap">
+                <StarIcon /> Evaluation
+              </p>
+              <p className="flex items-center gap-2 whitespace-nowrap">
+                <IdIcon /> No. identity
+              </p>
+              <p className="flex items-center gap-2 whitespace-nowrap">
+                <CooprationIcon /> Pre-cooperation
+              </p>
+              <p className="flex items-center gap-2 whitespace-nowrap">
+                <ProjectIcon /> Total projects
+              </p>
             </div>
             <div className="flex flex-col gap-6 font-semibold text-secondary-dark text-end sm:text-start">
               <p>{client?.country}</p>
@@ -110,7 +115,6 @@ const ClientProfile = ({ id, isOpen, onClose }: ClientProfileProps) => {
       {/* Delete Confirmation Modal */}
       {isDeleteModalOpen && (
         <DeleteConfirmModal
-          isOpen={isDeleteModalOpen}
           onClose={() => setIsDeleteModalOpen(false)}
           onConfirm={handleDeleteConfirm}
           clientName={client.name}
