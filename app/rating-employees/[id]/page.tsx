@@ -30,7 +30,7 @@ const StarRatingDisplay = ({ value }: { value: number }) => (
 
 const RatingDetails = () => {
   const pathname = usePathname();
-  const employeeId = pathname?.split('/')[3];
+  const employeeId = pathname?.split('/')[2];
   const [activeTab, setActiveTab] = useState<'projects' | 'medals'>('projects');
   const employeeData = EMPLOYEE_RATINGS.find((emp) => emp.employeeId === employeeId);
 
@@ -79,7 +79,7 @@ const RatingDetails = () => {
 
       {/* Projects Table */}
       {activeTab === 'projects' && (
-        <div className="bg-[#F8F9FA] rounded-2xl overflow-hidden p-4 shadow-sm">
+        <div className="bg-[#F8F9FA] rounded-2xl overflow-x-auto p-4 shadow-sm">
           <table className="w-full text-left border-separate border-spacing-0">
             <thead style={{ backgroundColor: '#ffffff' }}>
               <tr className="text-[#468585] text-lg font-semibold">
@@ -125,7 +125,7 @@ const RatingDetails = () => {
           </div>
 
           {/* Medals Table */}
-          <div className="bg-[#F8F9FA] rounded-2xl overflow-hidden p-4 ">
+          <div className="bg-[#F8F9FA] rounded-2xl overflow-x-auto p-4 ">
             <table className="w-full text-left border-separate border-spacing-0">
               <thead style={{ backgroundColor: '#ffffff' }}>
                 <tr className="text-[#468585]">
