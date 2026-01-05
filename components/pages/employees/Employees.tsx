@@ -49,7 +49,6 @@ const Employees = () => {
 
   const pageCount = Math.ceil(filteredData.length / PAGE_SIZE);
 
-  // Function to handle row clicks (for editing employees)
   const handleRowClick = React.useCallback(
     (employeeId: string) => {
       router.push(`/employees/${employeeId}`);
@@ -65,9 +64,7 @@ const Employees = () => {
     [router]
   );
 
-  // Responsive columns
   const columns = useMemo(() => {
-    // Mobile columns (compact view)
     if (isMobile) {
       return [
         {
@@ -139,7 +136,6 @@ const Employees = () => {
       ];
     }
 
-    // Desktop columns (full view)
     return [
       {
         header: 'Name',
@@ -242,33 +238,36 @@ const Employees = () => {
   }, [isMobile, handleNextClick, handleRowClick]);
 
   return (
-    <Card borderColor="primary" color="white" className="mt-4 md:mt-8 py-4 md:py-6 px-4 md:px-6 mb-4 md:mb-8">
-      {/* Header with responsive layout */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 md:mb-12">
+    <Card
+      borderColor="primary"
+      color="white"
+      className="mt-4 sm:mt-8 py-4 px-4 sm:py-6 sm:px-6 mb-8 flex flex-col gap-8 sm:gap-12"
+    >
+      <div className="flex flex-col sm:flex-row justify-between gap-4 sm:gap-0">
         <PageHeader
           title="Total Employees"
           button={{
             children: 'Add Employee',
             handleClick: () => {
-              // Navigate to add employee page
               router.push('/employees/add');
             },
           }}
         />
         <div className="w-full md:w-auto">
-          <TextInput
-            id="name-filter"
-            type="text"
-            value={nameFilter}
-            onChange={(e) => setNameFilter(e.target.value)}
-            placeholder="Filter by name"
-            variant="outlined"
-            className="w-full md:w-64"
-          />
+          <div className="mt-0 sm:mt-10">
+            <TextInput
+              id="name-filter"
+              type="text"
+              value={nameFilter}
+              onChange={(e) => setNameFilter(e.target.value)}
+              placeholder="Filter by name"
+              variant="outlined"
+              className="w-full md:w-64"
+            />
+          </div>
         </div>
       </div>
 
-      {/* NO horizontal scroll - responsive table */}
       <div className="w-full overflow-hidden">
         <Table
           columns={columns}

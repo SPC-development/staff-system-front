@@ -41,7 +41,6 @@ const RatingDetails = () => {
   const generalRating =
     employeeRatings.reduce((sum: number, r) => sum + r.ratingValue, 0) / (employeeRatings.length || 1);
 
-  // حساب عدد الميداليات لكل نوع
   const goldenCount = employeeData.medals?.filter((m) => m.type === 'Golden').length || 0;
   const silverCount = employeeData.medals?.filter((m) => m.type === 'Silver').length || 0;
   const bronzeCount = employeeData.medals?.filter((m) => m.type === 'Bronze').length || 0;

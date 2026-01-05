@@ -16,17 +16,16 @@ const NotificationsMenu = () => {
         className="bg-primary-light w-10 h-10 rounded-lg p-2 flex items-center justify-center"
       >
         {/* 
-          📌 What does this code do?
-            - The `Badge` component adds a red dot (or a number) on top of the notification icon.
-            - `badgeContent={notificationCount > 0 ? notificationCount : null}`:
-            - Displays the number of notifications if `notificationCount > 0`.
-            - Shows only a red dot if there are notifications but no specific count.
-            - `variant="dot"` ensures a small red dot appears when `notificationCount === 0`.
-            - `color="error"` makes the badge red.
-            - The badge overlaps the icon to keep the UI clean.
-          🎯 Result:
-            - If there are new notifications, a red dot or the notification count appears.
-            - If there are no notifications, the icon remains without a badge. 
+        📌 What does this code do?
+          - The `Badge` component adds a red dot (or a number) on top of the notification icon.            - `badgeContent={notificationCount > 0 ? notificationCount : null}`:
+          - Displays the number of notifications if `notificationCount > 0`.
+          - Shows only a red dot if there are notifications but no specific count.
+          - `variant="dot"` ensures a small red dot appears when `notificationCount === 0`.
+          - `color="error"` makes the badge red.
+          - The badge overlaps the icon to keep the UI clean.
+        🎯 Result:
+          - If there are new notifications, a red dot or the notification count appears.
+          - If there are no notifications, the icon remains without a badge. 
         */}
         <Badge
           // badgeContent={notificationCount > 0 ? notificationCount : null}
@@ -40,7 +39,7 @@ const NotificationsMenu = () => {
         </Badge>
       </button>
       {isOpen && (
-        <div className="absolute top-12 -right-3 w-[450px] mt-2 origin-top-right bg-lightest border border-gray-200 rounded-xl shadow-lg bg-white-default h-[428px] overflow-y-auto z-50">
+        <div className="absolute top-12 -right-14 sm:-right-3 w-[85vw] sm:w-[450px] mt-2 origin-top-right bg-lightest border border-gray-200 rounded-xl shadow-lg bg-white-default h-[428px] overflow-y-auto z-50">
           <div className="flex justify-between items-center p-4">
             <h1 className="text-2xl font-medium leading-7 ">Notifications</h1>
             <Link
