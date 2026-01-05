@@ -311,21 +311,21 @@ const Meetings: React.FC = () => {
               height: {
                 xs: 'calc(100vh - 320px)',
                 sm: 'calc(100vh - 280px)',
-                md: 'calc(100vh - 260px)',
+                md: '100%',
               },
               overflow: 'auto',
               borderRadius: 2,
             }}
           >
-            <Box sx={{ minWidth: { xs: 900, sm: 1100, md: 1200 } }}>
+            <Box sx={{ minWidth: { xs: 900, sm: 1100, md: '100%' } }}>
               {/* Header row */}
               <Box
                 sx={{
                   display: 'grid',
                   gridTemplateColumns: {
-                    xs: '70px repeat(7, 140px)',
-                    sm: '80px repeat(7, minmax(140px, 1fr))',
-                    md: '90px repeat(7, minmax(160px, 1fr))',
+                    xs: '60px repeat(7, 120px)',
+                    sm: '70px repeat(7, minmax(120px, 1fr))',
+                    md: '80px repeat(7, minmax(120px, 1fr))',
                   },
                   gap: 2,
                   mb: 1,
@@ -367,7 +367,7 @@ const Meetings: React.FC = () => {
               </Box>
 
               {/* Grid */}
-              <Box sx={{ display: 'grid', gridTemplateColumns: '90px repeat(7, minmax(140px, 1fr))', gap: 2 }}>
+              <Box sx={{ display: 'grid', gridTemplateColumns: '90px repeat(7, minmax(120px, 1fr))', gap: 2 }}>
                 {/* time labels */}
                 <Box>
                   {Array.from({ length: END_HOUR - START_HOUR + 1 }, (_, i) => START_HOUR + i).map((h) => {
