@@ -1,4 +1,7 @@
-export const meetingsData = [
+import { Meeting } from '@/interfaces/Meeting';
+import { Colors } from '@/utils/types';
+
+export const meetingsData: { meetTitle: string; meetWtih: string; reminderColor: Colors }[] = [
   {
     meetTitle: 'today at 5pm',
     meetWith: 'owner meeting',

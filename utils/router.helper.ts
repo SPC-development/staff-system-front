@@ -26,6 +26,7 @@ export const PATHS = {
   RATINGS: {
     ROOT: '/ratings',
     CREATE: '/ratings/create',
+    EMPLOYEE_DETAILS: '/ratings/employee/[id]',
     UPDATE: '/ratings/[id]',
   },
   SETTINGS: '/settings',
@@ -42,7 +43,7 @@ export function generateUrl(path: string, params: Record<string, string | number
     throw new Error('Path must be provided');
   }
 
-  let url = path.replace(/\[([^\]]+)\]/g, (_, key: string) => {
+  const url = path.replace(/\[([^\]]+)\]/g, (_, key: string) => {
     if (!(key in params)) {
       throw new Error(`Missing parameter: ${key}`);
     }

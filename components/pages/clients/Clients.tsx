@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { EXTENDED_MOCK_CLIENTS } from '@/mock/ClientsData';
+import { MOCK_CLIENTS } from '@/mock/ClientsData';
 import { Client } from '@/interfaces/Clients';
 import Link from 'next/link';
 import { PATHS } from '@/utils/router.helper';
@@ -59,7 +59,7 @@ const Clients = () => {
               <tr className="h-[29px]">
                 <td colSpan={7}></td>
               </tr>
-              {EXTENDED_MOCK_CLIENTS.map((client) => (
+              {MOCK_CLIENTS.map((client) => (
                 <ClientRow
                   key={client.id}
                   client={client}
@@ -72,7 +72,7 @@ const Clients = () => {
         </div>
 
         <div className="md:hidden flex flex-col gap-4">
-          {EXTENDED_MOCK_CLIENTS.map((client) => (
+          {MOCK_CLIENTS.map((client) => (
             <ClientMobileCard key={client.id} client={client} onCardClick={() => handleOpenProfile(client.id)} />
           ))}
         </div>

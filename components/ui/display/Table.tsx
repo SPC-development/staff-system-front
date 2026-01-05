@@ -16,7 +16,6 @@ interface TableProps<TData> {
   onPaginationChange?: OnChangeFn<PaginationState>;
   pagination?: PaginationState;
   className?: string;
-  minWidth?: string | number;
 }
 
 const Table = <TData,>({
@@ -26,7 +25,6 @@ const Table = <TData,>({
   onPaginationChange,
   pagination = { pageIndex: 0, pageSize: 10 },
   className = '',
-  minWidth = '640px',
 }: TableProps<TData>) => {
   const table = useReactTable({
     columns,
@@ -41,9 +39,9 @@ const Table = <TData,>({
   });
 
   return (
-    <div className={className}>
+    <div className={classNames('w-full', className)}>
       <div className="overflow-x-auto">
-        <table className="w-full" style={{ minWidth }}>
+        <table className="w-full min-w-[640px]">
           <thead>
             {table.getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id}>
