@@ -47,17 +47,17 @@ export default function AttendanceTable({ data }: AttendanceTableProps) {
                 <div className="flex flex-col">
                   <span className="font-bold text-[15px] text-[#1f2937]">{row.name}</span>
 
-                  <span className="text-xs text-gray-400 font-medium">{row.role}</span>
+                  <span className="text-lg text-[12px] text-gray-400 font-large">{row.role}</span>
                 </div>
               </td>
 
-              <td className="py-4 text-gray-600 font-medium">{row.id}</td>
-              <td className="py-4 font-semibold text-center text-[#1f2937]">{row.attendance}</td>
-              <td className="py-4 font-semibold text-center text-[#1f2937]">{row.absence}</td>
+              <td className="py-4 text-[12px] text-gray-600 font-medium">{row.id}</td>
+              <td className="py-4 text-[12px] font-semibold text-center text-[#1f2937]">{row.attendance}</td>
+              <td className="py-4 text-[12px] font-semibold text-center text-[#1f2937]">{row.absence}</td>
 
               <td className="py-4 text-center">
                 <span
-                  className={`inline-block w-28 py-1.5 rounded-lg text-xs font-bold text-white shadow-sm transition-all ${
+                  className={`inline-block w-28 py-1.5 rounded-lg text-[12px] font-bold text-white shadow-sm transition-all ${
                     row.status === 'Full Time' ? 'bg-[#3b5998]' : 'bg-[#4fb8e5]'
                   }`}
                 >
