@@ -2,6 +2,27 @@
 
 import { createTheme } from '@mui/material/styles';
 
+declare module '@mui/material/styles' {
+  interface Palette {
+    white: Palette['primary'];
+    dark: Palette['primary'];
+    red: Palette['primary'];
+    blue: Palette['primary'];
+    purple: Palette['primary'];
+    orange: Palette['primary'];
+    beige: Palette['primary'];
+  }
+  interface PaletteOptions {
+    white?: PaletteOptions['primary'];
+    dark?: PaletteOptions['primary'];
+    red?: PaletteOptions['primary'];
+    blue?: PaletteOptions['primary'];
+    purple?: PaletteOptions['primary'];
+    orange?: PaletteOptions['primary'];
+    beige?: PaletteOptions['primary'];
+  }
+}
+
 const theme = createTheme({
   palette: {
     white: {
@@ -44,7 +65,7 @@ const theme = createTheme({
     },
 
     beige: {
-      default: '#EEE7CA',
+      main: '#EEE7CA',
     },
   },
   typography: {
@@ -172,6 +193,7 @@ const theme = createTheme({
         },
       },
     },
+    // @ts-expect-error MuiTelInput is not part of standard MUI components
     MuiTelInput: {
       styleOverrides: {
         root: {
