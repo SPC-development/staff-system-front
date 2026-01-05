@@ -16,9 +16,7 @@ import RatingItem from './RatingItem';
 
 const Ratings = () => {
   const [ownerRating] = useState(4.5);
-
   const [projects] = useState<Project[]>(PROJECTS);
-
   const [ratings] = useState<RatingObject[]>(RATINGS);
 
   const renderProjectRatings = (project: Project) => {
@@ -26,11 +24,10 @@ const Ratings = () => {
 
     const generateRating = (employee: Employee): RatingObject => {
       const rating = ratings.find((rating) => rating.employee.id === employee.id && rating.project.id === project.id);
-      const { id, value } = rating ?? {};
 
       return {
-        id: id,
-        value: value,
+        id: rating?.id ?? '',
+        value: rating?.value ?? 0,
         employee: employee,
         project: project,
       };
