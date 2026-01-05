@@ -18,8 +18,9 @@ import AddIcon from '@mui/icons-material/Add';
 import MeetingCard, { Meeting } from './MeetingCard';
 import MeetingModal from './MeetingModal';
 import CreateMeetingForm from './NewMeeting/CreateMeetingForm';
-import SuccessModal from './NewMeeting/SuccessModal';
+// import SuccessModal from './NewMeeting/SuccessModal';
 import useMeetings, { getStatusFromDateTime } from './Hooks/useMeeting';
+import SendModel from '@/components/common/SendModel';
 
 /** ---------------- small helpers ---------------- */
 function pad(n: number) {
@@ -397,7 +398,10 @@ const Meetings: React.FC = () => {
       <MeetingModal open={openDetails} onClose={closeMeeting} meeting={selectedMeeting} onUpdate={updateMeeting} />
 
       {/* Success modal */}
-      <SuccessModal open={openSuccess} onClose={() => setOpenSuccess(false)} />
+      {/* <SuccessModal open={openSuccess} onClose={() => setOpenSuccess(false)} /> */}
+
+      {/* SendModal */}
+      <SendModel isOpen={openSuccess} onClose={() => setOpenSuccess(false)} />
     </Box>
   );
 };
