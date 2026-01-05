@@ -7,7 +7,8 @@ import { H5 } from '@/components/ui/typography/Heading';
 
 import Text from '@/components/ui/typography/Text';
 import Image from 'next/image';
-import { FaUser, FaLock } from 'react-icons/fa';
+import PersonIcon from '@mui/icons-material/Person';
+import Lock from '@mui/icons-material/Lock';
 
 export default function ProfileSettings() {
   return (
@@ -27,12 +28,12 @@ export default function ProfileSettings() {
           {
             label: 'Personal Information',
             content: <ProfileSection />,
-            icon: <FaUser />,
+            icon: <PersonIcon />,
           },
           {
             label: 'Security',
             content: <SecuritySection />,
-            icon: <FaLock />,
+            icon: <Lock />,
           },
         ]}
       />

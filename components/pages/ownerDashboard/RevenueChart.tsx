@@ -3,7 +3,6 @@
 import React from 'react';
 import Text from '@/components/ui/typography/Text';
 import ModernBarChart from '@/components/pages/dashboard/ModernBarChart';
-import { FaChevronDown } from 'react-icons/fa';
 
 export default function RevenueChart() {
   return (
