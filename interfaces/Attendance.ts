@@ -1,4 +1,4 @@
-export interface Attendance {
+export interface IAttendance {
   id: string;
   name: string;
   photo: string;
@@ -9,5 +9,3 @@ export interface Attendance {
   checkInTime: string;
   checkOutTime: string;
 }
-
-export default Attendance;

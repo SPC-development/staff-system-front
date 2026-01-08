@@ -5,12 +5,12 @@ import PageHeader from '@/components/ui/navigation/PageHeader';
 import { Avatar } from '@mui/material';
 import { MonthlyNav } from '@/components/ui/navigation/MonthlyNav';
 import { Moment } from 'moment';
-import Attendance from '@/interfaces/Attendance';
 import Card from '@/components/ui/display/Card';
-import { AttendanceData } from '@/mock/AttendanceData';
+import { ATTENDANCE } from '@/mock/AttendanceData';
+import { IAttendance } from '@/interfaces/Attendance';
 
 const AttendanceDetails = () => {
-  const [attendances] = useState<Attendance[]>(AttendanceData);
+  const [attendances] = useState<IAttendance[]>(ATTENDANCE);
 
   const onDateChange = (date: Moment) => {
     console.log(date);

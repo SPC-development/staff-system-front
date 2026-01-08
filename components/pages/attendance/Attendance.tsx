@@ -1,11 +1,11 @@
 'use client';
 
-import { AttendanceData } from '@/mock/AttendanceData';
 import Image from 'next/image';
 import Link from 'next/link';
 import { PATHS } from '@/utils/router.helper';
 import { useState } from 'react';
 import moment from 'moment'; // تأكد إنك مثبت moment: npm install moment
+import { ATTENDANCE } from '@/mock/AttendanceData';
 
 const Attendance = () => {
   const [sortAscending, setSortAscending] = useState(false);
@@ -24,7 +24,7 @@ const Attendance = () => {
   };
 
   // ترتيب البيانات (نفس اللي قبل)
-  const sortedData = [...AttendanceData].sort((a, b) => {
+  const sortedData = [...ATTENDANCE].sort((a, b) => {
     if (sortAscending) {
       return a.attendanceDays - b.attendanceDays;
     }
