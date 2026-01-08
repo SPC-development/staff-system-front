@@ -10,15 +10,15 @@ import React from 'react';
 import DeleteConfirmModal from './DeleteConfirmModal';
 import { useRouter } from 'next/navigation';
 
-interface ClientProfileProps {
+interface IClientProfileProps {
   id: string;
   onClose: () => void;
 }
 
-const ClientProfile = ({ id, onClose }: ClientProfileProps) => {
+const ClientProfile = ({ id, onClose }: IClientProfileProps) => {
   const router = useRouter();
   const [isDeleteModalOpen, setIsDeleteModalOpen] = React.useState(false);
-  const client = MOCK_CLIENTS.find((c) => c.id === id);
+  const client = MOCK_CLIENTS.find((c) => c._id === id);
 
   if (!client) return null;
 
@@ -53,7 +53,9 @@ const ClientProfile = ({ id, onClose }: ClientProfileProps) => {
           {/* User Basic Info */}
           <div className="flex items-start justify-between mb-4 flex-wrap sm:flex-nowrap">
             <div className="mt-6">
-              <h1 className="mb-1 font-bold text-xl">{client?.name}</h1>
+              <h1 className="mb-1 font-bold text-xl">
+                {client?.firstName} {client.lastName}
+              </h1>
               <p className="text-gray-400 capitalize mb-[18px]">{client?.classification}</p>
               <button
                 onClick={handleEdit}
@@ -117,7 +119,7 @@ const ClientProfile = ({ id, onClose }: ClientProfileProps) => {
         <DeleteConfirmModal
           onClose={() => setIsDeleteModalOpen(false)}
           onConfirm={handleDeleteConfirm}
-          clientName={client.name}
+          clientName={client.firstName + ` ` + client.lastName}
         />
       )}
     </>

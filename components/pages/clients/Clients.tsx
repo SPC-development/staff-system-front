@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { MOCK_CLIENTS } from '@/mock/ClientsData';
-import { Client } from '@/interfaces/Clients';
+import { IClient } from '@/interfaces/Client';
 import Link from 'next/link';
 import { PATHS } from '@/utils/router.helper';
 import ClientsNavigation from './ClientsNavigation';
@@ -61,10 +61,12 @@ const Clients = () => {
               </tr>
               {MOCK_CLIENTS.map((client) => (
                 <ClientRow
-                  key={client.id}
+                  key={client._id}
                   client={client}
                   colWidths={colWidths}
-                  onRowClick={() => handleOpenProfile(client.id)}
+                  onRowClick={() => {
+                    if (client._id) handleOpenProfile(client._id);
+                  }}
                 />
               ))}
             </tbody>
@@ -73,7 +75,13 @@ const Clients = () => {
 
         <div className="md:hidden flex flex-col gap-4">
           {MOCK_CLIENTS.map((client) => (
-            <ClientMobileCard key={client.id} client={client} onCardClick={() => handleOpenProfile(client.id)} />
+            <ClientMobileCard
+              key={client._id}
+              client={client}
+              onCardClick={() => {
+                if (client._id) handleOpenProfile(client._id);
+              }}
+            />
           ))}
         </div>
       </div>
@@ -84,14 +92,16 @@ const Clients = () => {
   );
 };
 
-function ClientRow({ client, colWidths, onRowClick }: { client: Client; colWidths: any; onRowClick: () => void }) {
+function ClientRow({ client, colWidths, onRowClick }: { client: IClient; colWidths: any; onRowClick: () => void }) {
   return (
     <React.Fragment>
       <tr
         onClick={onRowClick}
         className="hover:bg-[#F8F9FA] transition-all group cursor-pointer text-secondary-dark font-semibold"
       >
-        <td className={`px-4 py-5 first:rounded-l-2xl ${colWidths.name}`}>{client.name}</td>
+        <td className={`px-4 py-5 first:rounded-l-2xl ${colWidths.name}`}>
+          {client.firstName} {client.lastName}
+        </td>
         <td className={`px-4 py-5 ${colWidths.classification}`}>{client.classification}</td>
         <td className={`px-4 py-5 text-center ${colWidths.projects}`}>{client.totalProjects}</td>
         <td className={`px-4 py-5 ${colWidths.country}`}>{client.country}</td>
@@ -118,14 +128,16 @@ function ClientRow({ client, colWidths, onRowClick }: { client: Client; colWidth
   );
 }
 
-function ClientMobileCard({ client, onCardClick }: { client: Client; onCardClick: () => void }) {
+function ClientMobileCard({ client, onCardClick }: { client: IClient; onCardClick: () => void }) {
   return (
     <div
       onClick={onCardClick}
       className="bg-white border border-gray-100 rounded-xl p-4 shadow-sm active:bg-gray-50 transition-all flex justify-between items-center"
     >
       <div className="flex flex-col gap-1">
-        <h3 className="font-bold text-[#111827]">{client.name}</h3>
+        <h3 className="font-bold text-[#111827]">
+          {client.firstName} {client.lastName}
+        </h3>
         <p className="text-sm text-gray-500">
           {client.classification} • {client.country}
         </p>

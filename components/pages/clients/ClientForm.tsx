@@ -8,10 +8,10 @@ import Button from '@/components/ui/buttons/Button';
 import Image from 'next/image';
 import { ReactNode, useState } from 'react';
 import { useForm, Controller } from 'react-hook-form';
-import Client from '@/interfaces/Client';
 import { COUNTRIES, CLASSIFICATIONS, EVALUATIONS, PRE_COOPERATIONS, TOTAL_PROJECTS } from '@/utils/constants';
 import * as yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
+import { EvalutionEnum, IClient } from '@/interfaces/Client';
 
 interface ClientFormProps {
   id?: string;
@@ -40,7 +40,19 @@ const selectFields = [
   },
 ] as const;
 
-const validationSchema = yup.object().shape({
+const defaultValues: IClient = {
+  firstName: '',
+  lastName: '',
+  image: '',
+  country: '',
+  preCooperation: 'no',
+  totalProjects: 0,
+  classification: 'individual',
+  identityNo: '',
+  evaluation: EvalutionEnum.NOT_YET,
+};
+
+const validationSchema = yup.object({
   image: yup.string().required('Profile picture is required'),
   firstName: yup
     .string()
@@ -53,14 +65,11 @@ const validationSchema = yup.object().shape({
     .min(2, 'Last name must be at least 2 characters')
     .max(50, 'Last name must not exceed 50 characters'),
   country: yup.string().required('Country is required'),
-  noId: yup
-    .string()
-    .required('Identity number is required')
-    .matches(/^[0-9]+$/, 'Identity number must be numeric'),
-  classification: yup.string().required('Classification is required'),
-  evaluation: yup.string().required('Evaluation is required'),
-  preCoop: yup.string().required('Pre-cooperation is required'),
-  totalProjects: yup.string().required('Total projects is required'),
+  classification: yup.string().oneOf(['individual', 'company']).required('Classification is required'),
+  identityNo: yup.string().required('identityNo is required'),
+  preCooperation: yup.string().oneOf(['yes', 'no']).required('Pre-cooperation is required'),
+  totalProjects: yup.number().required('Total projects is required'),
+  evaluation: yup.string().oneOf(Object.values(EvalutionEnum)).required('Evaluation is required !'),
 });
 
 const ClientForm = ({ id }: ClientFormProps) => {
@@ -76,19 +85,9 @@ const ClientForm = ({ id }: ClientFormProps) => {
     watch,
     setError,
     formState: { errors, isValid },
-  } = useForm<Client>({
+  } = useForm<IClient>({
     mode: 'onChange',
-    defaultValues: {
-      image: '',
-      firstName: '',
-      lastName: '',
-      country: '',
-      noId: '',
-      classification: '',
-      evaluation: '',
-      preCoop: '',
-      totalProjects: '',
-    },
+    defaultValues,
     resolver: yupResolver(validationSchema),
   });
 
@@ -158,7 +157,8 @@ const ClientForm = ({ id }: ClientFormProps) => {
     </div>
   );
 
-  const onSubmit = (data: Client) => {
+  const onSubmit = (data: IClient) => {
+    // ! Mohanad Abu Sabha
     console.log('Submitting form:', data);
     // Dispatch Redux
   };
@@ -225,7 +225,7 @@ const ClientForm = ({ id }: ClientFormProps) => {
         <FormRow>
           <Label htmlFor="no-id">No. Identity</Label>
           <Controller
-            name="noId"
+            name="_id"
             control={control}
             render={({ field }) => (
               <TextInput
@@ -233,7 +233,7 @@ const ClientForm = ({ id }: ClientFormProps) => {
                 type="text"
                 placeholder="Ex: 41581252"
                 {...field}
-                error={Boolean(errors.noId?.message)}
+                error={Boolean(errors._id?.message)}
               />
             )}
           />
@@ -250,9 +250,10 @@ const ClientForm = ({ id }: ClientFormProps) => {
           <FormRow key={id}>
             <Label htmlFor={id}>{label}</Label>
             <Controller
-              name={id as keyof Client}
+              name={id as keyof IClient}
               control={control}
-              render={({ field }) => <SelectInput id={id} options={options} {...field} />}
+              // render={({ field }) => <SelectInput id={id} options={options} />}
+              render={() => <SelectInput id={id} options={options} />}
             />
           </FormRow>
         ))}
