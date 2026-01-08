@@ -1,7 +1,7 @@
 import Employee from './Employee';
 import { IProject } from './Project';
 
-export interface Meeting {
+export interface IMeeting {
   id?: string;
   project: Pick<IProject, 'id' | 'title'>;
   members: Pick<Employee, 'id' | 'firstname' | 'lastname'>[];
