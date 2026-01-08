@@ -1,8 +1,8 @@
-import Employee from '@/interfaces/Employee';
+import { IEmployee } from '@/interfaces/Employee';
 import { IProject } from '@/interfaces/Project';
 
-export function getEmployees(project: IProject): Employee[] {
-  const employeesMap: { [id: string]: Employee } = {};
+export function getEmployees(project: IProject): IEmployee[] {
+  const employeesMap: { [id: string]: IEmployee } = {};
 
   project.tasks?.forEach((task) => {
     if (task.employee) {

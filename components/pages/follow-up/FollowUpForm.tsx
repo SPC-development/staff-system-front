@@ -10,17 +10,17 @@ import FileInput from '@/components/ui/forms/inputs/FileInput';
 import Button from '@/components/ui/buttons/Button';
 import { PROJECTS } from '@/mock/Projects';
 import { EMPLOYEES } from '@/mock/Employees';
-import Employee from '@/interfaces/Employee';
 import { FormRow } from '@/components/ui/forms';
 import Image from 'next/image';
 import ButtonGroup from '@/components/ui/buttons/ButtonGroup';
 import SendModel from '@/components/common/SendModel';
 import { IProject } from '@/interfaces/Project';
+import { IEmployee } from '@/interfaces/Employee';
 
 const FollowUpForm = () => {
   const [isOpenModel, setIsOpenModal] = useState<boolean>(false);
   const [projects] = useState<IProject[]>(PROJECTS);
-  const [employees] = useState<Employee[]>(EMPLOYEES);
+  const [employees] = useState<IEmployee[]>(EMPLOYEES);
 
   const [selectedProject, setSelectedProject] = useState<string>('');
   const [selectedEmployee, setSelectedEmployee] = useState<string>('');

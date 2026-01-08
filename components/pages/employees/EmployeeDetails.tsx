@@ -7,8 +7,8 @@ import { useRouter } from 'next/navigation';
 import Card from '@/components/ui/display/Card';
 import PageHeader from '@/components/ui/navigation/PageHeader';
 import { EmployeeForm } from './forms/EmployeeForm/EmployeeForm';
-import type { Employee } from '@/interfaces/Employee';
 import { EMPLOYEES } from '@/mock/Employees';
+import { IEmployee } from '@/interfaces/Employee';
 
 interface EmployeeDetailsProps {
   employeeId?: string;
@@ -16,7 +16,7 @@ interface EmployeeDetailsProps {
 
 export default function EmployeeDetails({ employeeId }: EmployeeDetailsProps) {
   const router = useRouter();
-  const [employee, setEmployee] = useState<Employee | null>(null);
+  const [employee, setEmployee] = useState<IEmployee | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
 
@@ -48,7 +48,7 @@ export default function EmployeeDetails({ employeeId }: EmployeeDetailsProps) {
     }
   }, [employeeId, isAddMode]);
 
-  const handleSubmit = async (employeeData: Omit<Employee, 'id'>) => {
+  const handleSubmit = async (employeeData: Omit<IEmployee, 'id'>) => {
     setIsSaving(true);
 
     try {

@@ -1,6 +1,7 @@
-import { Employee } from '@/interfaces/Employee';
+import { IEmployee } from "@/interfaces/Employee";
 
-export const EMPLOYEES: Employee[] = [
+
+export const EMPLOYEES: IEmployee[] = [
   {
     id: '93874563',
     firstname: 'Mohammed',

@@ -1,4 +1,4 @@
-export interface Employee {
+export interface IEmployee {
   id: string;
   firstname?: string;
   lastname?: string;
@@ -8,5 +8,3 @@ export interface Employee {
   phoneNumber?: string;
   employeeType?: string;
 }
-
-export default Employee;

@@ -6,11 +6,11 @@ import Table from '@/components/ui/display/Table';
 import NextIcon from '@mui/icons-material/ArrowForwardIos';
 import CardUser from '@/components/ui/display/CardUser';
 import { EMPLOYEES } from '@/mock/Employees';
-import Employee from '@/interfaces/Employee';
 import { TextInput } from '@/components/ui/forms';
 import PageHeader from '@/components/ui/navigation/PageHeader';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
+import { IEmployee } from '@/interfaces/Employee';
 
 const PAGE_SIZE = 10;
 
@@ -70,7 +70,7 @@ const Employees = () => {
         {
           header: 'Employee',
           accessorKey: 'firstname',
-          cell: ({ row }: { row: { original: Employee } }) => {
+          cell: ({ row }: { row: { original: IEmployee } }) => {
             const { id, firstname, lastname, avatar, position, email } = row.original;
             return (
               <div
@@ -96,7 +96,7 @@ const Employees = () => {
         {
           header: 'Details',
           accessorKey: 'id',
-          cell: ({ row }: { row: { original: Employee } }) => {
+          cell: ({ row }: { row: { original: IEmployee } }) => {
             const { id, phoneNumber, employeeType } = row.original;
             return (
               <div
@@ -120,7 +120,7 @@ const Employees = () => {
           id: 'actions',
           header: '',
           accessorKey: 'actions',
-          cell: ({ row }: { row: { original: Employee } }) => {
+          cell: ({ row }: { row: { original: IEmployee } }) => {
             const { id } = row.original;
             return (
               <div className="flex justify-center">
@@ -140,7 +140,7 @@ const Employees = () => {
       {
         header: 'Name',
         accessorKey: 'firstname',
-        cell: ({ row }: { row: { original: Employee } }) => {
+        cell: ({ row }: { row: { original: IEmployee } }) => {
           const { id, firstname, lastname, avatar, position } = row.original;
           return (
             <div
@@ -160,7 +160,7 @@ const Employees = () => {
       {
         header: 'ID',
         accessorKey: 'id',
-        cell: ({ row }: { row: { original: Employee } }) => {
+        cell: ({ row }: { row: { original: IEmployee } }) => {
           const { id } = row.original;
           return (
             <div
@@ -175,7 +175,7 @@ const Employees = () => {
       {
         header: 'Email',
         accessorKey: 'email',
-        cell: ({ row }: { row: { original: Employee } }) => {
+        cell: ({ row }: { row: { original: IEmployee } }) => {
           const { id, email } = row.original;
           return (
             <div
@@ -190,7 +190,7 @@ const Employees = () => {
       {
         header: 'Phone Number',
         accessorKey: 'phoneNumber',
-        cell: ({ row }: { row: { original: Employee } }) => {
+        cell: ({ row }: { row: { original: IEmployee } }) => {
           const { id, phoneNumber } = row.original;
           return (
             <div
@@ -205,7 +205,7 @@ const Employees = () => {
       {
         header: 'Employee Type',
         accessorKey: 'employeeType',
-        cell: ({ row }: { row: { original: Employee } }) => {
+        cell: ({ row }: { row: { original: IEmployee } }) => {
           const { id, employeeType } = row.original;
           return (
             <div
@@ -221,7 +221,7 @@ const Employees = () => {
         id: 'actions',
         header: '',
         accessorKey: 'actions',
-        cell: ({ row }: { row: { original: Employee } }) => {
+        cell: ({ row }: { row: { original: IEmployee } }) => {
           const { id } = row.original;
           return (
             <div className="float-right">

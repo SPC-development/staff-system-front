@@ -1,7 +1,7 @@
-import type { Employee } from '@/interfaces/Employee';
+import type { IEmployee } from '@/interfaces/Employee';
 
 // Extended form data interface (includes additional fields not in main Employee)
-export interface EmployeeFormData extends Omit<Employee, 'id'> {
+export interface EmployeeFormData extends Omit<IEmployee, 'id'> {
   // Required fields from Employee (make them required for form)
   firstname: string;
   lastname: string;
