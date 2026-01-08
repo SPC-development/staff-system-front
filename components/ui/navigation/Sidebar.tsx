@@ -1,7 +1,7 @@
 'use client';
-import React from 'react';
+import React, { ReactNode } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+// import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import CloseIcon from '@mui/icons-material/Close';
 import SettingsIcon from '@mui/icons-material/Settings';
@@ -15,13 +15,73 @@ import MeetingsIcon from '@/components/icons/MeetingsIcon';
 import ProjectEsIcon from '@/components/icons/ProjectEsIcon';
 import ReceiptVoucherIcon from '@/components/icons/ReceiptVoucherIcon';
 import ContractIcon from '@/components/icons/ContractIcon';
-import StarIcon from '@mui/icons-material/Star';
-import logo from '/public/images/logo.svg';
+// import StarIcon from '@mui/icons-material/Star';
+// import logo from '/public/images/logo.svg';
+import SidebarLinks from './SidebarLinks';
 
 interface SideBarProps {
   isOpen: boolean;
   onClose: () => void;
 }
+
+type linksType = { href: string; icon: ReactNode; title: string; conditionPathName: boolean };
+
+const DATA_LINKS = (pathname: string): linksType[] => [
+  {
+    href: PATHS.HOME,
+    icon: <HomeIcon />,
+    title: 'Home',
+    conditionPathName: pathname === PATHS.HOME,
+  },
+  {
+    href: PATHS.EMPLOYEES,
+    icon: <EmployeesIcon />,
+    title: 'Employees',
+    conditionPathName: pathname.includes(PATHS.EMPLOYEES),
+  },
+  {
+    href: PATHS.CLIENTS.ROOT,
+    icon: <ClientsIcon />,
+    title: 'Clients',
+    conditionPathName: pathname.includes(PATHS.CLIENTS.ROOT),
+  },
+  {
+    href: PATHS.PROJECTS.ROOT,
+    icon: <EmployeesIcon />,
+    title: 'Projects',
+    conditionPathName: pathname.includes(PATHS.PROJECTS.ROOT) && !pathname.includes(PATHS.PROJECTS.PROJECT_ESTIMATE),
+  },
+  {
+    href: PATHS.MEETINGS,
+    icon: <MeetingsIcon />,
+    title: 'Meetings',
+    conditionPathName: pathname.includes(PATHS.MEETINGS),
+  },
+  {
+    href: PATHS.ATTENDANCE.ROOT,
+    icon: <EmployeesIcon />,
+    title: 'Attendance',
+    conditionPathName: pathname.includes(PATHS.ATTENDANCE.ROOT),
+  },
+  {
+    href: PATHS.PROJECTS.PROJECT_ESTIMATE,
+    icon: <ProjectEsIcon />,
+    title: 'Project Estimate',
+    conditionPathName: pathname.includes(PATHS.PROJECTS.PROJECT_ESTIMATE),
+  },
+  {
+    href: PATHS.RECIPTVOUCHER,
+    icon: <ReceiptVoucherIcon />,
+    title: 'Receipt voucher',
+    conditionPathName: pathname.includes(PATHS.RECIPTVOUCHER),
+  },
+  {
+    href: PATHS.CONTRACT,
+    icon: <ContractIcon />,
+    title: 'Contract',
+    conditionPathName: pathname.includes(PATHS.CONTRACT),
+  },
+];
 
 const SideBar = ({ isOpen, onClose }: SideBarProps) => {
   const { logout } = useLogout();
@@ -56,123 +116,22 @@ const SideBar = ({ isOpen, onClose }: SideBarProps) => {
         </button>
 
         {/* Logo */}
-        <Link href={PATHS.HOME}>
-          <span className="overflow-hidden w-20 h-20 rounded-full">
-            <Image src={logo} alt="logo" width={0} height={0} className="w-full h-auto absolute pointer-events-none" />
-          </span>
+        <Link href={PATHS.HOME} className="">
+          <span
+            className={`block bg-no-repeat w-full h-[140px] }`}
+            style={{
+              backgroundImage: 'url(/images/logo.svg)',
+              backgroundSize: `125%`,
+              backgroundPosition: `50% 45%`,
+            }}
+          ></span>
         </Link>
 
         {/* Main links */}
-        <div className="pl-6 flex flex-col gap-10 -mt-10 pt-[215px] pb-20">
-          <Link
-            href={PATHS.HOME}
-            className={`flex gap-3 items-center ${
-              pathname === PATHS.HOME ? 'text-primary-default' : 'text-secondary-default'
-            }`}
-            onClick={onClose}
-          >
-            <HomeIcon />
-            Home
-          </Link>
-
-          <Link
-            href={PATHS.EMPLOYEES}
-            className={`flex gap-3 items-center ${
-              pathname === PATHS.EMPLOYEES ? 'text-primary-default' : 'text-secondary-default'
-            }`}
-            onClick={onClose}
-          >
-            <EmployeesIcon />
-            Employees
-          </Link>
-
-          <Link
-            href={PATHS.CLIENTS.ROOT}
-            className={`flex gap-3 items-center ${
-              pathname === PATHS.CLIENTS.ROOT ? 'text-primary-default' : 'text-secondary-default'
-            }`}
-            onClick={onClose}
-          >
-            <ClientsIcon />
-            Clients
-          </Link>
-
-          <Link
-            href={PATHS.PROJECTS.ROOT}
-            className={`flex gap-3 items-center ${
-              pathname === PATHS.PROJECTS.ROOT ? 'text-primary-default' : 'text-secondary-default'
-            }`}
-            onClick={onClose}
-          >
-            <EmployeesIcon />
-            Projects
-          </Link>
-
-          <Link
-            href={PATHS.MEETINGS}
-            className={`flex gap-3 items-center ${
-              pathname === PATHS.MEETINGS ? 'text-primary-default' : 'text-secondary-default'
-            }`}
-            onClick={onClose}
-          >
-            <MeetingsIcon />
-            Meetings
-          </Link>
-
-          <Link
-            href={PATHS.RATINGS.ROOT}
-            className={`flex gap-3 items-center ${
-              pathname?.startsWith(PATHS.RATINGS.ROOT) ? 'text-primary-default' : 'text-secondary-default'
-            }`}
-            onClick={onClose}
-          >
-            <StarIcon />
-            Ratings
-          </Link>
-
-          <Link
-            href={PATHS.ATTENDANCE.ROOT}
-            className={`flex gap-3 items-center ${
-              pathname === PATHS.ATTENDANCE.ROOT ? 'text-primary-default' : 'text-secondary-default'
-            }`}
-            onClick={onClose}
-          >
-            <EmployeesIcon />
-            Attendance
-          </Link>
-
-          <Link
-            href={PATHS.PROJECTS.PROJECT_ESTIMATE}
-            className={`flex gap-3 items-center ${
-              pathname === PATHS.PROJECTS.PROJECT_ESTIMATE ? 'text-primary-default' : 'text-secondary-default'
-            }`}
-            onClick={onClose}
-          >
-            <ProjectEsIcon />
-            Project Estimate
-          </Link>
-
-          <Link
-            href={PATHS.RECIPTVOUCHER}
-            className={`flex gap-3 items-center ${
-              pathname === PATHS.RECIPTVOUCHER ? 'text-primary-default' : 'text-secondary-default'
-            }`}
-            onClick={onClose}
-          >
-            <ReceiptVoucherIcon />
-            Receipt voucher
-          </Link>
-
-          <Link
-            href={PATHS.CONTRACT}
-            className={`flex gap-3 items-center ${
-              pathname === PATHS.CONTRACT ? 'text-primary-default' : 'text-secondary-default'
-            }`}
-            onClick={onClose}
-          >
-            <ContractIcon />
-            Contract
-          </Link>
+        <div className="pl-6 flex flex-col gap-10 pb-6 mt-6">
+          {DATA_LINKS(pathname).map((link) => (
+            <SidebarLinks key={link.title} {...link} />
+          ))}
         </div>
 
         <div className="flex items-center justify-center">
