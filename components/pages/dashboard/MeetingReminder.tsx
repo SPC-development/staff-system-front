@@ -6,7 +6,7 @@ import Card from '@/components/ui/display/Card';
 import IconButton from '@/components/ui/buttons/IconButton';
 import { MEETINGS } from '@/mock/MeetingsData';
 
-const MeetingReminder: React.FC = () => {
+const MeetingReminder = () => {
   return (
     <Card color="white" variant="default" className="w-full px-0 flex flex-col items-center">
       <MeetingReminderHeading />

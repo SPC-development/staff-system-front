@@ -4,3 +4,5 @@ export const OWNER_STATS = [
   { title: 'Total Freelancers', value: '120', icon: 'users', color: 'purple' },
   { title: 'Total Official Employees', value: '80', icon: 'users', color: 'orange' },
 ];
+
+// ! Not used yet 
