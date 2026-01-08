@@ -8,21 +8,21 @@ import { H3 } from '@/components/ui/typography/Heading';
 import Accordion from '@/components/ui/display/Accordion';
 import Project from '@/interfaces/Project';
 import { PROJECTS } from '@/mock/Projects';
-import { Rating as RatingObject } from '@/interfaces/Rating';
 import Employee from '@/interfaces/Employee';
 import { getEmployees } from '@/utils/project.helpers';
 import { RATINGS } from '@/mock/Ratings';
 import RatingItem from './RatingItem';
+import { IRating } from '@/interfaces/Rating';
 
 const Ratings = () => {
   const [ownerRating] = useState(4.5);
   const [projects] = useState<Project[]>(PROJECTS);
-  const [ratings] = useState<RatingObject[]>(RATINGS);
+  const [ratings] = useState<IRating[]>(RATINGS);
 
   const renderProjectRatings = (project: Project) => {
     const employees = getEmployees(project);
 
-    const generateRating = (employee: Employee): RatingObject => {
+    const generateRating = (employee: Employee): IRating => {
       const rating = ratings.find((rating) => rating.employee.id === employee.id && rating.project.id === project.id);
 
       return {

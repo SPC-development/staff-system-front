@@ -6,12 +6,12 @@ import BorderColorTwoToneIcon from '@mui/icons-material/BorderColorTwoTone';
 import IconButton from '@/components/ui/buttons/IconButton';
 import { countTasksByEmployee } from '@/utils/project.helpers';
 import Project from '@/interfaces/Project';
-import { Rating as RatingObject } from '@/interfaces/Rating';
 import Text from '@/components/ui/typography/Text';
 import Link from 'next/link';
 import { generateUrl, PATHS } from '@/utils/router.helper';
+import { IRating } from '@/interfaces/Rating';
 
-const RatingItem: React.FC<{ project: Project; rating: RatingObject }> = ({ project, rating }) => {
+const RatingItem: React.FC<{ project: Project; rating: IRating }> = ({ project, rating }) => {
   return (
     <Card className="flex items-center justify-between px-5 py-4">
       <div className="flex gap-3 items-center w-1/4">

@@ -5,7 +5,6 @@ import PageHeader from '@/components/ui/navigation/PageHeader';
 import { useEffect, useState } from 'react';
 import Project from '@/interfaces/Project';
 import Employee from '@/interfaces/Employee';
-import { Rating } from '@/interfaces/Rating';
 import { PROJECTS } from '@/mock/Projects';
 import { EMPLOYEES } from '@/mock/Employees';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
@@ -16,6 +15,7 @@ import Link from 'next/link';
 import Loader from '@/app/loader';
 import RatingForm from './RatingForm';
 import TasksList from './TasksList';
+import { IRating } from '@/interfaces/Rating';
 
 interface RatingFormProps {
   mode: 'create' | 'edit';
@@ -28,7 +28,7 @@ const RatingDetails: React.FC<RatingFormProps> = ({ mode }) => {
 
   const [project, setProject] = useState<Pick<Project, 'id' | 'title'> | null>(null);
   const [employee, setEmployee] = useState<Partial<Employee> | null>(null);
-  const [rating, setRating] = useState<Rating | null>(null);
+  const [rating, setRating] = useState<IRating | null>(null);
 
   useEffect(() => {
     try {

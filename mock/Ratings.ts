@@ -1,6 +1,6 @@
-import { Rating } from '@/interfaces/Rating';
+import { IRating } from "@/interfaces/Rating";
 
-export const RATINGS: Rating[] = [
+export const RATINGS: IRating[] = [
   {
     id: '1',
     value: 4,
