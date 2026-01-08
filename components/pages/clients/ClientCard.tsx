@@ -11,7 +11,7 @@ const ClientMobileCard = ({ client, onCardClick }: IClientMobileCardProps) => {
   return (
     <div
       onClick={() => onCardClick(client)}
-      className="card border border-gray-100 rounded-xl p-4 shadow-sm
+      className="card border lg:hidden border-gray-100 rounded-xl p-4 shadow-sm
       active:bg-gray-50 transition-all flex justify-between items-center"
     >
       <div className="flex flex-col gap-1">

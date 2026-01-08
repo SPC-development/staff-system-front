@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import React, { ReactNode } from 'react';
-import './globals.css';
-import Layout from '@/components/layout/Layout';
+import TemplateHome from '@/components/templates/TemplateHome';
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v13-appRouter';
 import { ThemeProvider } from '@mui/material';
 import theme from '@/theme';
 import StoreProvider from './StoreProvider';
+import './globals.css';
 
 export const metadata: Metadata = {
   title: 'SPC',
@@ -19,7 +19,7 @@ const RootLayout = async ({ children }: Readonly<{ children: ReactNode }>) => {
         <AppRouterCacheProvider>
           <ThemeProvider theme={theme}>
             <StoreProvider>
-              <Layout>{children}</Layout>
+              <TemplateHome>{children}</TemplateHome>
             </StoreProvider>
           </ThemeProvider>
         </AppRouterCacheProvider>

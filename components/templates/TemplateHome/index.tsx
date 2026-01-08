@@ -5,7 +5,7 @@ import Navbar from '@/components/ui/navigation/Navbar';
 import { usePathname } from 'next/navigation';
 import { isAuthPath } from '@/utils/router.helper';
 
-export default function Layout({ children }: Readonly<{ children: ReactNode }>) {
+export default function TemplateHome({ children }: Readonly<{ children: ReactNode }>) {
   const pathname = usePathname();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
