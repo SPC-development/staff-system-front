@@ -56,7 +56,7 @@ const SideBar = ({ isOpen, onClose }: SideBarProps) => {
         </button>
 
         {/* Logo */}
-        <Link href={PATHS.HOME.ROOT}>
+        <Link href={PATHS.HOME}>
           <span className="overflow-hidden w-20 h-20 rounded-full">
             <Image src={logo} alt="logo" width={0} height={0} className="w-full h-auto absolute pointer-events-none" />
           </span>
@@ -65,9 +65,9 @@ const SideBar = ({ isOpen, onClose }: SideBarProps) => {
         {/* Main links */}
         <div className="pl-6 flex flex-col gap-10 -mt-10 pt-[215px] pb-20">
           <Link
-            href={PATHS.HOME.ROOT}
+            href={PATHS.HOME}
             className={`flex gap-3 items-center ${
-              pathname === PATHS.HOME.ROOT ? 'text-primary-default' : 'text-secondary-default'
+              pathname === PATHS.HOME ? 'text-primary-default' : 'text-secondary-default'
             }`}
             onClick={onClose}
           >
@@ -87,9 +87,9 @@ const SideBar = ({ isOpen, onClose }: SideBarProps) => {
           </Link>
 
           <Link
-            href={PATHS.CLIENTS}
+            href={PATHS.CLIENTS.ROOT}
             className={`flex gap-3 items-center ${
-              pathname === PATHS.CLIENTS ? 'text-primary-default' : 'text-secondary-default'
+              pathname === PATHS.CLIENTS.ROOT ? 'text-primary-default' : 'text-secondary-default'
             }`}
             onClick={onClose}
           >
@@ -131,9 +131,9 @@ const SideBar = ({ isOpen, onClose }: SideBarProps) => {
           </Link>
 
           <Link
-            href={PATHS.ATTENDANCE}
+            href={PATHS.ATTENDANCE.ROOT}
             className={`flex gap-3 items-center ${
-              pathname === PATHS.ATTENDANCE ? 'text-primary-default' : 'text-secondary-default'
+              pathname === PATHS.ATTENDANCE.ROOT ? 'text-primary-default' : 'text-secondary-default'
             }`}
             onClick={onClose}
           >
@@ -142,9 +142,9 @@ const SideBar = ({ isOpen, onClose }: SideBarProps) => {
           </Link>
 
           <Link
-            href={PATHS.PROJECTESTIMATE}
+            href={PATHS.PROJECTS.PROJECT_ESTIMATE}
             className={`flex gap-3 items-center ${
-              pathname === PATHS.PROJECTESTIMATE ? 'text-primary-default' : 'text-secondary-default'
+              pathname === PATHS.PROJECTS.PROJECT_ESTIMATE ? 'text-primary-default' : 'text-secondary-default'
             }`}
             onClick={onClose}
           >

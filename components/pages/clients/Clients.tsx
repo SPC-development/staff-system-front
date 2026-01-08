@@ -34,7 +34,7 @@ const Clients = () => {
           <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
             <ClientsNavigation />
             <Link
-              href={PATHS.CLIENTSID}
+              href={PATHS.CLIENTS.CLIENT_ID}
               className="bg-[#4f928d] text-white-default px-4 py-2.5 rounded-lg font-medium hover:bg-[#3d736f] transition flex items-center justify-center gap-2 flex-1 sm:flex-none"
             >
               <span className="text-xl leading-none">+</span> New Client

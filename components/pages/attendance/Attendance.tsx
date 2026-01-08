@@ -87,7 +87,7 @@ const Attendance = () => {
 
       <div className="space-y-3 mt-4">
         {sortedData.map((employee) => (
-          <Link key={employee.id} href={PATHS.ATTENDANCEID.replace('[id]', employee.id)} className="block">
+          <Link key={employee.id} href={PATHS.ATTENDANCE.ATTENDANCE_ID.replace('[id]', employee.id)} className="block">
             <div className="grid grid-cols-12 gap-4 items-center p-4 sm:p-6 rounded-xl hover:bg-primary-light/20 transition-all bg-gray-50 lg:bg-transparent">
               <div className="col-span-12 lg:col-span-6 flex items-center gap-4">
                 <Image
