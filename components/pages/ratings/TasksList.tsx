@@ -2,11 +2,11 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Table from '@/components/ui/display/Table';
-import Task from '@/interfaces/Task';
 import { TASKS } from '@/mock/Tasks';
+import { ITask } from '@/interfaces/Task';
 
 const TasksList = () => {
-  const [tasks, setTasks] = useState<Task[]>([]);
+  const [tasks, setTasks] = useState<ITask[]>([]);
 
   const columns = useMemo(
     () => [
@@ -16,7 +16,7 @@ const TasksList = () => {
       },
       {
         header: 'Date',
-        accessorFn: (row: Task) => row.startDate.format('DD/MM/YYYY'),
+        accessorFn: (row: ITask) => row.startDate.format('DD/MM/YYYY'),
       },
       {
         header: 'Deliver State',

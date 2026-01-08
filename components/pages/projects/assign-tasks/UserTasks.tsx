@@ -8,7 +8,7 @@ import CardUser from '@/components/ui/display/CardUser';
 import Card from '@/components/ui/display/Card';
 import Table from '@/components/ui/display/Table';
 import { TASKS } from '@/mock/Tasks';
-import Task from '@/interfaces/Task';
+import { ITask } from '@/interfaces/Task';
 
 const UserTasks = () => {
   const columns = useMemo(
@@ -23,17 +23,17 @@ const UserTasks = () => {
       },
       {
         header: 'Start Date',
-        accessorFn: (row: Task) => row.startDate.format('DD/MM/YYYY'),
+        accessorFn: (row: ITask) => row.startDate.format('DD/MM/YYYY'),
       },
       {
         header: 'End Date',
-        accessorFn: (row: Task) => row.endDate?.format('DD/MM/YYYY') ?? '',
+        accessorFn: (row: ITask) => row.endDate?.format('DD/MM/YYYY') ?? '',
       },
       {
         id: 'actions',
         size: 100,
         header: '',
-        cell: (_: Task) => (
+        cell: (_: ITask) => (
           <div className="float-right">
             <IconButton icon={<EditIcon />} bgColor="white" textColor="orange"></IconButton>
             <IconButton icon={<DeleteIcon />} bgColor="white" textColor="red"></IconButton>

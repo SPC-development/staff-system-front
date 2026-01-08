@@ -1,5 +1,5 @@
 import { ProjectStatus } from '@/utils/types';
-import Task from './Task';
+import { ITask } from './Task';
 
 export interface Project {
   id: string;
@@ -7,7 +7,7 @@ export interface Project {
   title: string;
   status: ProjectStatus;
   startDate: string;
-  tasks: Task[];
+  tasks: ITask[];
   percentageProgress: number;
 }
 

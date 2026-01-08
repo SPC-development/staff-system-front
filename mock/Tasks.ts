@@ -1,7 +1,7 @@
-import Task from '@/interfaces/Task';
+import { ITask } from '@/interfaces/Task';
 import moment from 'moment';
 
-export const TASKS: Task[] = [
+export const TASKS: ITask[] = [
   {
     id: '1',
     name: 'Sketch',

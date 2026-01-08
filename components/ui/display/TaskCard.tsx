@@ -2,10 +2,10 @@
 
 import React from 'react';
 import Card from './Card';
-import Task from '@/interfaces/Task';
 import { H3, H4 } from '../typography/Heading';
 import { Add, Check } from '@mui/icons-material';
 import IconButton from '../buttons/IconButton';
+import { ITask } from '@/interfaces/Task';
 
 const TaskCard = ({
   name,
@@ -15,7 +15,7 @@ const TaskCard = ({
   endDate,
   attachments,
   notes,
-}: Readonly<Task & { key: string }>) => {
+}: Readonly<ITask & { key: string }>) => {
   return (
     <Card borderColor={color} color={color} className="overflow-hidden !p-0 w-full h-full border-1">
       <header style={{ backgroundColor: color }} className="text-center py-3">

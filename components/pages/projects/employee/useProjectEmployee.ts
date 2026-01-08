@@ -1,5 +1,5 @@
 // useDetails.ts
-import Task from '@/interfaces/Task';
+import { ITask } from '@/interfaces/Task';
 import { useState } from 'react';
 
 const useProjectEmployee = () => {
@@ -13,7 +13,7 @@ const useProjectEmployee = () => {
   const taskType = 'Front-End';
 
   // Sample tasks data based on the image
-  const [tasks, setTasks] = useState<Task[]>([
+  const [tasks, setTasks] = useState<ITask[]>([
     {
       id: '1',
       name: 'Sketch',

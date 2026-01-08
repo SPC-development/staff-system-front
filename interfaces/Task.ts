@@ -1,7 +1,7 @@
 import { TaskStatus } from '@/utils/types';
 import Employee from './Employee';
 
-export interface Task {
+export interface ITask {
   id: string;
   name: string;
   numero?: number;
@@ -14,5 +14,3 @@ export interface Task {
   notes?: string;
   employee?: Employee;
 }
-
-export default Task;
