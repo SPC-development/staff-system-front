@@ -6,20 +6,20 @@ import Text from '@/components/ui/typography/Text';
 import Rating from '@/components/ui/display/Rating';
 import { H3 } from '@/components/ui/typography/Heading';
 import Accordion from '@/components/ui/display/Accordion';
-import Project from '@/interfaces/Project';
 import { PROJECTS } from '@/mock/Projects';
 import Employee from '@/interfaces/Employee';
 import { getEmployees } from '@/utils/project.helpers';
 import { RATINGS } from '@/mock/Ratings';
 import RatingItem from './RatingItem';
 import { IRating } from '@/interfaces/Rating';
+import { IProject } from '@/interfaces/Project';
 
 const Ratings = () => {
   const [ownerRating] = useState(4.5);
-  const [projects] = useState<Project[]>(PROJECTS);
+  const [projects] = useState<IProject[]>(PROJECTS);
   const [ratings] = useState<IRating[]>(RATINGS);
 
-  const renderProjectRatings = (project: Project) => {
+  const renderProjectRatings = (project: IProject) => {
     const employees = getEmployees(project);
 
     const generateRating = (employee: Employee): IRating => {

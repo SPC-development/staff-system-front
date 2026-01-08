@@ -5,13 +5,13 @@ import { ArrowForwardIos } from '@mui/icons-material';
 import BorderColorTwoToneIcon from '@mui/icons-material/BorderColorTwoTone';
 import IconButton from '@/components/ui/buttons/IconButton';
 import { countTasksByEmployee } from '@/utils/project.helpers';
-import Project from '@/interfaces/Project';
 import Text from '@/components/ui/typography/Text';
 import Link from 'next/link';
 import { generateUrl, PATHS } from '@/utils/router.helper';
 import { IRating } from '@/interfaces/Rating';
+import { IProject } from '@/interfaces/Project';
 
-const RatingItem: React.FC<{ project: Project; rating: IRating }> = ({ project, rating }) => {
+const RatingItem: React.FC<{ project: IProject; rating: IRating }> = ({ project, rating }) => {
   return (
     <Card className="flex items-center justify-between px-5 py-4">
       <div className="flex gap-3 items-center w-1/4">

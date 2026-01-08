@@ -3,7 +3,6 @@
 import { Avatar } from '@mui/material';
 import PageHeader from '@/components/ui/navigation/PageHeader';
 import { useEffect, useState } from 'react';
-import Project from '@/interfaces/Project';
 import Employee from '@/interfaces/Employee';
 import { PROJECTS } from '@/mock/Projects';
 import { EMPLOYEES } from '@/mock/Employees';
@@ -16,6 +15,7 @@ import Loader from '@/app/loader';
 import RatingForm from './RatingForm';
 import TasksList from './TasksList';
 import { IRating } from '@/interfaces/Rating';
+import { IProject } from '@/interfaces/Project';
 
 interface RatingFormProps {
   mode: 'create' | 'edit';
@@ -26,7 +26,7 @@ const RatingDetails: React.FC<RatingFormProps> = ({ mode }) => {
   const params = useParams();
   const router = useRouter();
 
-  const [project, setProject] = useState<Pick<Project, 'id' | 'title'> | null>(null);
+  const [project, setProject] = useState<Pick<IProject, 'id' | 'title'> | null>(null);
   const [employee, setEmployee] = useState<Partial<Employee> | null>(null);
   const [rating, setRating] = useState<IRating | null>(null);
 

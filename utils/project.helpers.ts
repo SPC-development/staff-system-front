@@ -1,7 +1,7 @@
 import Employee from '@/interfaces/Employee';
-import Project from '@/interfaces/Project';
+import { IProject } from '@/interfaces/Project';
 
-export function getEmployees(project: Project): Employee[] {
+export function getEmployees(project: IProject): Employee[] {
   const employeesMap: { [id: string]: Employee } = {};
 
   project.tasks?.forEach((task) => {
@@ -13,6 +13,6 @@ export function getEmployees(project: Project): Employee[] {
   return Object.values(employeesMap);
 }
 
-export function countTasksByEmployee(project: Project, employeeId: string): number {
+export function countTasksByEmployee(project: IProject, employeeId: string): number {
   return project.tasks?.filter((task) => task.employee?.id === employeeId).length ?? 0;
 }

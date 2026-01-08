@@ -1,7 +1,7 @@
-import Project from '@/interfaces/Project';
+import { IProject } from '@/interfaces/Project';
 import moment from 'moment';
 
-export const PROJECTS: Project[] = [
+export const PROJECTS: IProject[] = [
   {
     id: '1',
     deadline: '20 September',
