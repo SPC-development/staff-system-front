@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { useSignupMutation } from '@/redux/services/endPoints/userEndPoints';
-import { Signup, initialSignupState } from '@/interfaces/request/auth/Signup';
+import { ISignup, initialSignupState } from '@/interfaces/request/auth/Signup';
 
 export const useSignup = () => {
   const [signup, { isLoading, error }] = useSignupMutation();
-  const [formData, setFormData] = useState<Signup>(initialSignupState);
+  const [formData, setFormData] = useState<ISignup>(initialSignupState);
   const [successMessage, setSuccessMessage] = useState<string>();
   const [errorMessage, setErrorMessage] = useState<string>();
 

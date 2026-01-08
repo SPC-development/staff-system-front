@@ -1,4 +1,4 @@
-export interface Signup {
+export interface ISignup {
   email: string;
   firstName: string;
   lastName: string;
@@ -7,7 +7,7 @@ export interface Signup {
   mobileNumber: string;
 }
 
-export const initialSignupState: Signup = {
+export const initialSignupState: ISignup = {
   email: '',
   firstName: '',
   lastName: '',
