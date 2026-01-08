@@ -1,9 +1,9 @@
 import Employee from './Employee';
-import Project from './Project';
+import { IProject } from './Project';
 
 export interface Meeting {
   id?: string;
-  project: Pick<Project, 'id' | 'title'>;
+  project: Pick<IProject, 'id' | 'title'>;
   members: Pick<Employee, 'id' | 'firstname' | 'lastname'>[];
   createdBy: Employee;
   link?: string;
