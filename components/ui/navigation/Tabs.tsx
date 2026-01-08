@@ -2,11 +2,11 @@ import Tab from '@mui/material/Tab';
 import { TabContext, TabList, TabPanel } from '@mui/lab';
 import { ReactNode, useState, ReactElement } from 'react';
 
-interface DynamicTabsProps {
+interface IDynamicTabsProps {
   tabs: { label: string; content: ReactNode; icon?: ReactElement }[];
 }
 
-const DynamicTabs = ({ tabs }: DynamicTabsProps) => {
+const DynamicTabs = ({ tabs }: IDynamicTabsProps) => {
   const [value, setValue] = useState<string>('0');
 
   const handleChange = (event: React.SyntheticEvent, newValue: string) => {
