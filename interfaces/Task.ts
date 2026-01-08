@@ -1,5 +1,5 @@
 import { TaskStatus } from '@/utils/types';
-import Employee from './Employee';
+import { IEmployee } from './Employee';
 
 export interface ITask {
   id: string;
@@ -12,5 +12,5 @@ export interface ITask {
   status?: TaskStatus;
   attachments?: Array<string>;
   notes?: string;
-  employee?: Employee;
+  employee?: IEmployee;
 }
