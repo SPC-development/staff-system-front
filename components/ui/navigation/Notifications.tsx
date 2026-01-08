@@ -2,13 +2,14 @@
 import Image from 'next/image';
 import React, { useState } from 'react';
 import back from '../../../public/back.png';
+import { NOTIFICATIONS } from '@/mock/notifications';
 
 const Notifications = () => {
   const [selected, setSelected] = useState<string>('All');
-  const unreadCount = notifications.filter((n) => !n.isRead).length;
+  const unreadCount = NOTIFICATIONS.filter((n) => !n.isRead).length;
 
   const filteredNotifications =
-    selected === 'All' ? notifications : notifications.filter((notification) => !notification.isRead);
+    selected === 'All' ? NOTIFICATIONS : NOTIFICATIONS.filter((notification) => !notification.isRead);
 
   return (
     <div className="p-6">
@@ -55,7 +56,7 @@ const Notifications = () => {
                 <Image src={'/employeesLayout/profile.svg'} alt="User profile" width={32} height={32} />
                 <div className="text-xs text-secondary-100 leading-3">
                   <p>
-                    <span className="text-black text-sm font-semibold">{notification.userName}</span> invited you to the
+                    <span className="text-black text-sm font-semibold">{notification.username}</span> invited you to the
                     project <span className="text-black text-sm font-semibold">{notification.companyName}</span>
                   </p>
                   <span className="text-[9px] text-sub-sub-gray-100 mt-0.5">{notification.time}</span>
