@@ -1,6 +1,6 @@
 'use client';
 import Image from 'next/image';
-import { MOCK_CLIENTS } from '@/mock/ClientsData';
+import { CLIENTS } from '@/mock/ClientsData';
 import StarIcon from '@/components/icons/StarIcon';
 import ProjectIcon from '@/components/icons/ProjectIcon';
 import CountryIcon from '@/components/icons/CountryIcon';
@@ -18,7 +18,7 @@ interface IClientProfileProps {
 const ClientProfile = ({ id, onClose }: IClientProfileProps) => {
   const router = useRouter();
   const [isDeleteModalOpen, setIsDeleteModalOpen] = React.useState(false);
-  const client = MOCK_CLIENTS.find((c) => c._id === id);
+  const client = CLIENTS.find((c) => c._id === id);
 
   if (!client) return null;
 

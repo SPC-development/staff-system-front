@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { MOCK_CLIENTS } from '@/mock/ClientsData';
+import { CLIENTS } from '@/mock/ClientsData';
 import { IClient } from '@/interfaces/Client';
 import Link from 'next/link';
 import { PATHS } from '@/utils/router.helper';
@@ -69,7 +69,7 @@ const Clients = () => {
           </div>
         </div>
         <div className="hidden lg:block w-full overflow-x-auto">
-          <ClientTable columns={COLUMNS_CLIENTS()} data={MOCK_CLIENTS} onRowClick={handleOpenProfile} />
+          <ClientTable columns={COLUMNS_CLIENTS()} data={CLIENTS} onRowClick={handleOpenProfile} />
         </div>
 
         <div
@@ -81,7 +81,7 @@ const Clients = () => {
             gap: '1rem',
           }}
         >
-          {MOCK_CLIENTS.map((client) => (
+          {CLIENTS.map((client) => (
             <ClientMobileCard
               key={client._id}
               client={client}

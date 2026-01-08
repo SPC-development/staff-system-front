@@ -1,6 +1,6 @@
-import { EvalutionEnum, IClient } from '@/interfaces/Client'; // ! Reem Coder
+import { EvalutionEnum, IClient } from '@/interfaces/Client';
 
-export const MOCK_CLIENTS: IClient[] = [
+export const CLIENTS: IClient[] = [
   {
     _id: '1',
     firstName: 'Sebah',
