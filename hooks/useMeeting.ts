@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import type { Meeting } from '../MeetingCard';
+import type { Meeting } from '../components/pages/meetings/MeetingCard';
 import { MeetingsList } from '@/mock/MeetingsList';
 
 // safe local datetime parser (for passed time logic)

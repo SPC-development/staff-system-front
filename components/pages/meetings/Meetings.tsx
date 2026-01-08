@@ -19,7 +19,7 @@ import MeetingCard, { Meeting } from './MeetingCard';
 import MeetingModal from './MeetingModal';
 import CreateMeetingForm from './NewMeeting/CreateMeetingForm';
 // import SuccessModal from './NewMeeting/SuccessModal';
-import useMeetings, { getStatusFromDateTime } from './Hooks/useMeeting';
+import useMeetings, { getStatusFromDateTime } from '../../../hooks/useMeeting';
 import SendModel from '@/components/common/SendModel';
 
 /** ---------------- small helpers ---------------- */
