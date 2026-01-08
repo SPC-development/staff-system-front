@@ -2,7 +2,6 @@
 import Image from 'next/image';
 import React, { useState } from 'react';
 import back from '../../../public/back.png';
-import { notifications } from '@/mock/Notifications';
 
 const Notifications = () => {
   const [selected, setSelected] = useState<string>('All');

@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import { Badge } from '@mui/material';
-import { notifications } from '@/mock/notifications';
+import { NOTIFICATIONS } from '@/mock/notifications';
 
 const NotificationsMenu = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
@@ -54,7 +54,7 @@ const NotificationsMenu = () => {
           </div>
           <div>
             <span className="block px-4 py-2 text-secondary-default">Today</span>
-            {notifications.map((notification) => (
+            {NOTIFICATIONS.map((notification) => (
               <div
                 key={notification.id}
                 className={`px-4 py-3 rounded-xl mb-3 ${notification.isNew ? 'bg-primary-light' : 'bg-secondary-light'}`}
@@ -70,7 +70,7 @@ const NotificationsMenu = () => {
                       className="rounded-full"
                     />
                     <p className="text-lg text-secondary-100 leading-4">
-                      <span className="text-black font-semibold">{notification.userName}</span> invited you to the
+                      <span className="text-black font-semibold">{notification.username}</span> invited you to the
                       project <span className="text-black font-semibold">{notification.companyName}</span>
                     </p>
                   </div>

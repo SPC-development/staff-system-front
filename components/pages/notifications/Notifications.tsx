@@ -2,7 +2,7 @@
 import NotificationCard from '@/components/ui/display/NotificationCard';
 import PageHeader from '@/components/ui/navigation/PageHeader';
 import DynamicTabs from '@/components/ui/navigation/Tabs';
-import { notifications } from '@/mock/notifications';
+import { NOTIFICATIONS } from '@/mock/notifications';
 import React from 'react';
 
 const Notifications = () => {
@@ -11,11 +11,11 @@ const Notifications = () => {
       <section className="flex flex-col gap-5">
         <div>
           <span className="block mb-3 text-secondary-100">Today</span>
-          {notifications.map((notification) => (
+          {NOTIFICATIONS.map((notification) => (
             <NotificationCard
               key={notification.id}
               id={notification.id}
-              userName={notification.userName}
+              userName={notification.username}
               companyName={notification.companyName}
               time={notification.time}
               image={notification.image}
