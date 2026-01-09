@@ -1,8 +1,6 @@
 'use client';
 
 import React from 'react';
-import { useForgetPassword } from './useForgetPassword';
-
 import fpass from '@/public/images/password/fpass.svg';
 import { H1 } from '@/components/ui/typography/Heading';
 import Text from '@/components/ui/typography/Text';
@@ -11,6 +9,7 @@ import Link from 'next/link';
 import Button from '@/components/ui/buttons/Button';
 import { Label, TextInput, FormRow } from '@/components/ui/forms';
 import { PATHS } from '@/utils/router.helper';
+import { useForgetPassword } from '@/hooks/useForgetPassword';
 
 const ForgetPassword = () => {
   const { email, setEmail, handleSubmit, isLoading, error } = useForgetPassword();

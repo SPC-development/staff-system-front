@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { useResetPassword } from './useResetPassword';
 
 import rpass from '@/public/images/password/rpass.svg';
 import Image from 'next/image';
@@ -11,6 +10,7 @@ import Text from '@/components/ui/typography/Text';
 import Button from '@/components/ui/buttons/Button';
 import { FormRow, Label, TextInput } from '@/components/ui/forms';
 import { PATHS } from '@/utils/router.helper';
+import { useResetPassword } from '@/hooks/useResetPassword';
 
 const ResetPassword = () => {
   const { formData, setFormData, handleSubmit, isLoading, error } = useResetPassword();

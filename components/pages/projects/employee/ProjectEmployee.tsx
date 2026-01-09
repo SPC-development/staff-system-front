@@ -2,7 +2,6 @@
 
 import React from 'react';
 import PageHeader from '@/components/ui/navigation/PageHeader';
-import useProjectEmployee from './useProjectEmployee';
 import Link from 'next/link';
 
 import ProgressBar from '@/components/ui/display/ProgressBar';
@@ -11,7 +10,8 @@ import { H3 } from '@/components/ui/typography/Heading';
 import Text from '@/components/ui/typography/Text';
 import DateRange from '@/components/ui/display/DateRange';
 import CardUser from '@/components/ui/display/CardUser';
-import { STATUS_COLORS } from '@/utils/constants';
+import { STATUS_PROJECT_COLORS } from '@/utils/constants';
+import useProjectEmployee from '@/hooks/useProjectEmployee';
 
 const ProjectEmployee = () => {
   const { progress, dateRange, tasks, updateTaskNote, taskType } = useProjectEmployee();
@@ -53,7 +53,10 @@ const ProjectEmployee = () => {
             <div className="py-2">
               <div className="flex justify-between items-center">
                 <Text size="lg">State</Text>
-                <Text size="lg" className={`text-${STATUS_COLORS[task.status]}-default`}>
+                <Text
+                  size="lg"
+                  className={`text-${STATUS_PROJECT_COLORS[task.status ? task.status : 'primary']}-default`}
+                >
                   {task.status}
                 </Text>
               </div>

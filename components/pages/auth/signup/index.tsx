@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { useSignup } from './useSignup';
 
 import mouse1 from '@/public/images/login/mouse1.svg';
 import mouse2 from '@/public/images/login/mouse2.svg';
@@ -13,6 +12,7 @@ import Text from '@/components/ui/typography/Text';
 import Button from '@/components/ui/buttons/Button';
 import { FormRow, Label, TextInput } from '@/components/ui/forms';
 import { PATHS } from '@/utils/router.helper';
+import { useSignup } from '@/hooks/useSignup';
 const Signup = () => {
   const { formData, handleChange, handleSubmit, isLoading, error } = useSignup();
 

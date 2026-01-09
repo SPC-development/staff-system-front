@@ -4,8 +4,8 @@ import React from 'react';
 import { TextInput } from '@/components/ui/forms';
 import { Label } from '@/components/ui/forms';
 import PageHeader from '@/components/ui/navigation/PageHeader';
-import { useTaskForm } from './useTaskForm';
 import { Colors } from '@/utils/types';
+import { useTaskForm } from '@/hooks/useTaskForm';
 
 const TaskForm: React.FC = () => {
   const {
