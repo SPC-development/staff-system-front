@@ -39,9 +39,10 @@ const Table = <TData,>({
   });
 
   return (
-    <div className={classNames('w-full', className)}>
+    <div className={classNames('border', className)}>
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[640px]">
+        {/* <table className="w-full min-w-[640px]"> */}
+        <table className="w-full">
           <thead>
             {table.getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id}>

@@ -238,11 +238,7 @@ const Employees = () => {
   }, [isMobile, handleNextClick, handleRowClick]);
 
   return (
-    <Card
-      borderColor="primary"
-      color="white"
-      className="mt-4 sm:mt-8 py-4 px-4 sm:py-6 sm:px-6 mb-8 flex flex-col gap-8 sm:gap-12"
-    >
+    <Card color="white" className="mt-4 sm:mt-8 py-4 px-4 sm:py-6 sm:px-6 mb-8 flex flex-col gap-8 sm:gap-8">
       <div className="flex flex-col sm:flex-row justify-between gap-4 sm:gap-0">
         <PageHeader
           title="Total Employees"
@@ -268,7 +264,7 @@ const Employees = () => {
         </div>
       </div>
 
-      <div className="w-full overflow-hidden">
+      <div className="overflow-hidden">
         <Table
           columns={columns}
           data={paginatedData}
