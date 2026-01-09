@@ -1,14 +1,15 @@
 'use client';
 
 import DynamicTabs from '@/components/ui/navigation/Tabs';
-import ProfileSection from '../../components/pages/settings/profile';
-import SecuritySection from '../../components/pages/settings/security';
+// import ProfileSection from '../../components/pages/settings/profile';
+// import SecuritySection from '../../components/pages/settings/security';
 import { H5 } from '@/components/ui/typography/Heading';
 
 import Text from '@/components/ui/typography/Text';
 import Image from 'next/image';
 import PersonIcon from '@mui/icons-material/Person';
 import Lock from '@mui/icons-material/Lock';
+import ChangePasswordForm from '@/components/pages/settings/ChangePasswordForm';
 
 export default function ProfileSettings() {
   return (
@@ -17,7 +18,7 @@ export default function ProfileSettings() {
         <Image src={'/images/users/avatar.jpeg'} alt="profile" width={100} height={100} className="rounded-full" />
         <div className="ml-4 flex flex-col justify-center">
           <H5 className="font-bold">Ahmed Ali</H5>
-          <Text className="text-slate-500 dark:text-secondary-dark" size={24}>
+          <Text className="text-slate-500 dark:text-secondary-dark" size="base">
             UI/UX Designer
           </Text>
         </div>
@@ -27,12 +28,14 @@ export default function ProfileSettings() {
         tabs={[
           {
             label: 'Personal Information',
-            content: <ProfileSection />,
+            // content: <ProfileSection />,
+            content: <ProfileSettings />,
             icon: <PersonIcon />,
           },
           {
             label: 'Security',
-            content: <SecuritySection />,
+            // content: <SecuritySection />,
+            content: <ChangePasswordForm />,
             icon: <Lock />,
           },
         ]}
