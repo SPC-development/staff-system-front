@@ -25,11 +25,13 @@ const TaskCard = ({
         <div className="flex flex-col gap-3 ">
           <div className="w-full flex items-center justify-between">
             <span className="text-secondary-default font-normal text-lg">Start Date</span>
-            <span className="text-secondary-dark font-medium text-lg">{startDate.format('D MMMM')}</span>
+            {/* <span className="text-secondary-dark font-medium text-lg">{startDate.format('D MMMM')}</span> */}
+            <span className="text-secondary-dark font-medium text-lg">{startDate}</span>
           </div>
           <div className="w-full flex items-center justify-between">
             <span className="text-secondary-default font-normal text-lg">End Date</span>
-            <span className="text-secondary-dark font-medium text-lg">{endDate?.format('D MMMM')}</span>
+            {/* <span className="text-secondary-dark font-medium text-lg">{endDate?.format('D MMMM')}</span> */}
+            <span className="text-secondary-dark font-medium text-lg">{endDate}</span>
           </div>
           <div className="w-full flex items-center justify-between">
             <span className="text-secondary-default font-normal text-lg">Completed</span>
@@ -39,7 +41,7 @@ const TaskCard = ({
             <span className="text-secondary-default font-normal text-lg">Attachments</span>
             <IconButton disabled={status === 'completed'} icon={<Add />} className="!p-0"></IconButton>
           </div>
-          {attachments.map((attachment, index) => (
+          {attachments?.map((attachment, index) => (
             <div key={index} className="bg-blue-light text-blue-default text-base font-normal rounded-default p-1">
               {attachment}
             </div>
