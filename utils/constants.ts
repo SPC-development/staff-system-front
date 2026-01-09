@@ -1,6 +1,12 @@
 import { Colors, ColorTypeProject, ProjectStatus } from './types';
 
-export const STATUS_PROJECT_COLORS: Record<ProjectStatus, ColorTypeProject> = {
+export const STATUS_PROJECT_COLORS: Record<ProjectStatus, Colors> = {
+  completed: 'primary',
+  in_progress: 'orange',
+  pending: 'red',
+};
+
+export const STATUS_PROGRESS_COLORS: Record<ProjectStatus, ColorTypeProject> = {
   completed: 'primary',
   in_progress: 'info',
   pending: 'error',

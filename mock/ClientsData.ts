@@ -11,7 +11,7 @@ export const CLIENTS: IClient[] = [
     identityNo: '40045823',
     preCooperation: 'yes',
     evaluation: EvalutionEnum.NOT_YET,
-    image: '',
+    image: '/images/users/avatar.jpeg',
   },
   {
     _id: '2',
@@ -23,7 +23,7 @@ export const CLIENTS: IClient[] = [
     identityNo: '40045823',
     preCooperation: 'no',
     evaluation: EvalutionEnum.NOT_YET,
-    image: '',
+    image: '/images/users/avatar.jpeg',
   },
   {
     _id: '3',
@@ -35,7 +35,7 @@ export const CLIENTS: IClient[] = [
     identityNo: '40045823',
     preCooperation: 'no',
     evaluation: EvalutionEnum.NOT_YET,
-    image: '',
+    image: '/images/users/avatar.jpeg',
   },
   {
     _id: '4',
@@ -47,7 +47,7 @@ export const CLIENTS: IClient[] = [
     identityNo: '40045823',
     preCooperation: 'no',
     evaluation: EvalutionEnum.NOT_YET,
-    image: '',
+    image: '/images/users/avatar.jpeg',
   },
   {
     _id: '5',
@@ -59,7 +59,7 @@ export const CLIENTS: IClient[] = [
     identityNo: '40045823',
     preCooperation: 'no',
     evaluation: EvalutionEnum.NOT_YET,
-    image: '',
+    image: '/images/users/avatar.jpeg',
   },
   {
     _id: '6',
@@ -71,7 +71,7 @@ export const CLIENTS: IClient[] = [
     identityNo: '40045823',
     preCooperation: 'no',
     evaluation: EvalutionEnum.NOT_YET,
-    image: '',
+    image: '/images/users/avatar.jpeg',
   },
   {
     _id: '7',
@@ -83,7 +83,7 @@ export const CLIENTS: IClient[] = [
     identityNo: '40045823',
     preCooperation: 'no',
     evaluation: EvalutionEnum.NOT_YET,
-    image: '',
+    image: '/images/users/avatar.jpeg',
   },
   {
     _id: '8',
@@ -95,7 +95,7 @@ export const CLIENTS: IClient[] = [
     identityNo: '40045823',
     preCooperation: 'no',
     evaluation: EvalutionEnum.NOT_YET,
-    image: '',
+    image: '/images/users/avatar.jpeg',
   },
   {
     _id: '9',
@@ -107,6 +107,6 @@ export const CLIENTS: IClient[] = [
     identityNo: '40045823',
     preCooperation: 'no',
     evaluation: EvalutionEnum.NOT_YET,
-    image: '',
+    image: '/images/users/avatar.jpeg',
   },
 ];

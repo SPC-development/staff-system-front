@@ -55,7 +55,7 @@ const ProjectEmployee = () => {
                 <Text size="lg">State</Text>
                 <Text
                   size="lg"
-                  className={`text-${STATUS_PROJECT_COLORS[task.status ? task.status : 'primary']}-default`}
+                  className={`text-${STATUS_PROJECT_COLORS[task.status ? task.status : 'pending']}-default`}
                 >
                   {task.status}
                 </Text>

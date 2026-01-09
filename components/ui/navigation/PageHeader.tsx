@@ -31,7 +31,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({ title, addBackButton = false, b
   };
 
   return (
-    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mt-6 sm:mt-10">
+    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-8 sm:mt-10">
       <div className="flex items-center justify-between gap-4">
         {addBackButton && (
           <CircleButton onClick={handleBack} variant="default">

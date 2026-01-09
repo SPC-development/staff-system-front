@@ -6,7 +6,7 @@ import Badge from '@/components/ui/display/Badge';
 import ProgressBar from '@/components/ui/display/ProgressBar';
 import DynamicTabs from '@/components/ui/navigation/Tabs';
 import { H1 } from '@/components/ui/typography/Heading';
-import { STATUS_PROJECT_COLORS } from '@/utils/constants';
+import { STATUS_PROGRESS_COLORS, STATUS_PROJECT_COLORS } from '@/utils/constants';
 import Text from '@/components/ui/typography/Text';
 import TaskCard from '@/components/ui/display/TaskCard';
 import { TASKS } from '@/mock/Tasks';
@@ -57,7 +57,7 @@ const ProjectDetails = () => {
             25%
           </Text>
         </div>
-        <ProgressBar value={25} color={STATUS_COLORS['in_progress']} />
+        <ProgressBar value={25} color={STATUS_PROGRESS_COLORS['in_progress']} />
       </section>
     );
   };
@@ -87,7 +87,7 @@ const ProjectDetails = () => {
               65%
             </Text>
           </div>
-          <ProgressBar value={65} color={STATUS_COLORS['completed']} />
+          <ProgressBar value={65} color={STATUS_PROGRESS_COLORS['completed']} />
         </div>
       </section>
     );
