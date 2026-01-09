@@ -9,6 +9,7 @@ import ClientsNavigation from './ClientsNavigation';
 import ClientProfile from './ClientProfile';
 import ClientMobileCard from './ClientCard';
 import ClientTable, { COLUMNS_DATA_CLIENT } from './ClientTable';
+import Image from 'next/image';
 
 const Clients = () => {
   const [isProfileOpen, setIsProfileOpen] = useState(false);
@@ -23,6 +24,13 @@ const Clients = () => {
     {
       key: '_id',
       title: 'ID',
+    },
+    {
+      key: 'image',
+      title: '#',
+      render: (client) => (
+        <Image width={50} className="rounded-full" height={50} alt="profile" src={client.image}></Image>
+      ),
     },
     {
       key: 'classification',
