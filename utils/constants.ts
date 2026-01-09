@@ -1,9 +1,9 @@
-import { Colors, ProjectStatus } from './types';
+import { Colors, ColorTypeProject, ProjectStatus } from './types';
 
-export const STATUS_COLORS: Record<ProjectStatus, Colors> = {
+export const STATUS_PROJECT_COLORS: Record<ProjectStatus, ColorTypeProject> = {
   completed: 'primary',
-  in_progress: 'orange',
-  pending: 'red',
+  in_progress: 'info',
+  pending: 'error',
 };
 
 export const COUNTRIES = [

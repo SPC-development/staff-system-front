@@ -1,7 +1,7 @@
 import React from 'react';
 import { PROJECTS } from '@/mock/Projects';
 import ProjectCard from '@/components/ui/display/ProjectCard';
-import { STATUS_COLORS } from '@/utils/constants';
+import { STATUS_PROJECT_COLORS } from '@/utils/constants';
 import ProgressBar from '@/components/ui/display/ProgressBar';
 import { getEmployees } from '@/utils/project.helpers';
 
@@ -18,7 +18,7 @@ const CameCloser = () => {
           membersCount={getEmployees(project).length}
           percentage={project.percentageProgress}
         >
-          <ProgressBar color={STATUS_COLORS[project.status]} value={project.percentageProgress} />
+          <ProgressBar color={STATUS_PROJECT_COLORS[project.status]} value={project.percentageProgress} />
         </ProjectCard>
       ))}
     </div>

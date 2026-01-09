@@ -10,6 +10,8 @@ export type Colors =
   | 'beige'
   | 'yellow';
 
+export type ColorTypeProject = "primary" | "secondary" | "error" | "info" | "success" | "warning";
+
 export type ColorKey = 'purple' | 'blue' | 'green' | 'orange' | 'red';
 
 export type Variants = 'default' | 'dark' | 'light';

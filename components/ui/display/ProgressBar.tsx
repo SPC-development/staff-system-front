@@ -1,11 +1,12 @@
 'use client';
 
-import { Colors } from '@/utils/types';
+// import { Colors, ColorTypeProject } from '@/utils/types';
+import { ColorTypeProject } from '@/utils/types';
 import { LinearProgress } from '@mui/material';
 import React from 'react';
 
 interface ProgressBarProps {
-  color: Colors;
+  color: ColorTypeProject;
   value: number;
 }
 

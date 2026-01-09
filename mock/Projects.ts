@@ -52,7 +52,7 @@ export const PROJECTS: IProject[] = [
     id: '2',
     deadline: '20 September',
     title: 'law website',
-    status: 'in_progress',
+    status: 'pending',
     startDate: '10 May 2024',
     tasks: [
       {
@@ -68,7 +68,7 @@ export const PROJECTS: IProject[] = [
         },
       },
     ],
-    percentageProgress: 25,
+    percentageProgress: 5,
   },
   {
     id: '3',

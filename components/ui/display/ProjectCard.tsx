@@ -3,7 +3,7 @@
 import React, { ReactNode } from 'react';
 import Badge from './Badge';
 import Card from './Card';
-import { STATUS_COLORS } from '@/utils/constants';
+import { STATUS_PROJECT_COLORS } from '@/utils/constants';
 import { ProjectStatus } from '@/utils/types';
 
 interface RecentProgressCardProps {
@@ -32,11 +32,11 @@ const ProjectCard: React.FC<RecentProgressCardProps> = ({
   };
 
   return (
-    <Card borderColor="primary" color="white" variant="default" className="cursor-pointer">
+    <Card borderColor={STATUS_PROJECT_COLORS[status]} color="white" variant="default" className="cursor-pointer">
       <div className="flex flex-col w-full" onClick={onClick}>
         <CardItem>
           <span className="text-secondary-default uppercase">DEADLINE {deadline}</span>
-          <Badge variant="default" textColor="white" bgColor={STATUS_COLORS[status]}>
+          <Badge variant="default" textColor="white" bgColor={STATUS_PROJECT_COLORS[status]}>
             {status}
           </Badge>
         </CardItem>

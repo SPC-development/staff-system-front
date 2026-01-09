@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import React from 'react';
 import PageHeader from '@/components/ui/navigation/PageHeader';
 import CardMd from '@/components/ui/display/CardMd';
-import { STATUS_COLORS } from '@/utils/constants';
+import { STATUS_PROJECT_COLORS } from '@/utils/constants';
 import { H2 } from '@/components/ui/typography/Heading';
 import ProjectCard from '@/components/ui/display/ProjectCard';
 import ProgressBar from '@/components/ui/display/ProgressBar';
@@ -44,7 +44,7 @@ const Projects = () => {
               membersCount={getEmployees(project).length}
               percentage={project.percentageProgress}
             >
-              <ProgressBar color={STATUS_COLORS[project.status]} value={project.percentageProgress} />
+              <ProgressBar color={STATUS_PROJECT_COLORS[project.status]} value={project.percentageProgress} />
             </ProjectCard>
           </Link>
         ))}
