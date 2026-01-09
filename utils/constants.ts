@@ -8,7 +8,7 @@ export const STATUS_PROJECT_COLORS: Record<ProjectStatus, Colors> = {
 
 export const STATUS_PROGRESS_COLORS: Record<ProjectStatus, ColorTypeProject> = {
   completed: 'primary',
-  in_progress: 'info',
+  in_progress: 'warning',
   pending: 'error',
 };
 
