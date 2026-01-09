@@ -3,7 +3,6 @@
 import { Avatar } from '@mui/material';
 import PageHeader from '@/components/ui/navigation/PageHeader';
 import { useEffect, useState } from 'react';
-import Employee from '@/interfaces/Employee';
 import { PROJECTS } from '@/mock/Projects';
 import { EMPLOYEES } from '@/mock/Employees';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
@@ -16,6 +15,7 @@ import RatingForm from './RatingForm';
 import TasksList from './TasksList';
 import { IRating } from '@/interfaces/Rating';
 import { IProject } from '@/interfaces/Project';
+import { EnumEmployeeType, IEmployee } from '@/interfaces/Employee';
 
 interface RatingFormProps {
   mode: 'create' | 'edit';
@@ -27,7 +27,7 @@ const RatingDetails: React.FC<RatingFormProps> = ({ mode }) => {
   const router = useRouter();
 
   const [project, setProject] = useState<Pick<IProject, 'id' | 'title'> | null>(null);
-  const [employee, setEmployee] = useState<Partial<Employee> | null>(null);
+  const [employee, setEmployee] = useState<Partial<IEmployee> | null>(null);
   const [rating, setRating] = useState<IRating | null>(null);
 
   useEffect(() => {
@@ -73,7 +73,10 @@ const RatingDetails: React.FC<RatingFormProps> = ({ mode }) => {
         <Loader />
       ) : (
         <>
-          <PageHeader title={employee.role} addBackButton={true} />
+          <PageHeader
+            title={employee.employeeType ? employee.employeeType : EnumEmployeeType.OFFICIAL}
+            addBackButton={true}
+          />
 
           <div className="flex justify-between mt-7">
             <div className="flex gap-3 items-center w-1/4 mb-7">

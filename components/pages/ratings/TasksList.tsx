@@ -16,7 +16,8 @@ const TasksList = () => {
       },
       {
         header: 'Date',
-        accessorFn: (row: ITask) => row.startDate.format('DD/MM/YYYY'),
+        // accessorFn: (row: ITask) => row.startDate.format('DD/MM/YYYY'),
+        accessorFn: (row: ITask) => row.startDate,
       },
       {
         header: 'Deliver State',

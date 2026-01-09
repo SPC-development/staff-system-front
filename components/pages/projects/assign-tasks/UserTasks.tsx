@@ -23,11 +23,13 @@ const UserTasks = () => {
       },
       {
         header: 'Start Date',
-        accessorFn: (row: ITask) => row.startDate.format('DD/MM/YYYY'),
+        // accessorFn: (row: ITask) => row.startDate.format('DD/MM/YYYY'),
+        accessorFn: (row: ITask) => row.startDate,
       },
       {
         header: 'End Date',
-        accessorFn: (row: ITask) => row.endDate?.format('DD/MM/YYYY') ?? '',
+        // accessorFn: (row: ITask) => row.endDate?.format('DD/MM/YYYY') ?? '',
+        accessorFn: (row: ITask) => row.endDate,
       },
       {
         id: 'actions',

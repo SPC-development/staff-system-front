@@ -1,4 +1,4 @@
-import type { IEmployee } from '@/interfaces/Employee';
+import { EnumEmployeeType, IEmployee } from '@/interfaces/Employee';
 
 // Extended form data interface (includes additional fields not in main Employee)
 export interface EmployeeFormData extends Omit<IEmployee, 'id'> {
@@ -8,7 +8,7 @@ export interface EmployeeFormData extends Omit<IEmployee, 'id'> {
   email: string;
   position: string;
   phoneNumber: string;
-  employeeType: string;
+  employeeType: EnumEmployeeType;
 
   // Additional form-only fields
   dateOfBirth?: string;
@@ -71,7 +71,7 @@ export const defaultEmployeeFormData: EmployeeFormData = {
   email: '',
   position: '',
   phoneNumber: '',
-  employeeType: 'full-time',
+  employeeType: EnumEmployeeType.OFFICIAL,
   avatar: '',
   dateOfBirth: '',
   country: '',

@@ -6,7 +6,7 @@ import Badge from '@/components/ui/display/Badge';
 import ProgressBar from '@/components/ui/display/ProgressBar';
 import DynamicTabs from '@/components/ui/navigation/Tabs';
 import { H1 } from '@/components/ui/typography/Heading';
-import { STATUS_COLORS } from '@/utils/constants';
+import { STATUS_PROJECT_COLORS } from '@/utils/constants';
 import Text from '@/components/ui/typography/Text';
 import TaskCard from '@/components/ui/display/TaskCard';
 import { TASKS } from '@/mock/Tasks';
@@ -24,7 +24,12 @@ const ProjectDetails = () => {
       <section className="flex flex-col gap-5">
         <header className="flex items-center gap-gap-4">
           <H1 className="text-3xl">Law Website</H1>
-          <Badge variant="default" textColor="white" bgColor={STATUS_COLORS['in_progress']} className="h-9 text-xl">
+          <Badge
+            variant="default"
+            textColor="white"
+            bgColor={STATUS_PROJECT_COLORS['in_progress']}
+            className="h-9 text-xl"
+          >
             In progress
           </Badge>
         </header>
