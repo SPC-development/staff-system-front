@@ -2,7 +2,7 @@
 import NotificationCard from '@/components/ui/display/NotificationCard';
 import PageHeader from '@/components/ui/navigation/PageHeader';
 import DynamicTabs from '@/components/ui/navigation/Tabs';
-import { NOTIFICATIONS } from '@/mock/notifications';
+import { NOTIFICATIONS } from '@/mock/Notifications';
 import React from 'react';
 
 const Notifications = () => {

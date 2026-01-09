@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import { Badge } from '@mui/material';
-import { NOTIFICATIONS } from '@/mock/notifications';
+import { NOTIFICATIONS } from '@/mock/Notifications';
 
 const NotificationsMenu = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
