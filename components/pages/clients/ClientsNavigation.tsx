@@ -1,9 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import True from '@/components/icons/True';
-import DropDown from '@/components/icons/DropDown';
-import RatingStars from '@/components/icons/RatingStars';
+import True from '@/utils/icons/True';
+import DropDown from '@/utils/icons/DropDown';
+import RatingStars from '@/utils/icons/RatingStars';
 
 const ClientsNavigation = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);

@@ -1,11 +1,11 @@
 'use client';
 import Image from 'next/image';
 import { CLIENTS } from '@/mock/ClientsData';
-import StarIcon from '@/components/icons/StarIcon';
-import ProjectIcon from '@/components/icons/ProjectIcon';
-import CountryIcon from '@/components/icons/CountryIcon';
-import CooprationIcon from '@/components/icons/CooprationIcon';
-import IdIcon from '@/components/icons/IdIcon';
+import StarIcon from '@/utils/icons/StarIcon';
+import ProjectIcon from '@/utils/icons/ProjectIcon';
+import CountryIcon from '@/utils/icons/CountryIcon';
+import CooprationIcon from '@/utils/icons/CooprationIcon';
+import IdIcon from '@/utils/icons/IdIcon';
 import React from 'react';
 import DeleteConfirmModal from './DeleteConfirmModal';
 import { useRouter } from 'next/navigation';
