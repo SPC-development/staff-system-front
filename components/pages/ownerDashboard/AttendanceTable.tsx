@@ -47,7 +47,7 @@ export default function AttendanceTable({ data }: AttendanceTableProps) {
                 <div className="flex flex-col">
                   <span className="font-bold text-[15px] text-[#1f2937]">{row.name}</span>
 
-                  <span className="text-lg text-[12px] text-gray-400 font-large">{row.role}</span>
+                  <span className="text-[12px] text-gray-400 font-large">{row.role}</span>
                 </div>
               </td>
 
