@@ -1,6 +1,6 @@
 import React from 'react';
-import Modal from '@/components/ui/display/Modal';
-import Button from '@/components/ui/buttons/Button';
+import Modal from '@/components/organisms/Model';
+import Button from '@/components/atoms/Button';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 
 interface SuccessModalProps {

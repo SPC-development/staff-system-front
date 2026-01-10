@@ -20,7 +20,7 @@ import MeetingModal from './MeetingModal';
 import CreateMeetingForm from './NewMeeting/CreateMeetingForm';
 // import SuccessModal from './NewMeeting/SuccessModal';
 import useMeetings, { getStatusFromDateTime } from '../../../hooks/useMeeting';
-import SendModel from '@/components/common/SendModel';
+import SendModel from '@/components/organisms/SendModel';
 
 /** ---------------- small helpers ---------------- */
 function pad(n: number) {

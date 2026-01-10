@@ -1,9 +1,9 @@
 'use client';
 
-import SendModel from '@/components/common/SendModel';
+import SendModel from '@/components/organisms/SendModel';
 import React, { useState } from 'react';
-import Button from '@/components/ui/buttons/Button';
-import ButtonGroup from '@/components/ui/buttons/ButtonGroup';
+import Button from '@/components/atoms/Button';
+import ButtonGroup from '@/components/molecules/ButtonGroup';
 
 const SupportPage = () => {
   const [isOpenModel, setIsOpenModal] = useState<boolean>(false);

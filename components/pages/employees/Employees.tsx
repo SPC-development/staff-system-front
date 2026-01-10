@@ -1,16 +1,16 @@
 'use client';
 import React, { useMemo, useState, useEffect } from 'react';
-import Card from '@/components/ui/display/Card';
-import IconButton from '@/components/ui/buttons/IconButton';
-import Table from '@/components/ui/display/Table';
+import Card from '@/components/atoms/Card';
+import IconButton from '@/components/molecules/IconButton';
+import Table from '@/components/organisms/Table';
 import NextIcon from '@mui/icons-material/ArrowForwardIos';
-import CardUser from '@/components/ui/display/CardUser';
+import CardUser from '@/components/organisms/CardUser';
 import { EMPLOYEES } from '@/mock/Employees';
-import { TextInput } from '@/components/ui/forms';
-import PageHeader from '@/components/ui/navigation/PageHeader';
+import PageHeader from '@/components/organisms/PageHeader';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { IEmployee } from '@/interfaces/Employee';
+import TextInput from '@/components/atoms/TextInput';
 
 const PAGE_SIZE = 10;
 

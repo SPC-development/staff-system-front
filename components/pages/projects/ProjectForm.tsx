@@ -1,10 +1,14 @@
 'use client';
-import { FileInput, FormRow, Label, SelectInput, TextInput } from '@/components/ui/forms';
-import PageHeader from '@/components/ui/navigation/PageHeader';
+import PageHeader from '@/components/organisms/PageHeader';
 import React, { useState } from 'react';
-import Button from '@/components/ui/buttons/Button';
-import ButtonGroup from '@/components/ui/buttons/ButtonGroup';
+import Button from '@/components/atoms/Button';
+import ButtonGroup from '@/components/molecules/ButtonGroup';
 import AttachFileIcon from '@mui/icons-material/AttachFile';
+import FormRow from '@/components/atoms/FormRow';
+import Label from '@/components/atoms/Lable';
+import TextInput from '@/components/atoms/TextInput';
+import FileInput from '@/components/atoms/FileInput';
+import SelectInput from '@/components/atoms/SelectInput';
 
 const ProjectForm = () => {
   const [fileName, setFileName] = useState<string>('Upload The File');

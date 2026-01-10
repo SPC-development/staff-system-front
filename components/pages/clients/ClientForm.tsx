@@ -1,10 +1,8 @@
 'use client';
 
-import { Divider } from '@/components/ui/typography/Divider';
-import { H4 } from '@/components/ui/typography/Heading';
-import { FormRow, Label, SelectInput, TextInput } from '@/components/ui/forms';
-import { FileInput } from '@/components/ui/forms';
-import Button from '@/components/ui/buttons/Button';
+import { Divider } from '@/components/atoms/Divider';
+import { H4 } from '@/components/atoms/Heading';
+import Button from '@/components/atoms/Button';
 import Image from 'next/image';
 import { ReactNode, useState } from 'react';
 import { useForm, Controller } from 'react-hook-form';
@@ -12,6 +10,11 @@ import { COUNTRIES, CLASSIFICATIONS, EVALUATIONS, PRE_COOPERATIONS, TOTAL_PROJEC
 import * as yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { EvalutionEnum, IClient } from '@/interfaces/Client';
+import FormRow from '@/components/atoms/FormRow';
+import Label from '@/components/atoms/Lable';
+import FileInput from '@/components/atoms/FileInput';
+import TextInput from '@/components/atoms/TextInput';
+import SelectInput from '@/components/atoms/SelectInput';
 
 interface ClientFormProps {
   id?: string;

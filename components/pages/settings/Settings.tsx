@@ -1,12 +1,12 @@
 'use client';
 
-import DynamicTabs from '@/components/ui/navigation/Tabs';
-import Text from '@/components/ui/typography/Text';
+import Text from '@/components/atoms/Text';
 import PersonIcon from '@mui/icons-material/Person';
 import LockIcon from '@mui/icons-material/Lock';
 import ProfilePhotoUploader from './ProfilePhotoUploader';
 import ProfileForm from './ProfileForm';
 import ChangePasswordForm from './ChangePasswordForm';
+import DynamicTabs from '@/components/molecules/Tabs';
 
 const Settings = () => {
   return (

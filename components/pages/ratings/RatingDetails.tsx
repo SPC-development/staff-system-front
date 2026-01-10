@@ -1,14 +1,13 @@
 'use client';
 
 import { Avatar } from '@mui/material';
-import PageHeader from '@/components/ui/navigation/PageHeader';
+import PageHeader from '@/components/organisms/PageHeader';
 import { useEffect, useState } from 'react';
 import { PROJECTS } from '@/mock/Projects';
 import { EMPLOYEES } from '@/mock/Employees';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import { RATINGS } from '@/mock/Ratings';
 import { generateUrl, PATHS } from '@/utils/router.helper';
-import Text from '@/components/ui/typography/Text';
 import Link from 'next/link';
 import Loader from '@/app/loader';
 import RatingForm from './RatingForm';
@@ -16,6 +15,7 @@ import TasksList from './TasksList';
 import { IRating } from '@/interfaces/Rating';
 import { IProject } from '@/interfaces/Project';
 import { EnumEmployeeType, IEmployee } from '@/interfaces/Employee';
+import Text from '@/components/atoms/Text';
 
 interface RatingFormProps {
   mode: 'create' | 'edit';

@@ -1,7 +1,10 @@
 import React from 'react';
 import { useForm } from 'react-hook-form';
-import { TextInput, FormRow, Label, PhoneInput } from '@/components/ui/forms';
-import Button from '@/components/ui/buttons/Button';
+import Button from '@/components/atoms/Button';
+import FormRow from '@/components/atoms/FormRow';
+import Label from '@/components/atoms/Lable';
+import TextInput from '@/components/atoms/TextInput';
+import PhoneInput from '@/components/atoms/PhoneInput';
 
 const ProfileForm = () => {
   const { register, handleSubmit } = useForm();

@@ -2,14 +2,16 @@
 
 import React from 'react';
 import fpass from '@/public/images/password/fpass.svg';
-import { H1 } from '@/components/ui/typography/Heading';
-import Text from '@/components/ui/typography/Text';
+import { H1 } from '@/components/atoms/Heading';
+import Text from '@/components/atoms/Text';
 import Image from 'next/image';
 import Link from 'next/link';
-import Button from '@/components/ui/buttons/Button';
-import { Label, TextInput, FormRow } from '@/components/ui/forms';
+import Button from '@/components/atoms/Button';
 import { PATHS } from '@/utils/router.helper';
 import { useForgetPassword } from '@/hooks/useForgetPassword';
+import FormRow from '@/components/atoms/FormRow';
+import Label from '@/components/atoms/Lable';
+import TextInput from '@/components/atoms/TextInput';
 
 const ForgetPassword = () => {
   const { email, setEmail, handleSubmit, isLoading, error } = useForgetPassword();

@@ -1,15 +1,15 @@
 'use client';
 
 import React, { ReactNode } from 'react';
-import PageHeader from '@/components/ui/navigation/PageHeader';
-import Badge from '@/components/ui/display/Badge';
-import ProgressBar from '@/components/ui/display/ProgressBar';
-import DynamicTabs from '@/components/ui/navigation/Tabs';
-import { H1 } from '@/components/ui/typography/Heading';
+import PageHeader from '@/components/organisms/PageHeader';
+import Badge from '@/components/atoms/Badge';
+import ProgressBar from '@/components/molecules/ProgressBar';
+import { H1 } from '@/components/atoms/Heading';
 import { STATUS_PROGRESS_COLORS, STATUS_PROJECT_COLORS } from '@/utils/constants';
-import Text from '@/components/ui/typography/Text';
-import TaskCard from '@/components/ui/display/TaskCard';
+import Text from '@/components/atoms/Text';
+import TaskCard from '@/components/organisms/TaskCard';
 import { PROJECTS } from '@/mock/Projects';
+import DynamicTabs from '@/components/molecules/Tabs';
 
 interface IProjectDetailsProps {
   id: string;

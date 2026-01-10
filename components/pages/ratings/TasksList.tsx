@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import Table from '@/components/ui/display/Table';
+import Table from '@/components/organisms/Table';
 import { TASKS } from '@/mock/Tasks';
 import { ITask } from '@/interfaces/Task';
 

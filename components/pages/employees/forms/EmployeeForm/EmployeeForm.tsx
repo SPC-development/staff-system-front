@@ -1,10 +1,11 @@
 'use client';
 
 import React, { useState, useEffect, ChangeEvent } from 'react';
-import { TextInput, PhoneInput } from '@/components/ui/forms';
-import FormRow from '@/components/ui/forms/containers/FormRow';
-import Button from '@/components/ui/buttons/Button';
+import FormRow from '@/components/atoms/FormRow';
+import Button from '@/components/atoms/Button';
 import { EmployeeFormProps, EmployeeFormData, defaultEmployeeFormData, EmploymentStatusOption } from './types';
+import TextInput from '@/components/atoms/TextInput';
+import PhoneInput from '@/components/atoms/PhoneInput';
 
 // Define employment status options locally since they might not be in types.ts
 const employmentStatusOptions: EmploymentStatusOption[] = [

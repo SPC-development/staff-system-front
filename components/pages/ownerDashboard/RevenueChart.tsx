@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import Text from '@/components/ui/typography/Text';
+import Text from '@/components/atoms/Text';
 import ModernBarChart from '@/components/pages/dashboard/ModernBarChart';
 
 export default function RevenueChart() {

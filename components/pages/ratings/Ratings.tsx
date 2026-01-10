@@ -1,11 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import PageHeader from '@/components/ui/navigation/PageHeader';
-import Text from '@/components/ui/typography/Text';
-import Rating from '@/components/ui/display/Rating';
-import { H3 } from '@/components/ui/typography/Heading';
-import Accordion from '@/components/ui/display/Accordion';
+import PageHeader from '@/components/organisms/PageHeader';
+import Text from '@/components/atoms/Text';
+import Rating from '@/components/atoms/Rating';
+import { H3 } from '@/components/atoms/Heading';
 import { PROJECTS } from '@/mock/Projects';
 import { getEmployees } from '@/utils/project.helpers';
 import { RATINGS } from '@/mock/Ratings';
@@ -13,6 +12,7 @@ import RatingItem from './RatingItem';
 import { IRating } from '@/interfaces/Rating';
 import { IProject } from '@/interfaces/Project';
 import { IEmployee } from '@/interfaces/Employee';
+import Accordion from '@/components/organisms/Accordion';
 
 const Ratings = () => {
   const [ownerRating] = useState(4.5);

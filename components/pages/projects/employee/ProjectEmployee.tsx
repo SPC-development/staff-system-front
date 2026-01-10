@@ -1,15 +1,15 @@
 'use client';
 
 import React from 'react';
-import PageHeader from '@/components/ui/navigation/PageHeader';
+import PageHeader from '@/components/organisms/PageHeader';
 import Link from 'next/link';
 
-import ProgressBar from '@/components/ui/display/ProgressBar';
-import Card from '@/components/ui/display/Card';
-import { H3 } from '@/components/ui/typography/Heading';
-import Text from '@/components/ui/typography/Text';
-import DateRange from '@/components/ui/display/DateRange';
-import CardUser from '@/components/ui/display/CardUser';
+import ProgressBar from '@/components/molecules/ProgressBar';
+import Card from '@/components/atoms/Card';
+import { H3 } from '@/components/atoms/Heading';
+import Text from '@/components/atoms/Text';
+import DateRange from '@/components/molecules/DateRange';
+import CardUser from '@/components/organisms/CardUser';
 import { STATUS_PROJECT_COLORS } from '@/utils/constants';
 import useProjectEmployee from '@/hooks/useProjectEmployee';
 

@@ -2,12 +2,12 @@
 
 import { useRouter } from 'next/navigation';
 import React from 'react';
-import PageHeader from '@/components/ui/navigation/PageHeader';
-import CardMd from '@/components/ui/display/CardMd';
+import PageHeader from '@/components/organisms/PageHeader';
+import CardMd from '@/components/molecules/CardMd';
 import { STATUS_PROGRESS_COLORS } from '@/utils/constants';
-import { H2 } from '@/components/ui/typography/Heading';
-import ProjectCard from '@/components/ui/display/ProjectCard';
-import ProgressBar from '@/components/ui/display/ProgressBar';
+import { H2 } from '@/components/atoms/Heading';
+import ProjectCard from '@/components/organisms/ProjectCard';
+import ProgressBar from '@/components/molecules/ProgressBar';
 import Link from 'next/link';
 import { PROJECTS } from '@/mock/Projects';
 import { getEmployees } from '@/utils/project.helpers';

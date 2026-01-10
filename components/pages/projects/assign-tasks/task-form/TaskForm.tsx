@@ -1,11 +1,11 @@
 'use client';
 
 import React from 'react';
-import { TextInput } from '@/components/ui/forms';
-import { Label } from '@/components/ui/forms';
-import PageHeader from '@/components/ui/navigation/PageHeader';
+import PageHeader from '@/components/organisms/PageHeader';
 import { Colors } from '@/utils/types';
 import { useTaskForm } from '@/hooks/useTaskForm';
+import Label from '@/components/atoms/Lable';
+import TextInput from '@/components/atoms/TextInput';
 
 const TaskForm: React.FC = () => {
   const {

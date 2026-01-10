@@ -1,13 +1,14 @@
 'use client';
 import React from 'react';
-import { H1 } from '@/components/ui/typography/Heading';
-import FormRow from '@/components/ui/forms/containers/FormRow';
-import FormLabel from '@/components/ui/forms/Label';
-import { SelectInput, TextInput } from '@/components/ui/forms';
-import { Divider } from '@/components/ui/typography/Divider';
-import Text from '@/components/ui/typography/Text';
-import Button from '@/components/ui/buttons/Button';
+import { H1 } from '@/components/atoms/Heading';
+import FormRow from '@/components/atoms/FormRow';
+import FormLabel from '@/components/atoms/Lable';
+import { Divider } from '@/components/atoms/Divider';
+import Text from '@/components/atoms/Text';
+import Button from '@/components/atoms/Button';
 import useEstimate from '@/hooks/useEstimate';
+import SelectInput from '@/components/atoms/SelectInput';
+import TextInput from '@/components/atoms/TextInput';
 
 const EstimateForm = () => {
   const {

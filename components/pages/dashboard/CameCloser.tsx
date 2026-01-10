@@ -1,8 +1,8 @@
 import React from 'react';
 import { PROJECTS } from '@/mock/Projects';
-import ProjectCard from '@/components/ui/display/ProjectCard';
+import ProjectCard from '@/components/organisms/ProjectCard';
 import { STATUS_PROGRESS_COLORS } from '@/utils/constants';
-import ProgressBar from '@/components/ui/display/ProgressBar';
+import ProgressBar from '@/components/molecules/ProgressBar';
 import { getEmployees } from '@/utils/project.helpers';
 import Link from 'next/link';
 import { generateUrl, PATHS } from '@/utils/router.helper';

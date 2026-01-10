@@ -1,7 +1,7 @@
 import React from 'react';
-import PageHeader from '@/components/ui/navigation/PageHeader';
+import PageHeader from '@/components/organisms/PageHeader';
 import UserTasks from '@/components/pages/projects/assign-tasks/UserTasks';
-import { H3 } from '@/components/ui/typography/Heading';
+import { H3 } from '@/components/atoms/Heading';
 
 const AssignTask = () => {
   return (

@@ -2,20 +2,20 @@
 
 import { useState } from 'react';
 import { SelectChangeEvent } from '@mui/material';
-import Text from '@/components/ui/typography/Text';
-import Label from '@/components/ui/forms/Label';
-import SelectInput from '@/components/ui/forms/inputs/SelectInput';
-import TextareaInput from '@/components/ui/forms/inputs/TextareaInput';
-import FileInput from '@/components/ui/forms/inputs/FileInput';
-import Button from '@/components/ui/buttons/Button';
+import Text from '@/components/atoms/Text';
+import Label from '@/components/atoms/Lable';
+import SelectInput from '@/components/atoms/SelectInput';
+import TextareaInput from '@/components/atoms/TextareaInput';
+import FileInput from '@/components/atoms/FileInput';
+import Button from '@/components/atoms/Button';
 import { PROJECTS } from '@/mock/Projects';
 import { EMPLOYEES } from '@/mock/Employees';
-import { FormRow } from '@/components/ui/forms';
 import Image from 'next/image';
-import ButtonGroup from '@/components/ui/buttons/ButtonGroup';
-import SendModel from '@/components/common/SendModel';
+import ButtonGroup from '@/components/molecules/ButtonGroup';
+import SendModel from '@/components/organisms/SendModel';
 import { IProject } from '@/interfaces/Project';
 import { IEmployee } from '@/interfaces/Employee';
+import FormRow from '@/components/atoms/FormRow';
 
 const FollowUpForm = () => {
   const [isOpenModel, setIsOpenModal] = useState<boolean>(false);

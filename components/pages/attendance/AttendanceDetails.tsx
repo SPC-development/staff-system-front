@@ -1,11 +1,11 @@
 'use client';
 
 import React, { useState } from 'react';
-import PageHeader from '@/components/ui/navigation/PageHeader';
+import PageHeader from '@/components/organisms/PageHeader';
 import { Avatar } from '@mui/material';
-import { MonthlyNav } from '@/components/ui/navigation/MonthlyNav';
+import { MonthlyNav } from '@/components/organisms/MonthlyNav';
 import { Moment } from 'moment';
-import Card from '@/components/ui/display/Card';
+import Card from '@/components/atoms/Card';
 import { ATTENDANCE } from '@/mock/AttendanceData';
 import { IAttendance } from '@/interfaces/Attendance';
 

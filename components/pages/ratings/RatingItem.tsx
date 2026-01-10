@@ -1,11 +1,11 @@
 'use client';
-import Card from '@/components/ui/display/Card';
+import Card from '@/components/atoms/Card';
 import { Avatar, Rating } from '@mui/material';
 import { ArrowForwardIos } from '@mui/icons-material';
 import BorderColorTwoToneIcon from '@mui/icons-material/BorderColorTwoTone';
-import IconButton from '@/components/ui/buttons/IconButton';
+import IconButton from '@/components/molecules/IconButton';
 import { countTasksByEmployee } from '@/utils/project.helpers';
-import Text from '@/components/ui/typography/Text';
+import Text from '@/components/atoms/Text';
 import Link from 'next/link';
 import { generateUrl, PATHS } from '@/utils/router.helper';
 import { IRating } from '@/interfaces/Rating';

@@ -5,12 +5,14 @@ import React from 'react';
 import rpass from '@/public/images/password/rpass.svg';
 import Image from 'next/image';
 import Link from 'next/link';
-import { H1 } from '@/components/ui/typography/Heading';
-import Text from '@/components/ui/typography/Text';
-import Button from '@/components/ui/buttons/Button';
-import { FormRow, Label, TextInput } from '@/components/ui/forms';
+import { H1 } from '@/components/atoms/Heading';
+import Text from '@/components/atoms/Text';
+import Button from '@/components/atoms/Button';
 import { PATHS } from '@/utils/router.helper';
 import { useResetPassword } from '@/hooks/useResetPassword';
+import FormRow from '@/components/atoms/FormRow';
+import Label from '@/components/atoms/Lable';
+import TextInput from '@/components/atoms/TextInput';
 
 const ResetPassword = () => {
   const { formData, setFormData, handleSubmit, isLoading, error } = useResetPassword();

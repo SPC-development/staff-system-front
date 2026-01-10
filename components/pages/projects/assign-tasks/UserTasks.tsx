@@ -1,12 +1,12 @@
 'use client';
 import React, { useMemo } from 'react';
-import IconButton from '@/components/ui/buttons/IconButton';
+import IconButton from '@/components/molecules/IconButton';
 import AddIcon from '@mui/icons-material/Add';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
-import CardUser from '@/components/ui/display/CardUser';
-import Card from '@/components/ui/display/Card';
-import Table from '@/components/ui/display/Table';
+import CardUser from '@/components/organisms/CardUser';
+import Card from '@/components/atoms/Card';
+import Table from '@/components/organisms/Table';
 import { TASKS } from '@/mock/Tasks';
 import { ITask } from '@/interfaces/Task';
 

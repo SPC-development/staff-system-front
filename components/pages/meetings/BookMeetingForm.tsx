@@ -1,10 +1,10 @@
 'use client';
 import React from 'react';
 import { useForm, Controller } from 'react-hook-form';
-import SelectInput from '@/components/ui/forms/inputs/SelectInput';
-import TextInput from '@/components/ui/forms/inputs/TextInput';
-import Button from '@/components/ui/buttons/Button';
-import Label from '@/components/ui/forms/Label';
+import SelectInput from '@/components/atoms/SelectInput';
+import TextInput from '@/components/atoms/TextInput';
+import Button from '@/components/atoms/Button';
+import Label from '@/components/atoms/Lable';
 
 const BookMeetingForm = () => {
   const { control, handleSubmit } = useForm({

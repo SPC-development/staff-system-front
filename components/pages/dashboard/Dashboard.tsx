@@ -3,7 +3,7 @@ import CameCloser from './CameCloser';
 import WorkIntegrations from './WorkIntegrations';
 import MeetingReminder from './MeetingReminder';
 import ModernBarChart from './ModernBarChart';
-import Card from '@/components/ui/display/Card';
+import Card from '@/components/atoms/Card';
 const Dashboard = () => {
   return (
     <div className="w-full flex flex-col lg:flex-row gap-4 sm:gap-7">

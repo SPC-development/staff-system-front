@@ -2,8 +2,8 @@ import React from 'react';
 import MeetingDetails from './MeetingDetails';
 import MeetingReminderHeading from './MeetingReminderHeading';
 import AddIcon from '@mui/icons-material/Add';
-import Card from '@/components/ui/display/Card';
-import IconButton from '@/components/ui/buttons/IconButton';
+import Card from '@/components/atoms/Card';
+import IconButton from '@/components/molecules/IconButton';
 import { MEETINGS } from '@/mock/MeetingsData';
 
 const MeetingReminder = () => {

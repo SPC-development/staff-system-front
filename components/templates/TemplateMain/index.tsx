@@ -1,7 +1,7 @@
 'use client';
 import React, { ReactNode, useState } from 'react';
-import SideBar from '@/components/ui/navigation/Sidebar';
-import Navbar from '@/components/ui/navigation/Navbar';
+import SideBar from '@/components/organisms/Sidebar';
+import Navbar from '@/components/organisms/Navbar';
 import { usePathname } from 'next/navigation';
 import { isAuthPath } from '@/utils/router.helper';
 

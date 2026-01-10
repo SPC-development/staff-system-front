@@ -1,7 +1,7 @@
 'use client';
-import NotificationCard from '@/components/ui/display/NotificationCard';
-import PageHeader from '@/components/ui/navigation/PageHeader';
-import DynamicTabs from '@/components/ui/navigation/Tabs';
+import DynamicTabs from '@/components/molecules/Tabs';
+import NotificationCard from '@/components/organisms/NotificationCard';
+import PageHeader from '@/components/organisms/PageHeader';
 import { NOTIFICATIONS } from '@/mock/Notifications';
 import React from 'react';
 

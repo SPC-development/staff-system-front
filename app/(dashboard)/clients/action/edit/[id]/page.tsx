@@ -1,5 +1,5 @@
 import ClientForm from '@/components/pages/clients/ClientForm';
-import PageHeader from '@/components/ui/navigation/PageHeader';
+import PageHeader from '@/components/organisms/PageHeader';
 
 const ClientEditPage = async ({ params }: { params: Promise<{ id: string }> }) => {
   const { id } = await params;

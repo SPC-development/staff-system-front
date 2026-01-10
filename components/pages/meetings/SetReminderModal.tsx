@@ -1,9 +1,9 @@
 'use client';
 import React, { useState } from 'react';
 import { Dialog, DialogContent, DialogActions } from '@mui/material';
-import SelectInput from '@/components/ui/forms/inputs/SelectInput';
-import Button from '@/components/ui/buttons/Button';
-import Label from '@/components/ui/forms/Label';
+import SelectInput from '@/components/atoms/SelectInput';
+import Button from '@/components/atoms/Button';
+import Label from '@/components/atoms/Lable';
 
 interface SetReminderModalProps {
   open: boolean;

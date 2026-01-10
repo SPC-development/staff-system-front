@@ -1,15 +1,14 @@
 'use client';
-
-import DynamicTabs from '@/components/ui/navigation/Tabs';
 // import ProfileSection from '../../components/pages/settings/profile';
 // import SecuritySection from '../../components/pages/settings/security';
-import { H5 } from '@/components/ui/typography/Heading';
+import { H5 } from '@/components/atoms/Heading';
 
-import Text from '@/components/ui/typography/Text';
+import Text from '@/components/atoms/Text';
 import Image from 'next/image';
 import PersonIcon from '@mui/icons-material/Person';
 import Lock from '@mui/icons-material/Lock';
 import ChangePasswordForm from '@/components/pages/settings/ChangePasswordForm';
+import DynamicTabs from '@/components/molecules/Tabs';
 
 export default function ProfileSettings() {
   return (

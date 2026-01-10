@@ -7,12 +7,14 @@ import mouse2 from '@/public/images/login/mouse2.svg';
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { H1 } from '@/components/ui/typography/Heading';
-import Text from '@/components/ui/typography/Text';
-import Button from '@/components/ui/buttons/Button';
-import { FormRow, Label, TextInput } from '@/components/ui/forms';
+import { H1 } from '@/components/atoms/Heading';
+import Text from '@/components/atoms/Text';
+import Button from '@/components/atoms/Button';
 import { PATHS } from '@/utils/router.helper';
 import { useSignup } from '@/hooks/useSignup';
+import FormRow from '@/components/atoms/FormRow';
+import TextInput from '@/components/atoms/TextInput';
+import Label from '@/components/atoms/Lable';
 const Signup = () => {
   const { formData, handleChange, handleSubmit, isLoading, error } = useSignup();
 

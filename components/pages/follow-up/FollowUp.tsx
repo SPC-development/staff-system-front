@@ -1,4 +1,4 @@
-import PageHeader from '@/components/ui/navigation/PageHeader';
+import PageHeader from '@/components/organisms/PageHeader';
 import FollowUpForm from './FollowUpForm';
 
 const FollowUp = () => {

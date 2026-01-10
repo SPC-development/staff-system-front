@@ -2,9 +2,11 @@
 
 import { SelectChangeEvent } from '@mui/material';
 import { FormEventHandler, useState } from 'react';
-import { FormRow, Label, SelectInput } from '@/components/ui/forms';
-import Rating from '@/components/ui/display/Rating';
-import Button from '@/components/ui/buttons/Button';
+import Rating from '@/components/atoms/Rating';
+import Button from '@/components/atoms/Button';
+import FormRow from '@/components/atoms/FormRow';
+import Label from '@/components/atoms/Lable';
+import SelectInput from '@/components/atoms/SelectInput';
 
 interface RatingFormProps {
   defaultValue: number;

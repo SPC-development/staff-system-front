@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import PhotoCameraIcon from '@mui/icons-material/PhotoCamera';
-import { FileInput } from '@/components/ui/forms';
 import Image from 'next/image';
+import FileInput from '@/components/atoms/FileInput';
 
 const ProfilePhotoUploader = () => {
   const [photo, setPhoto] = useState<File | null>(null);

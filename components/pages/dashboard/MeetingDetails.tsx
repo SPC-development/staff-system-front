@@ -1,7 +1,7 @@
 import React from 'react';
 import CalendarTodayOutlinedIcon from '@mui/icons-material/CalendarTodayOutlined';
 import { Colors } from '@/utils/types';
-import { Divider } from '@/components/ui/typography/Divider';
+import { Divider } from '@/components/atoms/Divider';
 
 type MeetingReminderProps = {
   title: string;

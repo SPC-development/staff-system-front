@@ -1,8 +1,10 @@
 import React from 'react';
 import { useForm } from 'react-hook-form';
-import { TextInput, FormRow, Label } from '@/components/ui/forms';
-import Button from '@/components/ui/buttons/Button';
-import { Divider } from '@/components/ui/typography/Divider';
+import Button from '@/components/atoms/Button';
+import { Divider } from '@/components/atoms/Divider';
+import FormRow from '@/components/atoms/FormRow';
+import Label from '@/components/atoms/Lable';
+import TextInput from '@/components/atoms/TextInput';
 
 const ChangePasswordForm = () => {
   const { register, handleSubmit } = useForm();

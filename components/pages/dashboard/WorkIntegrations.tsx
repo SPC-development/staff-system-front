@@ -3,8 +3,8 @@ import FigmaImage from '@/public/images/dashboard/figma.png';
 import GitImage from '@/public/images/dashboard/git.png';
 import GithubImage from '@/public/images/dashboard/github.png';
 import WorkIntegrationsItem from './WorkIntegrationsItem';
-import Card from '@/components/ui/display/Card';
-import { H3 } from '@/components/ui/typography/Heading';
+import Card from '@/components/atoms/Card';
+import { H3 } from '@/components/atoms/Heading';
 const WorkIntegrations = () => {
   return (
     <Card variant="dark" className="h-full">

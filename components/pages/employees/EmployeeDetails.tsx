@@ -4,8 +4,8 @@
 
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import Card from '@/components/ui/display/Card';
-import PageHeader from '@/components/ui/navigation/PageHeader';
+import Card from '@/components/atoms/Card';
+import PageHeader from '@/components/organisms/PageHeader';
 import { EmployeeForm } from './forms/EmployeeForm/EmployeeForm';
 import { EMPLOYEES } from '@/mock/Employees';
 import { IEmployee } from '@/interfaces/Employee';
