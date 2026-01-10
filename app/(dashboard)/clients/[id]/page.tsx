@@ -1,4 +1,4 @@
-import ClientProfile from '@/components/pages/clients/ClientProfile';
+import ClientProfile from '@/components/pages/Clients/ClientProfile';
 import { use } from 'react';
 
 const Page = ({ params }: { params: Promise<{ id: string }> }) => {

@@ -1,4 +1,4 @@
-import FollowUp from '@/components/pages/follow-up/FollowUp';
+import FollowUp from '@/components/pages/FollowUp';
 import React from 'react';
 
 export default function FollowUpPage() {

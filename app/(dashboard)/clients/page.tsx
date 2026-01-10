@@ -1,4 +1,4 @@
-import Clients from '@/components/pages/clients/Clients';
+import Clients from '@/components/pages/Clients';
 
 const page = () => <Clients />;
 

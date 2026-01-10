@@ -1,4 +1,4 @@
-import ClientForm from '@/components/pages/clients/ClientForm';
+import ClientForm from '@/components/pages/Clients/ClientForm';
 import PageHeader from '@/components/organisms/PageHeader';
 import React from 'react';
 

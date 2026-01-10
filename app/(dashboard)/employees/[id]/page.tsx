@@ -1,7 +1,7 @@
 'use client';
 
 import { useParams } from 'next/navigation';
-import EmployeeDetails from '@/components/pages/employees/EmployeeDetails';
+import EmployeeDetails from '@/components/pages/Employee/EmployeeDetails';
 
 export default function EmployeeDetailPage() {
   const params = useParams();

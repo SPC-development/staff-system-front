@@ -1,5 +1,5 @@
 'use client';
-import Meetings from '@/components/pages/meetings/Meetings';
+import Meetings from '@/components/pages/Meetings';
 
 const page = () => <Meetings />;
 

@@ -1,4 +1,4 @@
-import Attendance from '@/components/pages/attendance/Attendance';
+import Attendance from '@/components/pages/Attendance';
 import React from 'react';
 
 const AttendancePage = () => <Attendance />;
