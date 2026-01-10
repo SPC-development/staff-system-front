@@ -1,6 +1,6 @@
-import Dashboard from '@/components/pages/dashboard/Dashboard';
+import TemplateHome from '@/components/templates/TemplateHome';
 import React from 'react';
 
-const HomePage = () => <Dashboard />;
+const HomePage = () => <TemplateHome />;
 
 export default HomePage;

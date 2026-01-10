@@ -1,29 +1,8 @@
-'use client';
-import React, { ReactNode, useState } from 'react';
-import SideBar from '@/components/ui/navigation/Sidebar';
-import Navbar from '@/components/ui/navigation/Navbar';
-import { usePathname } from 'next/navigation';
-import { isAuthPath } from '@/utils/router.helper';
+import Dashboard from '@/components/pages/dashboard/Dashboard';
+import React from 'react';
 
-export default function TemplateHome({ children }: Readonly<{ children: ReactNode }>) {
-  const pathname = usePathname();
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+const TemplateHome = () => {
+  return <Dashboard />;
+};
 
-  if (isAuthPath(pathname)) {
-    return <>{children}</>;
-  }
-
-  return (
-    <div className="flex min-h-screen bg-secondary-light">
-      {/* Sidebar */}
-      <aside>
-        <SideBar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-      </aside>
-      {/* Main content */}
-      <main className="flex-1 px-4 sm:px-6 lg:px-gap-17 pt-4 sm:pt-gap-13 pb-10 sm:pb-gap-72 w-full min-h-screen">
-        <Navbar onMenuClick={() => setSidebarOpen(true)} />
-        <div className="bg-white-default rounded-xl mt-4 sm:mt-7 px-4 pt-8 sm:px-8 pb-10 sm:pb-20">{children}</div>
-      </main>
-    </div>
-  );
-}
+export default TemplateHome;
