@@ -40,6 +40,7 @@ const FollowUpForm = () => {
   };
 
   const handleFileChange = (file: File) => {
+    console.log('File is, ', file);
     setAttachment(file);
   };
 

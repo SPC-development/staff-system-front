@@ -1,4 +1,4 @@
-import Employees from '@/components/pages/Employee/Employees';
+import Employees from '@/components/pages/EmployeesPage';
 import React from 'react';
 
 const EmplyeesPage = () => <Employees />;

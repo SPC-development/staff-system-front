@@ -1,6 +1,6 @@
-import AttendanceDetails from '@/components/pages/Attendance/AttendanceDetails';
+import AttendanceDetailsPage from '@/components/pages/AttendancePage/AttendanceDetailsPage';
 import React from 'react';
 
-const AttendanceDetailsPage = () => <AttendanceDetails />;
+const AttendanceDetails = () => <AttendanceDetailsPage />;
 
-export default AttendanceDetailsPage;
+export default AttendanceDetails;

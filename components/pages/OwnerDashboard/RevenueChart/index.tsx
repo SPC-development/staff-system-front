@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Text from '@/components/atoms/Text';
-import ModernBarChart from '@/components/pages/Dashboard/ModernBarChart';
+import ModernBarChart from '@/components/pages/DashboardPage/ModernBarChart';
 
 export default function RevenueChart() {
   return (

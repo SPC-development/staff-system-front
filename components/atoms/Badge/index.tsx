@@ -1,4 +1,3 @@
-'use client';
 import { Colors, Variants } from '@/utils/types';
 import React from 'react';
 

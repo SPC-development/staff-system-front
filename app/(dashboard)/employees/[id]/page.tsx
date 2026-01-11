@@ -1,11 +1,7 @@
-'use client';
+import EmployeeDetails from '@/components/pages/EmployeesPage/EmployeeDetails';
 
-import { useParams } from 'next/navigation';
-import EmployeeDetails from '@/components/pages/Employee/EmployeeDetails';
+export default async function EmployeeDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
 
-export default function EmployeeDetailPage() {
-  const params = useParams();
-  const employeeId = params.id as string;
-
-  return <EmployeeDetails employeeId={employeeId} />;
+  return <EmployeeDetails employeeId={id} />;
 }

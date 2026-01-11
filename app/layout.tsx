@@ -1,8 +1,8 @@
+import LayoutTemplate from '@/components/templates/LayoutTemplate';
 import './globals.css';
 import type { Metadata } from 'next';
 import React, { ReactNode } from 'react';
-import TemplateLayout from '@/components/templates/TemplateLayout';
-import TemplateMain from '@/components/templates/TemplateMain';
+import DashboardTemplate from '@/components/templates/DashboardTemplate';
 
 export const metadata: Metadata = {
   title: 'SPC',
@@ -13,9 +13,9 @@ const RootLayout = async ({ children }: Readonly<{ children: ReactNode }>) => {
   return (
     <html lang="en">
       <body className={`antialiased`}>
-        <TemplateLayout>
-          <TemplateMain>{children}</TemplateMain>
-        </TemplateLayout>
+        <LayoutTemplate>
+          <DashboardTemplate>{children}</DashboardTemplate>
+        </LayoutTemplate>
       </body>
     </html>
   );

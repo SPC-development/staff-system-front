@@ -1,5 +1,5 @@
-import Clients from '@/components/pages/Clients';
+import ClientsPage from '@/components/pages/ClientsPage';
 
-const page = () => <Clients />;
+const Clients = () => <ClientsPage />;
 
-export default page;
+export default Clients;

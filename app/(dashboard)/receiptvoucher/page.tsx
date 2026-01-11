@@ -1,4 +1,4 @@
-import ReceiptVoucher from '@/components/pages/receiptVoucher/ReceiptVoucher';
+import ReceiptVoucher from '@/components/pages/ReceiptVoucherPage';
 
 const page = () => <ReceiptVoucher />;
 

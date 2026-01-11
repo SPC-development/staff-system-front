@@ -1,7 +1,7 @@
 import PageHeader from '@/components/organisms/PageHeader';
 import FollowUpForm from './FollowUpForm';
 
-const FollowUp = () => {
+const FollowUpPage = () => {
   return (
     <>
       <PageHeader title="Follow-Up Employees" addBackButton={false} />
@@ -10,4 +10,4 @@ const FollowUp = () => {
   );
 };
 
-export default FollowUp;
+export default FollowUpPage;

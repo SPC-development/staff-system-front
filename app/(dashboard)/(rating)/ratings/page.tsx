@@ -1,6 +1,6 @@
+import RatingsPage from '@/components/pages/RatingsPage';
 import React from 'react';
-import Ratings from '@/components/pages/ratings/Ratings';
 
-const RatingsPage = () => <Ratings />;
+const Ratings = () => <RatingsPage />;
 
-export default RatingsPage;
+export default Ratings;

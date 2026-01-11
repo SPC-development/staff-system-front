@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import { Rating as BaseRating } from '@mui/material';
 

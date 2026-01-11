@@ -1,4 +1,3 @@
-'use client';
 import { Variants } from '@/utils/types';
 import { classNames } from '@/utils/utils';
 import { ReactNode } from 'react';

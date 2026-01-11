@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import { InputTypes } from '@/utils/types';
 import { TextField } from '@mui/material';
@@ -26,7 +24,7 @@ const TextInput: React.FC<InputProps> = ({
   onChange = () => {},
   required = false,
   placeholder = '',
-  variant = 'filled',
+  variant = 'outlined',
   error = false,
   disabled = false,
   className,

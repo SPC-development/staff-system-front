@@ -1,5 +1,3 @@
-'use client';
-
 import { borderWidth, ButtonTypes, Colors, FontWeight, TextSize, Variants } from '@/utils/types';
 import { ReactNode, MouseEvent } from 'react';
 

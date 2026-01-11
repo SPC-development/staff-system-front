@@ -1,5 +1,5 @@
 import React from 'react';
-import Notifications from '@/components/pages/Notifications';
+import Notifications from '@/components/pages/NotificationsPage';
 
 const NotificationsPage = () => <Notifications />;
 

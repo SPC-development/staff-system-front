@@ -1,12 +1,14 @@
-import ClientProfile from '@/components/pages/Clients/ClientProfile';
-import { use } from 'react';
+import ClientProfilePage from '@/components/pages/ClientsPage/ClientProfile';
 
-const Page = ({ params }: { params: Promise<{ id: string }> }) => {
-  const useResolvedParams = use(params);
-  const id = useResolvedParams.id;
+interface IClientDetailsProps {
+  params: Promise<{ id: string }>;
+}
+
+const ClientDetails = async ({ params }: IClientDetailsProps) => {
+  const { id } = await params;
 
   return (
-    <ClientProfile
+    <ClientProfilePage
       id={id}
       onClose={() => {
         window.history.back();
@@ -15,4 +17,4 @@ const Page = ({ params }: { params: Promise<{ id: string }> }) => {
   );
 };
 
-export default Page;
+export default ClientDetails;

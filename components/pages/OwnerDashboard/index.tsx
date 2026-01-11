@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import MeetingReminder from '@/components/pages/Dashboard/MeetingReminder';
+import MeetingReminder from '@/components/pages/DashboardPage/MeetingReminder';
 import BestEmployeesCard from './BestEmployeesCard';
 import CurrentProjectsCard from './CurrentProjectsCard';
 import TotalCountCard from './TotalCountCard';

@@ -1,4 +1,4 @@
-import ProjectForm from '@/components/pages/projects/ProjectForm';
+import ProjectForm from '@/components/pages/ProjectsPage/ProjectForm';
 import React from 'react';
 
 const ProjectCreatePage = () => <ProjectForm />;

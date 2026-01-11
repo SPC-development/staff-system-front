@@ -1,5 +1,5 @@
 import React from 'react';
-import ProjectEmployee from '@/components/pages/projects/employee/ProjectEmployee';
+import ProjectEmployee from '@/components/pages/ProjectsPage/employee/ProjectEmployee';
 
 const ProjectEmployeePage = () => <ProjectEmployee />;
 

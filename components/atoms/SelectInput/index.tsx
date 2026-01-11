@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import { Select, MenuItem, SelectChangeEvent } from '@mui/material';
 

@@ -1,4 +1,4 @@
-import ProjectDetails from '@/components/pages/projects/ProjectDetails';
+import ProjectDetails from '@/components/pages/ProjectsPage/ProjectDetails';
 import React from 'react';
 
 const ProjectDetailsPage = async ({ params }: { params: Promise<{ id: string }> }) => {

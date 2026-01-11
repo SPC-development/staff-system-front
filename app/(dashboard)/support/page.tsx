@@ -1,4 +1,4 @@
-import SupportPage from '../../../components/pages/support/SupportPage';
+import SupportPage from '../../../components/pages/SupportPage';
 
 const page = () => <SupportPage />;
 
