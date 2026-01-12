@@ -1,4 +1,4 @@
-import ContractPage from "@/components/pages/ContractPage";
+import ContractPage from '@/components/pages/ContractPage';
 
 const page = () => <ContractPage />;
 
