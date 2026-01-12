@@ -15,12 +15,13 @@ import { useLogin } from '@/hooks/useLogin';
 import FormRow from '@/components/atoms/FormRow';
 import Label from '@/components/atoms/Lable';
 import TextInput from '@/components/atoms/TextInput';
+import ErrorMessage from '@/components/atoms/ErrorMessage';
 
 const Login = () => {
   const { formData, handleChange, handleSubmit, isLoading, error } = useLogin();
 
   return (
-    <div className="relative w-full mx-auto bg-white-default rounded-3xl p-8 border border-primary-default max-w-md">
+    <div className="relative w-full mx-auto bg-white-default rounded-3xl py-4 px-8 border border-primary-default max-w-md">
       <Text weight="normal" size="lg" className="absolute text-secondary-default top-4 right-5">
         Welcome back
       </Text>
@@ -31,7 +32,7 @@ const Login = () => {
         <H1 className="text-primary-default mb-12">LogIn</H1>
       </div>
 
-      <form className="mt-6 pb-2" onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit}>
         <FormRow className="mt-4 pb-2">
           <Label htmlFor="email">Email</Label>
           <TextInput
@@ -63,7 +64,7 @@ const Login = () => {
           </Link>
         </div>
 
-        {error && <Text className="text-red-500 mt-2">Login failed. Please check your credentials.</Text>}
+        {error && <ErrorMessage>Login failed. Please check your credentials.</ErrorMessage>}
 
         <div className="mt-10 w-full">
           <Button type="submit" width="full" disabled={isLoading}>

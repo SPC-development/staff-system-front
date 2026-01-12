@@ -1,17 +1,21 @@
-import React from 'react';
+// ! ------------------------------------------
+// ? --------------- File Un-used -------------
+// ! ------------------------------------------
 
-interface ContentWrapperProps {
-  children: React.ReactNode;
-  className: string;
-  onClick?: () => void;
-}
+// import React from 'react';
 
-const ContentWrapper: React.FC<ContentWrapperProps> = ({ children, className, onClick }) => {
-  return (
-    <div className={`bg-white-default rounded-xl ${className}`} onClick={onClick}>
-      {children}
-    </div>
-  );
-};
+// interface ContentWrapperProps {
+//   children: React.ReactNode;
+//   className: string;
+//   onClick?: () => void;
+// }
 
-export default ContentWrapper;
+// const ContentWrapper: React.FC<ContentWrapperProps> = ({ children, className, onClick }) => {
+//   return (
+//     <div className={`bg-white-default rounded-xl ${className}`} onClick={onClick}>
+//       {children}
+//     </div>
+//   );
+// };
+
+// export default ContentWrapper;

@@ -12,6 +12,7 @@ import { useForgetPassword } from '@/hooks/useForgetPassword';
 import FormRow from '@/components/atoms/FormRow';
 import Label from '@/components/atoms/Lable';
 import TextInput from '@/components/atoms/TextInput';
+import ErrorMessage from '@/components/atoms/ErrorMessage';
 
 const ForgetPassword = () => {
   const { email, setEmail, handleSubmit, isLoading, error } = useForgetPassword();
@@ -49,7 +50,7 @@ const ForgetPassword = () => {
               required={true}
             />
           </FormRow>
-          {error && <p className="text-red-500">{error}</p>}
+          {error && <ErrorMessage>{error}</ErrorMessage>}
           <div className="mt-10">
             <Button type="submit" width="full" disabled={isLoading}>
               {isLoading ? 'Processing...' : 'SEND CODE'}
