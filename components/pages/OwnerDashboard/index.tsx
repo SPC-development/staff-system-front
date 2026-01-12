@@ -51,7 +51,7 @@ const attendanceData: AttendanceRecord[] = [
   },
 ];
 
-export default function OwnerDashboard() {
+export default function OwnerDashboardPage() {
   return (
     <div className="w-full flex flex-col gap-8 pb-10">
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
