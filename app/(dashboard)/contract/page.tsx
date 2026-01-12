@@ -1,5 +1,5 @@
-import Contract from '@/components/pages/Contract';
+import ContractPage from "@/components/pages/ContractPage";
 
-const page = () => <Contract />;
+const page = () => <ContractPage />;
 
 export default page;
