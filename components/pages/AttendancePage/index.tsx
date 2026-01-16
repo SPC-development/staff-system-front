@@ -6,22 +6,23 @@ import { PATHS } from '@/utils/router.helper';
 import { useState } from 'react';
 import moment from 'moment'; // تأكد إنك مثبت moment: npm install moment
 import { ATTENDANCE } from '@/mock/AttendanceData';
+import { MonthlyNav } from '@/components/organisms/MonthlyNav';
 
 const AttendancePage = () => {
   const [sortAscending, setSortAscending] = useState(false);
 
   // حالة الشهر الحالي - نبدأ من مايو 2024
-  const [currentMonth, setCurrentMonth] = useState(moment('2024-05-01'));
+  // const [currentMonth, setCurrentMonth] = useState<moment.Moment>(moment('2024-05-01'));
 
-  // دالة للذهاب للشهر السابق
-  const goToPreviousMonth = () => {
-    setCurrentMonth((prev) => prev.clone().subtract(1, 'month'));
-  };
+  // // دالة للذهاب للشهر السابق
+  // const goToPreviousMonth = () => {
+  //   setCurrentMonth((prev) => prev.clone().subtract(1, 'month'));
+  // };
 
-  // دالة للذهاب للشهر التالي
-  const goToNextMonth = () => {
-    setCurrentMonth((prev) => prev.clone().add(1, 'month'));
-  };
+  // // دالة للذهاب للشهر التالي
+  // const goToNextMonth = () => {
+  //   setCurrentMonth((prev) => prev.clone().add(1, 'month'));
+  // };
 
   // ترتيب البيانات (نفس اللي قبل)
   const sortedData = [...ATTENDANCE].sort((a, b) => {
@@ -33,14 +34,21 @@ const AttendancePage = () => {
 
   const toggleSort = () => setSortAscending((prev) => !prev);
 
+  const handleOnDateChange = (date: moment.Moment) => {
+    console.log('on handle date change !--!');
+    console.log(date.calendar());
+    console.log(date);
+  };
+
   return (
     <div className="p-4 sm:p-6 lg:p-8 bg-white rounded-lg">
       <h1 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-6">Attendance Report</h1>
 
       {/* Top Bar - التاريخ + زر الترتيب */}
       <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-8">
+        <MonthlyNav onDateChange={handleOnDateChange} />
         {/* Date Selector - شغال دلوقتي */}
-        <div className="flex items-center gap-4">
+        {/* <div className="flex items-center gap-4">
           <button onClick={goToPreviousMonth} className="p-2 hover:bg-gray-100 rounded-lg transition active:scale-95">
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -56,7 +64,7 @@ const AttendancePage = () => {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
           </button>
-        </div>
+        </div> */}
 
         {/* Sort Button */}
         <button

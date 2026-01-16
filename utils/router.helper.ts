@@ -13,7 +13,7 @@ export const PATHS = {
   },
   ATTENDANCE: {
     ROOT: '/attendance',
-    ATTENDANCE_ID: '/attendance/id',
+    ATTENDANCE_ID: '/attendance/[id]',
   },
   PROJECTS: {
     ROOT: '/projects',
