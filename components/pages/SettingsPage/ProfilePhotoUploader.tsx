@@ -31,7 +31,7 @@ const ProfilePhotoUploader = () => {
         )}
 
         {!isHovered && (
-          <div className="absolute bg-primary-default rounded-full w-10 h-10 -bottom-2 -right-2 flex items-center justify-center">
+          <div className="absolute pointer-events-none bg-primary-default rounded-full w-10 h-10 -bottom-2 -right-2 flex items-center justify-center">
             <PhotoCameraIcon fontSize="small" className=" text-white-default" />
           </div>
         )}

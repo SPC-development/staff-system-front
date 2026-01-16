@@ -1,11 +1,13 @@
+import { classNames } from '@/utils/utils';
 import React from 'react';
 
 interface FileInputProps {
   onFileChange: (file: File) => void;
   children: React.ReactNode;
+  className?: string;
 }
 
-const FileInput: React.FC<FileInputProps> = ({ onFileChange, children }) => {
+const FileInput: React.FC<FileInputProps> = ({ onFileChange, children, className }) => {
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
@@ -19,7 +21,7 @@ const FileInput: React.FC<FileInputProps> = ({ onFileChange, children }) => {
   };
 
   return (
-    <div onClick={handleTriggerFileInput}>
+    <div onClick={handleTriggerFileInput} className={classNames(className)}>
       <input id="file-input" type="file" onChange={handleFileChange} style={{ display: 'none' }} />
       {children}
     </div>

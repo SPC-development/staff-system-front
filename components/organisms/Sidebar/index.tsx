@@ -130,7 +130,7 @@ const SideBar = ({ isOpen, onClose }: SideBarProps) => {
         {/* Main links */}
         <div className="pl-6 flex flex-col gap-10 pb-6 mt-6">
           {DATA_LINKS(pathname).map((link) => (
-            <SidebarLinks key={link.title} {...link} />
+            <SidebarLinks key={link.title} onClick={onClose} {...link} />
           ))}
         </div>
 

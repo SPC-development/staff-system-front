@@ -6,11 +6,13 @@ interface ISidebarLinksProps {
   conditionPathName: boolean;
   icon: ReactNode;
   title: string;
+  onClick: () => void;
 }
 
-const SidebarLinks = ({ href, conditionPathName, icon, title }: ISidebarLinksProps) => {
+const SidebarLinks = ({ href, conditionPathName, icon, title, onClick }: ISidebarLinksProps) => {
   return (
     <Link
+      onClick={onClick}
       href={href}
       className={`flex gap-3 items-center w-fit ${conditionPathName ? 'text-primary-default' : 'text-secondary-default'}`}
     >
