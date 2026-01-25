@@ -1,20 +1,25 @@
 export const PATHS = {
-  HOME: {
-    ROOT: '/',
-    NOTIFICATIONS: '/notifications',
-  },
+  HOME: '/',
+  NOTIFICATIONS: '/notifications',
   EMPLOYEES: '/employees',
-  CLIENTS: '/clients',
-  CLIENTSID: '/clients/action/create',
   MEETINGS: '/meetings',
-  ATTENDANCE: '/attendance',
-  ATTENDANCEID: '/attendance/id',
   RECIPTVOUCHER: '/receiptvoucher',
   CONTRACT: '/contract',
+  SETTINGS: '/settings',
+  SUPPORT: '/support',
+  CLIENTS: {
+    ROOT: '/clients',
+    CLIENT_ID: '/clients/action/create',
+  },
+  ATTENDANCE: {
+    ROOT: '/attendance',
+    ATTENDANCE_ID: '/attendance/[id]',
+  },
   PROJECTS: {
     ROOT: '/projects',
     CREATE: '/projects/create',
     DETAILS: '/projects/[id]',
+    PROJECT_ESTIMATE: '/projects/estimate',
   },
   AUTH: {
     LOGIN: '/login',
@@ -29,9 +34,6 @@ export const PATHS = {
     EMPLOYEE_DETAILS: '/ratings/employee/[id]',
     UPDATE: '/ratings/[id]',
   },
-  SETTINGS: '/settings',
-  SUPPORT: '/support',
-  PROJECTESTIMATE: '/projects/estimate',
 };
 
 export function isAuthPath(pathname: string): boolean {

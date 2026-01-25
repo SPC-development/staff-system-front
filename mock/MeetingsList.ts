@@ -1,4 +1,4 @@
-import type { Meeting } from '../components/pages/meetings/MeetingCard';
+import type { Meeting } from '../components/pages/MeetingsPage/MeetingCard';
 
 function pad(n: number) {
   return String(n).padStart(2, '0');

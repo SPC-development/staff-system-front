@@ -1,7 +1,7 @@
-import Project from '@/interfaces/Project';
+import { IProject } from '@/interfaces/Project';
 import moment from 'moment';
 
-export const PROJECTS: Project[] = [
+export const PROJECTS: IProject[] = [
   {
     id: '1',
     deadline: '20 September',
@@ -12,7 +12,11 @@ export const PROJECTS: Project[] = [
       {
         id: '1',
         name: 'Task 1',
-        startDate: moment('2024-01-01'),
+        startDate: moment('2024-01-01').calendar(),
+        status: 'completed',
+        attachments: ['exemple1.png', 'exemple2.png'],
+        notes: 'Nice goob ahmed you start with next task',
+        color: '#7EDAAD',
         employee: {
           id: '1',
           firstname: 'Ellouze',
@@ -24,7 +28,11 @@ export const PROJECTS: Project[] = [
       {
         id: '2',
         name: 'Task 2',
-        startDate: moment('2024-01-01'),
+        startDate: moment('2024-01-01').calendar(),
+        status: 'pending',
+        attachments: ['exemple1.png', 'exemple2.png'],
+        notes: 'Nice goob ahmed you start with next task',
+        color: '#FFCB43',
         employee: {
           id: '1',
           firstname: 'Ellouze',
@@ -36,7 +44,11 @@ export const PROJECTS: Project[] = [
       {
         id: '3',
         name: 'Task 3',
-        startDate: moment('2024-01-01'),
+        startDate: moment('2024-01-01').calendar(),
+        status: 'in_progress',
+        attachments: [],
+        notes: 'Nice goob ahmed you start with next task',
+        color: '#E4797A',
         employee: {
           id: '2',
           firstname: 'Eltawil',
@@ -52,13 +64,33 @@ export const PROJECTS: Project[] = [
     id: '2',
     deadline: '20 September',
     title: 'law website',
-    status: 'in_progress',
+    status: 'pending',
     startDate: '10 May 2024',
     tasks: [
       {
         id: '1',
         name: 'Task 1',
-        startDate: moment('2024-01-01'),
+        status: 'completed',
+        attachments: ['exemple1.png', 'exemple2.png'],
+        notes: 'Nice goob ahmed you start with next task',
+        color: '#E4797A',
+        startDate: moment('2024-01-01').calendar(),
+        employee: {
+          id: '1',
+          firstname: 'Ellouze',
+          lastname: 'Abdellatif',
+          position: 'UiUX Designer',
+          avatar: '/images/users/avatar.jpeg',
+        },
+      },
+      {
+        id: '2',
+        name: 'Task 2',
+        startDate: moment('2024-01-01').calendar(),
+        status: 'pending',
+        attachments: ['exemple1.png', 'exemple2.png'],
+        notes: 'Nice goob ahmed you start with next task',
+        color: '#FFCB43',
         employee: {
           id: '1',
           firstname: 'Ellouze',
@@ -68,7 +100,7 @@ export const PROJECTS: Project[] = [
         },
       },
     ],
-    percentageProgress: 25,
+    percentageProgress: 5,
   },
   {
     id: '3',
@@ -80,7 +112,27 @@ export const PROJECTS: Project[] = [
       {
         id: '1',
         name: 'Task 1',
-        startDate: moment('2024-01-01'),
+        status: 'in_progress',
+        attachments: ['exemple1.png', 'exemple2.png'],
+        notes: 'Nice goob ahmed you start with next task',
+        color: '#FFCB43',
+        startDate: moment('2024-01-01').calendar(),
+        employee: {
+          id: '1',
+          firstname: 'Ellouze',
+          lastname: 'Abdellatif',
+          position: 'UiUX Designer',
+          avatar: '/images/users/avatar.jpeg',
+        },
+      },
+      {
+        id: '2',
+        name: 'Task 2',
+        startDate: moment('2024-01-01').calendar(),
+        status: 'pending',
+        attachments: ['exemple1.png', 'exemple2.png'],
+        notes: 'Nice goob ahmed you start with next task',
+        color: '#E4797A',
         employee: {
           id: '1',
           firstname: 'Ellouze',

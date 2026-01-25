@@ -1,16 +1,18 @@
 'use client';
 
 import React from 'react';
-import { useForgetPassword } from './useForgetPassword';
-
 import fpass from '@/public/images/password/fpass.svg';
-import { H1 } from '@/components/ui/typography/Heading';
-import Text from '@/components/ui/typography/Text';
+import { H1 } from '@/components/atoms/Heading';
+import Text from '@/components/atoms/Text';
 import Image from 'next/image';
 import Link from 'next/link';
-import Button from '@/components/ui/buttons/Button';
-import { Label, TextInput, FormRow } from '@/components/ui/forms';
+import Button from '@/components/atoms/Button';
 import { PATHS } from '@/utils/router.helper';
+import { useForgetPassword } from '@/hooks/useForgetPassword';
+import FormRow from '@/components/atoms/FormRow';
+import Label from '@/components/atoms/Lable';
+import TextInput from '@/components/atoms/TextInput';
+import ErrorMessage from '@/components/atoms/ErrorMessage';
 
 const ForgetPassword = () => {
   const { email, setEmail, handleSubmit, isLoading, error } = useForgetPassword();
@@ -48,7 +50,7 @@ const ForgetPassword = () => {
               required={true}
             />
           </FormRow>
-          {error && <p className="text-red-500">{error}</p>}
+          {error && <ErrorMessage>{error}</ErrorMessage>}
           <div className="mt-10">
             <Button type="submit" width="full" disabled={isLoading}>
               {isLoading ? 'Processing...' : 'SEND CODE'}

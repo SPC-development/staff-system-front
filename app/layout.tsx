@@ -1,11 +1,8 @@
+import LayoutTemplate from '@/components/templates/LayoutTemplate';
+import './globals.css';
 import type { Metadata } from 'next';
 import React, { ReactNode } from 'react';
-import './globals.css';
-import Layout from '@/components/layout/Layout';
-import { AppRouterCacheProvider } from '@mui/material-nextjs/v13-appRouter';
-import { ThemeProvider } from '@mui/material';
-import theme from '@/theme';
-import StoreProvider from './StoreProvider';
+import DashboardTemplate from '@/components/templates/DashboardTemplate';
 
 export const metadata: Metadata = {
   title: 'SPC',
@@ -16,13 +13,9 @@ const RootLayout = async ({ children }: Readonly<{ children: ReactNode }>) => {
   return (
     <html lang="en">
       <body className={`antialiased`}>
-        <AppRouterCacheProvider>
-          <ThemeProvider theme={theme}>
-            <StoreProvider>
-              <Layout>{children}</Layout>
-            </StoreProvider>
-          </ThemeProvider>
-        </AppRouterCacheProvider>
+        <LayoutTemplate>
+          <DashboardTemplate>{children}</DashboardTemplate>
+        </LayoutTemplate>
       </body>
     </html>
   );

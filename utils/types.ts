@@ -1,14 +1,15 @@
 export type Colors =
   | 'primary'
-  | 'white'
   | 'secondary'
   | 'dark'
+  | 'white'
   | 'red'
   | 'blue'
   | 'purple'
   | 'orange'
-  | 'beige'
-  | 'yellow';
+  | 'beige';
+
+export type ColorTypeProject = 'primary' | 'secondary' | 'error' | 'info' | 'success' | 'warning';
 
 export type ColorKey = 'purple' | 'blue' | 'green' | 'orange' | 'red';
 

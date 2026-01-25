@@ -1,23 +1,26 @@
 'use client';
 
 import React from 'react';
-import { useSignup } from './useSignup';
 
 import mouse1 from '@/public/images/login/mouse1.svg';
 import mouse2 from '@/public/images/login/mouse2.svg';
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { H1 } from '@/components/ui/typography/Heading';
-import Text from '@/components/ui/typography/Text';
-import Button from '@/components/ui/buttons/Button';
-import { FormRow, Label, TextInput } from '@/components/ui/forms';
+import { H1 } from '@/components/atoms/Heading';
+import Text from '@/components/atoms/Text';
+import Button from '@/components/atoms/Button';
 import { PATHS } from '@/utils/router.helper';
+import { useSignup } from '@/hooks/useSignup';
+import FormRow from '@/components/atoms/FormRow';
+import TextInput from '@/components/atoms/TextInput';
+import Label from '@/components/atoms/Lable';
+import ErrorMessage from '@/components/atoms/ErrorMessage';
 const Signup = () => {
   const { formData, handleChange, handleSubmit, isLoading, error } = useSignup();
 
   return (
-    <div className="relative w-full mx-auto bg-white-default rounded-3xl p-8 border border-primary-default max-w-md">
+    <div className="relative w-full mt-4 mx-auto bg-white-default rounded-3xl px-8 py-4 border border-primary-default max-w-md">
       <Text weight="normal" size="lg" className="absolute text-secondary-default top-4 right-5">
         Welcome back
       </Text>
@@ -26,7 +29,7 @@ const Signup = () => {
       <Image src={mouse2} width={120} height={100} alt="login Icons" className="absolute -bottom-7 -right-14" />
 
       <div className="text-center">
-        <H1 className="text-primary-default mb-12">Sign Up</H1>
+        <H1 className="text-primary-default ">Sign Up</H1>
       </div>
 
       <form className="flex flex-col" onSubmit={handleSubmit}>
@@ -85,7 +88,7 @@ const Signup = () => {
         <div className="flex gap-6">
           {/* Date of Birth */}
           <div className="flex flex-col flex-1">
-            <label className="block text-2xl font-medium text-secondary-dark">Date OF Birth</label>
+            <label className="text-secondary-dark">Date OF Birth</label>
             <input
               type="date"
               name="birthDate"
@@ -97,7 +100,7 @@ const Signup = () => {
 
           {/* Location */}
           <div className="flex flex-col flex-1 ">
-            <label className="block text-2xl font-medium text-secondary-dark">
+            <label className="text-secondary-dark">
               Location <span className="text-red-light">*</span>
             </label>
             <input
@@ -114,7 +117,7 @@ const Signup = () => {
 
         {/* mobileNumber */}
         <div className="flex flex-col">
-          <label className="block text-2xl font-medium text-secondary-dark">
+          <label className="text-secondary-dark">
             Mobile Number <span className="text-red-light">*</span>
           </label>
           <input
@@ -127,9 +130,7 @@ const Signup = () => {
             className="w-full px-4 py-2 mt-1 rounded-md outline-none bg-secondary-light focus:ring-2 focus:ring-teal-500"
           />
         </div>
-        {error && (
-          <Text className="text-red-500">{(error as any).data?.message || 'Signup failed. Please try again.'}</Text>
-        )}
+        {error && <ErrorMessage>{(error as any).data?.message || 'Signup failed. Please try again.'}</ErrorMessage>}
         {/* { console.log(error)} */}
 
         {/* Sign Up Button */}

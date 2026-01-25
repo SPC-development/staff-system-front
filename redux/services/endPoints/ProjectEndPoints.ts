@@ -1,9 +1,9 @@
 import { backApi } from '@/redux/services/backApi';
-import { Signup } from '@/interfaces/request/auth/Signup';
+import { ISignup } from '@/interfaces/request/auth/Signup';
 
 export const ProjectEndPoints = backApi.injectEndpoints({
   endpoints: (builder) => ({
-    create: builder.mutation<void, Signup>({
+    create: builder.mutation<void, ISignup>({
       query: (projectData) => ({
         url: '/projects',
         method: 'POST',

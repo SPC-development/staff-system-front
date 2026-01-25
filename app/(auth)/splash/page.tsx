@@ -8,7 +8,7 @@ import splashLogo from '@/public/images/splash/splash-logo.svg';
 import logo from '@/public/images/logo.svg';
 import empLogo from '@/public/images/splash/emp-logo.svg';
 import ownerLogo from '@/public/images/splash/owner-logo.svg';
-import { H1, H2 } from '@/components/ui/typography/Heading';
+import { H1, H2 } from '@/components/atoms/Heading';
 
 const SplashScreen: React.FC<{ progress: number; opacity: number }> = ({ progress, opacity }) => (
   <section className="h-screen w-full" style={{ scrollSnapAlign: 'start' }}>

@@ -1,6 +1,7 @@
-import Attendance from '@/interfaces/Attendance';
+import { IAttendance } from "@/interfaces/Attendance";
 
-export const AttendanceData: Attendance[] = [
+
+export const ATTENDANCE: IAttendance[] = [
   {
     id: '1',
     name: 'John Doe',

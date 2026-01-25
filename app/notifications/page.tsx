@@ -1,6 +1,6 @@
+import NotificationsPage from '@/components/pages/NotificationsPage';
 import React from 'react';
-import Notifications from '@/components/pages/notifications/Notifications';
 
-const NotificationsPage = () => <Notifications />;
+const Notifications = () => <NotificationsPage />;
 
-export default NotificationsPage;
+export default Notifications;

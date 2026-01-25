@@ -1,6 +1,6 @@
+import OwnerDashboardPage from '@/components/pages/OwnerDashboardPage';
 import React from 'react';
-import OwnerDashboard from '@/components/pages/ownerDashboard/OwnerDashboard';
 
-const OwnerDashboardPage = () => <OwnerDashboard />;
+const OwnerDashboard = () => <OwnerDashboardPage />;
 
-export default OwnerDashboardPage;
+export default OwnerDashboard;
