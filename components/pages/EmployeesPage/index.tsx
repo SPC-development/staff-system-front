@@ -20,8 +20,8 @@ const EmployeesPage = () => {
     pageIndex: 0,
     pageSize: PAGE_SIZE,
   });
-  const [nameFilter, setNameFilter] = useState('');
-  const [isMobile, setIsMobile] = useState(false);
+  const [nameFilter, setNameFilter] = useState<string>('');
+  const [isMobile, setIsMobile] = useState<boolean>(false);
 
   useEffect(() => {
     const checkIfMobile = () => setIsMobile(window.innerWidth < 768);
