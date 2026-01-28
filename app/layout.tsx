@@ -3,6 +3,7 @@ import './globals.css';
 import type { Metadata } from 'next';
 import React, { ReactNode } from 'react';
 import DashboardTemplate from '@/components/templates/DashboardTemplate';
+import { AuthProvider } from '@/context/AuthContext';
 
 export const metadata: Metadata = {
   title: 'SPC',
@@ -13,9 +14,11 @@ const RootLayout = async ({ children }: Readonly<{ children: ReactNode }>) => {
   return (
     <html lang="en">
       <body className={`antialiased`}>
-        <LayoutTemplate>
-          <DashboardTemplate>{children}</DashboardTemplate>
-        </LayoutTemplate>
+        <AuthProvider>
+          <LayoutTemplate>
+            <DashboardTemplate>{children}</DashboardTemplate>
+          </LayoutTemplate>
+        </AuthProvider>
       </body>
     </html>
   );
