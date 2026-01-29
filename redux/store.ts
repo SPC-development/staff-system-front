@@ -7,6 +7,7 @@ import { persistStore } from 'redux-persist';
 
 export const store = configureStore({
   reducer: rootReducer,
+  // create default middleware
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
       serializableCheck: {

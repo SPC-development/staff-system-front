@@ -19,13 +19,16 @@ const createNoopStorage = () => ({
 
 const storage = typeof window !== 'undefined' ? createWebStorage('session') : createNoopStorage();
 
-const authPersistConfig = {
-  key: 'token',
-  storage,
-  whitelist: ['token'],
-};
+// Not working, because you are searching in nothing !!
+// this using with multi Slices Just
+// const authPersistConfig = {
+//   key: 'token',
+//   storage,
+//   // use token to get data like : state.token.accessToken
+//   whitelist: ['token'],
+// };
 
-const authPersistedReducer = persistReducer(authPersistConfig, authReducer);
+const authPersistedReducer = persistReducer({ key: 'token', storage }, authReducer);
 
 const rootReducer = combineReducers({
   auth: authPersistedReducer,
