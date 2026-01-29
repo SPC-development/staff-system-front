@@ -134,7 +134,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     if (loading) return;
 
     // Public routes that don't need auth
-    const isPublic = pathname.startsWith(PATHS.AUTH.LOGIN) || pathname.includes('/splash') || pathname === '/test-auth';
+    const isPublic = pathname === PATHS.HOME || Object.values(PATHS.AUTH).includes(pathname) || pathname.includes('/splash') || pathname === '/test-auth';
 
     if (!user && !isPublic) {
       router.replace(PATHS.AUTH.LOGIN);

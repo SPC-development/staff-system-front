@@ -172,13 +172,13 @@ const Login = () => {
         <RowLoginForm errors={errors} label="email" register={register} type="email" placeholder="Enter you email " />
         <RowLoginForm placeholder="Passowrd" errors={errors} label="password" register={register} type="password" />
 
-        <div className="text-right">
+        <div className="flex justify-between items-center">
+          {isAuth && <ErrorMessage>Email or password is wrong !!</ErrorMessage>}
           <Link href={PATHS.AUTH.FORGET_PASS} className="text-xl text-primary-default hover:underline">
             Forget password?
           </Link>
         </div>
 
-        {isAuth && <ErrorMessage>Email or password is wrong !!</ErrorMessage>}
         <div className="mt-10 w-full">
           <Button type="submit" width="full" disabled={isLoading}>
             {isLoading ? 'Logging In...' : 'Login'}
