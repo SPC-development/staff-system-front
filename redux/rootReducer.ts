@@ -1,9 +1,9 @@
 import { combineReducers } from '@reduxjs/toolkit';
 import { persistReducer } from 'redux-persist';
 import createWebStorage from 'redux-persist/lib/storage/createWebStorage';
-import { backApi } from '@/redux/services/backApi';
 import authReducer from '@/redux/slices/authSlice';
-import { authApi } from '@/redux/services/authApi';
+import { backApi } from './services/backApi';
+import { authApi } from './services/authApi';
 
 const createNoopStorage = () => ({
   getItem(_key: string) {

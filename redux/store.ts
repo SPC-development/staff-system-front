@@ -1,9 +1,9 @@
 import { configureStore } from '@reduxjs/toolkit';
-import { backApi } from '@/redux/services/backApi';
 import { authMiddleware } from './middleware/authMiddleware';
 import rootReducer from './rootReducer';
-import { authApi } from './services/authApi';
 import { persistStore } from 'redux-persist';
+import { authApi } from './services/authApi';
+import { backApi } from './services/backApi';
 
 export const store = configureStore({
   reducer: rootReducer,
