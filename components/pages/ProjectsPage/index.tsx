@@ -12,20 +12,26 @@ import Link from 'next/link';
 import { PROJECTS } from '@/mock/Projects';
 import { getEmployees } from '@/utils/project.helpers';
 import { PATHS, generateUrl } from '@/utils/router.helper';
+import useAuth from '@/hooks/useAuth';
 
 const ProjectsPage = () => {
   const router = useRouter();
+  const { role } = useAuth();
 
   return (
     <>
-      <PageHeader
-        title="Projects"
-        addBackButton={false}
-        button={{
-          children: 'New Project',
-          handleClick: () => router.push(PATHS.PROJECTS.CREATE),
-        }}
-      />
+      {role === 'owner' || role === 'pm' ? (
+        <PageHeader
+          title="Projects"
+          addBackButton={false}
+          button={{
+            children: 'New Project',
+            handleClick: () => router.push(PATHS.PROJECTS.CREATE),
+          }}
+        />
+      ) : (
+        <PageHeader title="Projects" addBackButton={false} />
+      )}
       <div className="my-4 sm:my-8 pt-3 pb-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8 lg:gap-12">
         <CardMd color="blue" variant="dark" title={'10'} description="Current Projects" />
         <CardMd variant="light" title={'10'} description="Current Projects" />
