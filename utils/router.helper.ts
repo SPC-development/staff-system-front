@@ -1,5 +1,7 @@
 export const PATHS = {
   HOME: '/',
+  DASHBOARD: '/dashboard',
+  OWNER: '/owner',
   NOTIFICATIONS: '/notifications',
   EMPLOYEES: '/employees',
   MEETINGS: '/meetings',
@@ -27,6 +29,7 @@ export const PATHS = {
     RESET_PASS: '/reset-password',
     FORGET_PASS: '/forget-password',
     SPLASH: '/splash',
+    UN_AUTHORIZED: '/unauthorized'
   },
   RATINGS: {
     ROOT: '/ratings',

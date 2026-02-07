@@ -19,7 +19,7 @@ export const useLogin = () => {
       setTarget(storedTarget);
       Cookies.remove('targetPath');
     }
-  }, [dispatch]);
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.id]: e.target.value });

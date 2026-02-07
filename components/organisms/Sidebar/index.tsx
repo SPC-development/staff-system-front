@@ -7,7 +7,6 @@ import CloseIcon from '@mui/icons-material/Close';
 import SettingsIcon from '@mui/icons-material/Settings';
 import LogoutIcon from '@mui/icons-material/Logout';
 import { PATHS } from '@/utils/router.helper';
-import { useLogout } from '@/components/pages/auth/logout/useLogout';
 import HomeIcon from '@/utils/icons/HomeIcon';
 import EmployeesIcon from '@/utils/icons/EmployeesIcon';
 import ClientsIcon from '@/utils/icons/ClientsIcon';
@@ -18,74 +17,86 @@ import ContractIcon from '@/utils/icons/ContractIcon';
 // import StarIcon from '@mui/icons-material/Star';
 // import logo from '/public/images/logo.svg';
 import SidebarLinks from '../../molecules/SidebarLinks';
+import { UserRoleType } from '@/context/AuthContext';
+import useAuth from '@/hooks/useAuth';
 
 interface SideBarProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-type linksType = { href: string; icon: ReactNode; title: string; conditionPathName: boolean };
+type linksType = { href: string; icon: ReactNode; title: string; conditionPathName: boolean; conditionRole: boolean };
 
-const DATA_LINKS = (pathname: string): linksType[] => [
+const DATA_LINKS = (pathname: string, role: UserRoleType | null): linksType[] => [
   {
-    href: PATHS.HOME,
+    href: role === 'owner' ? PATHS.OWNER : PATHS.DASHBOARD,
     icon: <HomeIcon />,
     title: 'Home',
-    conditionPathName: pathname === PATHS.HOME,
+    conditionPathName: role === 'owner' ? pathname === PATHS.OWNER : pathname === PATHS.DASHBOARD,
+    conditionRole: true,
   },
   {
     href: PATHS.EMPLOYEES,
     icon: <EmployeesIcon />,
     title: 'Employees',
     conditionPathName: pathname.includes(PATHS.EMPLOYEES),
+    conditionRole: role === 'owner' || role === 'pm',
   },
   {
     href: PATHS.CLIENTS.ROOT,
     icon: <ClientsIcon />,
     title: 'Clients',
     conditionPathName: pathname.includes(PATHS.CLIENTS.ROOT),
+    conditionRole: role === 'owner' || role === 'pm',
   },
   {
     href: PATHS.PROJECTS.ROOT,
     icon: <EmployeesIcon />,
     title: 'Projects',
     conditionPathName: pathname.includes(PATHS.PROJECTS.ROOT) && !pathname.includes(PATHS.PROJECTS.PROJECT_ESTIMATE),
+    conditionRole: true,
   },
   {
     href: PATHS.MEETINGS,
     icon: <MeetingsIcon />,
     title: 'Meetings',
     conditionPathName: pathname.includes(PATHS.MEETINGS),
+    conditionRole: true,
   },
   {
     href: PATHS.ATTENDANCE.ROOT,
     icon: <EmployeesIcon />,
     title: 'Attendance',
     conditionPathName: pathname.includes(PATHS.ATTENDANCE.ROOT),
+    conditionRole: true,
   },
   {
     href: PATHS.PROJECTS.PROJECT_ESTIMATE,
     icon: <ProjectEsIcon />,
     title: 'Project Estimate',
     conditionPathName: pathname.includes(PATHS.PROJECTS.PROJECT_ESTIMATE),
+    conditionRole: role === 'owner' || role === 'pm',
   },
   {
     href: PATHS.RECIPTVOUCHER,
     icon: <ReceiptVoucherIcon />,
     title: 'Receipt voucher',
     conditionPathName: pathname.includes(PATHS.RECIPTVOUCHER),
+    conditionRole: role === 'owner' || role === 'pm',
   },
   {
     href: PATHS.CONTRACT,
     icon: <ContractIcon />,
     title: 'Contract',
     conditionPathName: pathname.includes(PATHS.CONTRACT),
+    conditionRole: role === 'owner' || role === 'pm',
   },
 ];
 
 const SideBar = ({ isOpen, onClose }: SideBarProps) => {
-  const { logout } = useLogout();
+  // const { logout } = useLogout();
   const pathname = usePathname();
+  const { role, logout } = useAuth();
 
   const handleLogout = () => {
     logout();
@@ -116,7 +127,7 @@ const SideBar = ({ isOpen, onClose }: SideBarProps) => {
         </button>
 
         {/* Logo */}
-        <Link href={PATHS.HOME} className="">
+        <Link onClick={onClose} href={role === 'owner' ? PATHS.OWNER : PATHS.DASHBOARD} className="">
           <span
             className={`block bg-no-repeat w-full h-[140px] }`}
             style={{
@@ -129,9 +140,11 @@ const SideBar = ({ isOpen, onClose }: SideBarProps) => {
 
         {/* Main links */}
         <div className="pl-6 flex flex-col gap-10 pb-6 mt-6">
-          {DATA_LINKS(pathname).map((link) => (
-            <SidebarLinks key={link.title} onClick={onClose} {...link} />
-          ))}
+          {DATA_LINKS(pathname, role)
+            .filter((link) => link.conditionRole)
+            .map((link) => (
+              <SidebarLinks key={link.title} onClick={onClose} {...link} />
+            ))}
         </div>
 
         <div className="flex items-center justify-center">
@@ -140,16 +153,18 @@ const SideBar = ({ isOpen, onClose }: SideBarProps) => {
 
         {/* Bottom actions */}
         <div className="pl-6 flex flex-col gap-6 pt-6">
-          <Link
-            href={PATHS.SETTINGS}
-            className={`flex gap-3 items-center ${
-              pathname === PATHS.SETTINGS ? 'text-primary-default' : 'text-secondary-default'
-            }`}
-            onClick={onClose}
-          >
-            <SettingsIcon fontSize="medium" />
-            Settings
-          </Link>
+          {(role === 'owner' || role === 'pm') && (
+            <Link
+              href={PATHS.SETTINGS}
+              className={`flex gap-3 items-center ${
+                pathname === PATHS.SETTINGS ? 'text-primary-default' : 'text-secondary-default'
+              }`}
+              onClick={onClose}
+            >
+              <SettingsIcon fontSize="medium" />
+              Settings
+            </Link>
+          )}
 
           <div className="flex gap-3 items-center text-red-700 cursor-pointer" onClick={handleLogout}>
             <LogoutIcon fontSize="medium" />
