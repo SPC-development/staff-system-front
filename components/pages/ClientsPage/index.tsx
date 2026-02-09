@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { PATHS } from '@/utils/router.helper';
 import ClientsNavigation from './ClientsNavigation';
 import ClientMobileCard from './ClientCard';
-import ClientTable, { COLUMNS_DATA_CLIENT } from './ClientTable';
+import Table, { Column } from '../../organisms/ITable';
 import Image from 'next/image';
 import ClientProfile from './ClientProfile';
 
@@ -16,13 +16,13 @@ const ClientsPage = () => {
   const [selectedClientId, setSelectedClientId] = useState<string | null>(null);
 
   const handleOpenProfile = (client: IClient) => {
-    if (client._id) setSelectedClientId(client._id);
+    if (client.id) setSelectedClientId(client.id);
     setIsProfileOpen(true);
   };
 
-  const COLUMNS_CLIENTS = (): COLUMNS_DATA_CLIENT[] => [
+  const clientColumns: Column<Omit<IClient, 'evaluation'>>[] = [
     {
-      key: '_id',
+      key: 'id',
       title: 'ID',
     },
     {
@@ -77,11 +77,11 @@ const ClientsPage = () => {
           </div>
         </div>
         <div className="hidden lg:block w-full overflow-x-auto">
-          <ClientTable columns={COLUMNS_CLIENTS()} data={CLIENTS} onRowClick={handleOpenProfile} />
+          <Table<Required<IClient>> columns={clientColumns} data={CLIENTS} onRowClick={handleOpenProfile} />
         </div>
 
         <div
-          className="flex flex-col gap-4 card__list lg:hidden"
+          className="card__list lg:hidden"
           style={{
             display: 'grid',
             gridTemplateColumns: ' repeat(auto-fit, minmax(230px, 1fr))',
@@ -91,10 +91,10 @@ const ClientsPage = () => {
         >
           {CLIENTS.map((client) => (
             <ClientMobileCard
-              key={client._id}
+              key={client.id}
               client={client}
               onCardClick={() => {
-                if (client._id) handleOpenProfile(client);
+                if (client.id) handleOpenProfile(client);
               }}
             />
           ))}

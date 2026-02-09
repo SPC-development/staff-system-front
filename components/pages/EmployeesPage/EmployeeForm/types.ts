@@ -1,24 +1,31 @@
-import { EnumEmployeeType, IEmployee } from '@/interfaces/Employee';
+import { IEmployee } from '@/interfaces/Employee';
 
 // Extended form data interface (includes additional fields not in main Employee)
+
+// position?: string;
+// avatar?: string;
+// email?: string;
+// codeCountry?: string;
+// phoneNumber?: string;
+// employeeType?: 'freelance' | 'official';
+
 export interface EmployeeFormData extends Omit<IEmployee, 'id'> {
   // Required fields from Employee (make them required for form)
-  firstname: string;
+  firstName: string;
   lastname: string;
   email: string;
   position: string;
   phoneNumber: string;
-  employeeType: EnumEmployeeType;
+  codeCountry: string;
 
   // Additional form-only fields
-  dateOfBirth?: string;
+  dateOfBirth?: Date | null;
   country?: string;
   city?: string;
-  employmentType?: 'freelance' | 'official';
   employmentStatus?: 'fullTime' | 'partTime' | 'internship';
   experience?: string;
-  contractStartDate?: string;
-  contractEndDate?: string;
+  contractStartDate?: Date | null;
+  contractEndDate?: Date | null;
   salary?: string;
 }
 
@@ -41,12 +48,25 @@ export interface SelectOption {
   icon?: React.ReactNode;
 }
 
+export interface EmploymentStatusOption {
+  value: string;
+  label: string;
+}
+
 // Country options
 export const countryOptions: SelectOption[] = [
   { value: 'pakistan', label: 'Pakistan' },
   { value: 'usa', label: 'USA' },
   { value: 'uk', label: 'UK' },
   { value: 'canada', label: 'Canada' },
+];
+
+export const countryCodeOption: SelectOption[] = [
+  { label: '+970', value: '+970' },
+  { label: '+75', value: '+75' },
+  { label: '+972', value: '+972' },
+  { label: '+58', value: '+58' },
+  { label: '+333', value: '+333' },
 ];
 
 // City options
@@ -66,24 +86,21 @@ export const employeeTypeOptions: SelectOption[] = [
 
 // Default form values
 export const defaultEmployeeFormData: EmployeeFormData = {
-  firstname: '',
+  firstName: '',
   lastname: '',
   email: '',
   position: '',
+  codeCountry: '',
   phoneNumber: '',
-  employeeType: EnumEmployeeType.OFFICIAL,
   avatar: '',
-  dateOfBirth: '',
+  dateOfBirth: new Date(),
   country: '',
   city: '',
-  employmentType: 'official',
+  employeeType: 'official',
+  // employmentType: 'official',
   employmentStatus: 'fullTime',
   experience: '',
-  contractStartDate: '',
-  contractEndDate: '',
+  contractStartDate: new Date(),
+  contractEndDate: new Date(),
   salary: '',
 };
-export interface EmploymentStatusOption {
-  value: string;
-  label: string;
-}

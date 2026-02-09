@@ -8,14 +8,29 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Button from '@/components/atoms/Button';
 import { PATHS } from '@/utils/router.helper';
-import { useForgetPassword } from '@/hooks/useForgetPassword';
-import FormRow from '@/components/atoms/FormRow';
-import Label from '@/components/atoms/Lable';
-import TextInput from '@/components/atoms/TextInput';
-import ErrorMessage from '@/components/atoms/ErrorMessage';
+import { useForm } from 'react-hook-form';
+import RowForm from '@/components/molecules/RowForm';
+import * as yup from 'yup';
+import { yupResolver } from '@hookform/resolvers/yup';
+
+interface IForgetPasswordForm {
+  email: string;
+}
+
+const forgetSchema = yup.object({
+  email: yup.string().email().required('Email is required !!'),
+});
 
 const ForgetPassword = () => {
-  const { email, setEmail, handleSubmit, isLoading, error } = useForgetPassword();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isLoading },
+  } = useForm<IForgetPasswordForm>({ resolver: yupResolver(forgetSchema) });
+
+  const handleOnSubmit = (data: IForgetPasswordForm) => {
+    console.log('data , ', data);
+  };
 
   return (
     <div className="relative w-full mx-auto bg-white-default rounded-3xl p-8 border border-primary-default max-w-4xl">
@@ -38,19 +53,14 @@ const ForgetPassword = () => {
           </Text>
         </div>
 
-        <form className="w-full max-w-md" onSubmit={handleSubmit}>
-          <FormRow className="mt-4">
-            <Label htmlFor="email">Email</Label>
-            <TextInput
-              type="email"
-              id="email"
-              placeholder="Enter Your Email Address"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required={true}
-            />
-          </FormRow>
-          {error && <ErrorMessage>{error}</ErrorMessage>}
+        <form className="w-full max-w-md" onSubmit={handleSubmit(handleOnSubmit)}>
+          <RowForm<IForgetPasswordForm>
+            errors={errors}
+            placeholder="Enter Your Email Address"
+            label="email"
+            register={register}
+          />
+
           <div className="mt-10">
             <Button type="submit" width="full" disabled={isLoading}>
               {isLoading ? 'Processing...' : 'SEND CODE'}

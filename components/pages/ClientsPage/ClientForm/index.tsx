@@ -228,7 +228,7 @@ const ClientForm = ({ id }: ClientFormProps) => {
         <FormRow>
           <Label htmlFor="no-id">No. Identity</Label>
           <Controller
-            name="_id"
+            name="id"
             control={control}
             render={({ field }) => (
               <TextInput
@@ -236,7 +236,7 @@ const ClientForm = ({ id }: ClientFormProps) => {
                 type="text"
                 placeholder="Ex: 41581252"
                 {...field}
-                error={Boolean(errors._id?.message)}
+                error={Boolean(errors.id?.message)}
               />
             )}
           />

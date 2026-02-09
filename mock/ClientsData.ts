@@ -1,8 +1,8 @@
 import { EvalutionEnum, IClient } from '@/interfaces/Client';
 
-export const CLIENTS: IClient[] = [
+export const CLIENTS: Required<IClient>[] = [
   {
-    _id: '1',
+    id: '1',
     firstName: 'Sebah',
     lastName: 'Omar',
     classification: 'individual',
@@ -14,7 +14,7 @@ export const CLIENTS: IClient[] = [
     image: '/images/users/avatar.jpeg',
   },
   {
-    _id: '2',
+    id: '2',
     firstName: 'Sebah',
     lastName: 'Omar',
     classification: 'individual',
@@ -26,7 +26,7 @@ export const CLIENTS: IClient[] = [
     image: '/images/users/avatar.jpeg',
   },
   {
-    _id: '3',
+    id: '3',
     firstName: 'Sebah',
     lastName: 'Omar',
     classification: 'individual',
@@ -38,7 +38,7 @@ export const CLIENTS: IClient[] = [
     image: '/images/users/avatar.jpeg',
   },
   {
-    _id: '4',
+    id: '4',
     firstName: 'Sebah',
     lastName: 'Omar',
     classification: 'individual',
@@ -50,7 +50,7 @@ export const CLIENTS: IClient[] = [
     image: '/images/users/avatar.jpeg',
   },
   {
-    _id: '5',
+    id: '5',
     firstName: 'Sebah',
     lastName: 'Omar',
     classification: 'individual',
@@ -62,7 +62,7 @@ export const CLIENTS: IClient[] = [
     image: '/images/users/avatar.jpeg',
   },
   {
-    _id: '6',
+    id: '6',
     firstName: 'Sebah',
     lastName: 'Omar',
     classification: 'individual',
@@ -74,7 +74,7 @@ export const CLIENTS: IClient[] = [
     image: '/images/users/avatar.jpeg',
   },
   {
-    _id: '7',
+    id: '7',
     firstName: 'Sebah',
     lastName: 'Omar',
     classification: 'individual',
@@ -86,7 +86,7 @@ export const CLIENTS: IClient[] = [
     image: '/images/users/avatar.jpeg',
   },
   {
-    _id: '8',
+    id: '8',
     firstName: 'Sebah',
     lastName: 'Omar',
     classification: 'individual',
@@ -98,7 +98,7 @@ export const CLIENTS: IClient[] = [
     image: '/images/users/avatar.jpeg',
   },
   {
-    _id: '9',
+    id: '9',
     firstName: 'Sebah',
     lastName: 'Omar',
     classification: 'individual',

@@ -62,7 +62,7 @@ const FollowUpForm = () => {
 
   const employeeOptions = employees.map((employee) => ({
     value: employee.id,
-    label: `${employee.firstname} ${employee.lastname}`,
+    label: `${employee.firstName} ${employee.lastname}`,
   }));
 
   return (

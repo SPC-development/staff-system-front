@@ -15,13 +15,13 @@ const RatingItem: React.FC<{ project: IProject; rating: IRating }> = ({ project,
   return (
     <Card className="flex items-center justify-between px-5 py-4">
       <div className="flex gap-3 items-center w-1/4">
-        <Avatar alt={rating.employee.firstname + ' ' + rating.employee.lastname} src={rating.employee.avatar} />
+        <Avatar alt={rating.employee.firstName + ' ' + rating.employee.lastname} src={rating.employee.avatar} />
         <div>
           <Text size="xl" weight="bold">
             {rating.employee.position}
           </Text>
           <Text size="xl" className="text-secondary-default">
-            {rating.employee.firstname + ' ' + rating.employee.lastname}
+            {rating.employee.firstName + ' ' + rating.employee.lastname}
           </Text>
         </div>
       </div>
