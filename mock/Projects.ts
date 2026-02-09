@@ -19,7 +19,7 @@ export const PROJECTS: IProject[] = [
         color: '#7EDAAD',
         employee: {
           id: '1',
-          firstname: 'Ellouze',
+          firstName: 'Ellouze',
           lastname: 'Abdellatif',
           position: 'UiUX Designer',
           avatar: '/images/users/avatar.jpeg',
@@ -35,7 +35,7 @@ export const PROJECTS: IProject[] = [
         color: '#FFCB43',
         employee: {
           id: '1',
-          firstname: 'Ellouze',
+          firstName: 'Ellouze',
           lastname: 'Abdellatif',
           position: 'UiUX Designer',
           avatar: '/images/users/avatar.jpeg',
@@ -51,7 +51,7 @@ export const PROJECTS: IProject[] = [
         color: '#E4797A',
         employee: {
           id: '2',
-          firstname: 'Eltawil',
+          firstName: 'Eltawil',
           lastname: 'Mohammed',
           position: 'UiUX Designer',
           avatar: '/images/users/avatar.jpeg',
@@ -77,7 +77,7 @@ export const PROJECTS: IProject[] = [
         startDate: moment('2024-01-01').calendar(),
         employee: {
           id: '1',
-          firstname: 'Ellouze',
+          firstName: 'Ellouze',
           lastname: 'Abdellatif',
           position: 'UiUX Designer',
           avatar: '/images/users/avatar.jpeg',
@@ -93,7 +93,7 @@ export const PROJECTS: IProject[] = [
         color: '#FFCB43',
         employee: {
           id: '1',
-          firstname: 'Ellouze',
+          firstName: 'Ellouze',
           lastname: 'Abdellatif',
           position: 'UiUX Designer',
           avatar: '/images/users/avatar.jpeg',
@@ -119,7 +119,7 @@ export const PROJECTS: IProject[] = [
         startDate: moment('2024-01-01').calendar(),
         employee: {
           id: '1',
-          firstname: 'Ellouze',
+          firstName: 'Ellouze',
           lastname: 'Abdellatif',
           position: 'UiUX Designer',
           avatar: '/images/users/avatar.jpeg',
@@ -135,7 +135,7 @@ export const PROJECTS: IProject[] = [
         color: '#E4797A',
         employee: {
           id: '1',
-          firstname: 'Ellouze',
+          firstName: 'Ellouze',
           lastname: 'Abdellatif',
           position: 'UiUX Designer',
           avatar: '/images/users/avatar.jpeg',

@@ -18,7 +18,7 @@ interface IClientProfilePageProps {
 const ClientProfilePage = ({ id, onClose }: IClientProfilePageProps) => {
   const router = useRouter();
   const [isDeleteModalOpen, setIsDeleteModalOpen] = React.useState(false);
-  const client = CLIENTS.find((c) => c._id === id);
+  const client = CLIENTS.find((c) => c.id === id);
 
   if (!client) return null;
 

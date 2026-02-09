@@ -1,15 +1,11 @@
-export enum EnumEmployeeType {
-  FREELANCER = 'Freelance',
-  OFFICIAL = 'Official',
-}
-
 export interface IEmployee {
   id: string;
-  firstname?: string;
+  firstName?: string;
   lastname?: string;
   position?: string;
   avatar?: string;
   email?: string;
+  codeCountry?: string;
   phoneNumber?: string;
-  employeeType?: EnumEmployeeType;
+  employeeType?: 'freelance' | 'official';
 }

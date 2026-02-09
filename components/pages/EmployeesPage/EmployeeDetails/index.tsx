@@ -17,8 +17,8 @@ interface EmployeeDetailsProps {
 export default function EmployeeDetails({ employeeId }: EmployeeDetailsProps) {
   const router = useRouter();
   const [employee, setEmployee] = useState<IEmployee | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [isSaving, setIsSaving] = useState(false);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  // const [isSaving, setIsSaving] = useState<boolean>(false);
 
   const isAddMode = employeeId === 'add';
 
@@ -48,8 +48,8 @@ export default function EmployeeDetails({ employeeId }: EmployeeDetailsProps) {
     }
   }, [employeeId, isAddMode]);
 
-  const handleSubmit = async (employeeData: Omit<IEmployee, 'id'>) => {
-    setIsSaving(true);
+  const handleSubmit = (employeeData: Omit<IEmployee, 'id'>) => {
+    // setIsSaving(true);
 
     try {
       if (isAddMode) {
@@ -57,6 +57,7 @@ export default function EmployeeDetails({ employeeId }: EmployeeDetailsProps) {
         console.log('Adding employee:', employeeData);
         // TODO: API call to add employee
         // await fetch("/api/employees", {
+
         //   method: "POST",
         //   headers: { "Content-Type": "application/json" },
         //   body: JSON.stringify(employeeData)
@@ -81,7 +82,7 @@ export default function EmployeeDetails({ employeeId }: EmployeeDetailsProps) {
       console.error('Error saving employee:', error);
       alert('Error saving employee. Please try again.');
     } finally {
-      setIsSaving(false);
+      // setIsSaving(false);
     }
   };
 
@@ -111,7 +112,7 @@ export default function EmployeeDetails({ employeeId }: EmployeeDetailsProps) {
             initialData={employee || undefined}
             onSubmit={handleSubmit}
             onCancel={handleCancel}
-            isLoading={isSaving}
+            // isLoading={isSaving}
             submitText={isAddMode ? 'Add Employee' : 'Save Changes'}
           />
         </div>

@@ -106,28 +106,27 @@ import ErrorMessage from '@/components/atoms/ErrorMessage';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
-import { ILoginFormData } from '@/interfaces/LoginFormData';
-import RowLoginForm from '@/components/molecules/rowLoginForm';
+import RowLoginForm from '@/components/molecules/RowForm';
 import useAuth from '@/hooks/useAuth';
+import { ILoginFormData } from '@/interfaces/FormData';
 
-const formSchema = yup.object({
+const formSchema: yup.ObjectSchema<ILoginFormData> = yup.object({
   email: yup.string().email().required('Email is required !'),
   password: yup.string().required('Password is required !'),
+  DOB: yup.date(),
 });
 
 const Login = () => {
   const {
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isLoading },
     register,
   } = useForm<ILoginFormData>({ resolver: yupResolver(formSchema) });
   const { login } = useAuth();
   const [isAuth, setIsAuth] = useState<boolean>(false);
-  const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const handleOnSubmit = (data: ILoginFormData) => {
     if (data.email === 'owner@owner.com' && data.password === 'owner') {
-      setIsLoading(true);
       login({
         id: '1',
         email: 'owner@owner.com',
@@ -135,7 +134,6 @@ const Login = () => {
         role: 'owner',
       });
     } else if (data.email === 'pm@pm.com' && data.password === 'pm') {
-      setIsLoading(true);
       login({
         id: '2',
         email: 'pm@pm.com',
@@ -143,7 +141,6 @@ const Login = () => {
         role: 'pm',
       });
     } else if (data.email === 'employee@employee.com' && data.password === 'employee') {
-      setIsLoading(true);
       login({
         id: '3',
         email: 'employee@employee.com',
@@ -152,12 +149,11 @@ const Login = () => {
       });
     } else {
       setIsAuth(true);
-      setIsLoading(false);
     }
   };
 
   return (
-    <div className="relative w-full mx-auto bg-white-default rounded-3xl py-4 px-8 border border-primary-default max-w-md">
+    <div className="relative w-full mx-auto bg-white-default rounded-3xl px-8 py-4 border border-primary-default max-w-md">
       <Text weight="normal" size="lg" className="absolute text-secondary-default top-4 right-5">
         Welcome back
       </Text>
@@ -165,12 +161,26 @@ const Login = () => {
       <Image src={mouse2} width={110} height={100} alt="login Icons" className="absolute -bottom-7 -right-14" />
 
       <div className="text-center">
-        <H1 className="text-primary-default mb-12">LogIn</H1>
+        <H1 className="text-primary-default mb-12">Log In</H1>
       </div>
 
-      <form onSubmit={handleSubmit(handleOnSubmit)}>
-        <RowLoginForm errors={errors} label="email" register={register} type="email" placeholder="Enter you email " />
-        <RowLoginForm placeholder="Passowrd" errors={errors} label="password" register={register} type="password" />
+      <form className="flex flex-col gap-6" onSubmit={handleSubmit(handleOnSubmit)}>
+        <RowLoginForm<ILoginFormData>
+          errors={errors}
+          label="email"
+          title="Email"
+          register={register}
+          type="email"
+          placeholder="Enter you email"
+        />
+        <RowLoginForm<ILoginFormData>
+          placeholder="Passowrd"
+          errors={errors}
+          label="password"
+          title="Password"
+          register={register}
+          type="password"
+        />
 
         <div className="flex justify-between items-center">
           {isAuth && <ErrorMessage>Email or password is wrong !!</ErrorMessage>}
@@ -179,7 +189,7 @@ const Login = () => {
           </Link>
         </div>
 
-        <div className="mt-10 w-full">
+        <div className="mt-6 w-full">
           <Button type="submit" width="full" disabled={isLoading}>
             {isLoading ? 'Logging In...' : 'Login'}
           </Button>

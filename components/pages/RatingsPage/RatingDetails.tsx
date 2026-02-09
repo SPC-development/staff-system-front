@@ -14,7 +14,7 @@ import RatingForm from './RatingForm';
 import TasksList from './TasksList';
 import { IRating } from '@/interfaces/Rating';
 import { IProject } from '@/interfaces/Project';
-import { EnumEmployeeType, IEmployee } from '@/interfaces/Employee';
+import { IEmployee } from '@/interfaces/Employee';
 import Text from '@/components/atoms/Text';
 
 interface RatingFormProps {
@@ -73,16 +73,13 @@ const RatingDetails: React.FC<RatingFormProps> = ({ mode }) => {
         <Loader />
       ) : (
         <>
-          <PageHeader
-            title={employee.employeeType ? employee.employeeType : EnumEmployeeType.OFFICIAL}
-            addBackButton={true}
-          />
+          <PageHeader title={employee.employeeType ? employee.employeeType : 'Freelance'} addBackButton={true} />
 
           <div className="flex justify-between mt-7">
             <div className="flex gap-3 items-center w-1/4 mb-7">
-              <Avatar alt={employee?.firstname + ' ' + employee?.lastname} src={employee?.avatar} />
+              <Avatar alt={employee?.firstName + ' ' + employee?.lastname} src={employee?.avatar} />
               <Text size="xl" className="text-secondary-default">
-                {employee?.firstname + ' ' + employee?.lastname}
+                {employee?.firstName + ' ' + employee?.lastname}
               </Text>
             </div>
             <Link href={generateUrl(PATHS.PROJECTS.DETAILS, { id: project.id })} className="text-primary-default">

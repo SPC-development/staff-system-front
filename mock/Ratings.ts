@@ -6,7 +6,7 @@ export const RATINGS: IRating[] = [
     value: 4,
     employee: {
       id: '1',
-      firstname: 'Ellouze',
+      firstName: 'Ellouze',
       lastname: 'Abdellatif',
       position: 'UiUX Designer',
       avatar: '/images/users/avatar.jpeg',
@@ -21,7 +21,7 @@ export const RATINGS: IRating[] = [
     value: 3,
     employee: {
       id: '2',
-      firstname: 'Ellouze',
+      firstName: 'Ellouze',
       lastname: 'Abdellatif',
       position: 'UiUX Designer',
       avatar: '/images/users/avatar.jpeg',
